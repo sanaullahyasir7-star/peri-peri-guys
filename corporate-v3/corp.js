@@ -33,6 +33,8 @@
     {id: 'vanilla', name: 'Vanilla Deluxe', cat: 'Milkshakes', price: 8.00, img: P.shakes, desc: 'An Italian vanilla milkshake.'}
   ];
   const SAUCES = [['Lemon & Herb', 0], ['Mango & Lime', 1], ['Mild', 2], ['Hot', 3], ['Very Hot', 4]];
+  const HEAT = ['#F2C230', '#F5A524', '#F26925', '#D7261E', '#8E1B14'];
+  const sauceDots = `<span class="sdots" aria-hidden="true">${HEAT.map(c => `<i style="background:${c}"></i>`).join('')}</span>`;
   const APPS = {ios: 'https://apps.apple.com/app/id6829070851', android: 'https://play.google.com/store/apps/details?id=com.owner.periperiguys'};
   const EMAIL = 'info@periperiguys.com';
 
@@ -204,11 +206,16 @@
       <section class="spin-sec" aria-labelledby="spin-h"><div class="wrap">
         <div class="spin-head"><h2 id="spin-h" class="h-md">Spin the menu</h2><p>Drag or swipe to turn it. Tap the dish in front to order.</p></div>
         <div class="spin" id="spin" tabindex="0" aria-roledescription="carousel" aria-label="Menu, use the left and right arrow keys to turn">
-          <div class="spin-stage"><div class="spin-ring">${MENU.map((m, k) => `<button class="spin-card" type="button" data-k="${k}" tabindex="-1" aria-label="${esc(m.name)}, ${money(m.price)}"><span class="disk">${photo(m.img, '')}</span><b>${esc(m.name)}</b><span class="sp">${money(m.price)}</span></button>`).join('')}</div></div>
+          <div class="spin-word" aria-hidden="true"></div>
+          <div class="spin-fls" aria-hidden="true"><svg class="fl fl-chili1" style="" viewBox="0 0 120 60"><path d="M10 34c20-26 70-30 98-14-6 22-48 34-82 26-8-2-14-6-16-12z" fill="#D7261E"/><path d="M104 20c4-8 10-10 14-8" stroke="#2E7D32" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M30 30c20-10 46-12 66-6" stroke="#ffffff55" stroke-width="4" fill="none" stroke-linecap="round"/></svg><svg class="fl fl-lemon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F2C230"/><circle cx="50" cy="50" r="38" fill="#FFE27A"/><g stroke="#F2C230" stroke-width="3"><path d="M14.0 50.0L86.0 50.0"/><path d="M24.5 24.5L75.5 75.5"/><path d="M50.0 14.0L50.0 86.0"/><path d="M75.5 24.5L24.5 75.5"/></g><circle cx="50" cy="50" r="5" fill="#fff"/></svg><svg class="fl fl-leaf" viewBox="0 0 100 100"><path d="M50 5C80 25 85 70 50 95 15 70 20 25 50 5z" fill="#3FA34D"/><path d="M50 12v80" stroke="#2C7A37" stroke-width="3"/></svg><svg class="fl fl-chili2" style="" viewBox="0 0 120 60"><path d="M10 34c20-26 70-30 98-14-6 22-48 34-82 26-8-2-14-6-16-12z" fill="#F26925"/><path d="M104 20c4-8 10-10 14-8" stroke="#2E7D32" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M30 30c20-10 46-12 66-6" stroke="#ffffff55" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+          <div class="spin-side spin-heat"><h3>Pick your heat</h3><div role="group" aria-label="Sauce">${SAUCES.map(([n, h], i) => `<button type="button" data-heat="${i}" aria-pressed="${i === 2}"><i style="background:${HEAT[i]}"></i>${n}<em aria-label="Heat ${h + 1} of 5">${'<b></b>'.repeat(h + 1)}</em></button>`).join('')}</div></div>
+          <div class="spin-side spin-next"><h3>Up next</h3><div class="spin-next-list"></div></div>
+          <div class="spin-stage"><div class="spin-ring">${MENU.map((m, k) => `<button class="spin-card" type="button" data-k="${k}" tabindex="-1" aria-label="${esc(m.name)}, ${money(m.price)}"><span class="disk">${photo(m.img, '')}</span><b>${esc(m.name)}</b><span class="sp">${money(m.price)}</span>${m.sauce ? sauceDots : '<span class="sdots"></span>'}<span class="sadd">${ic('plus')} Add</span></button>`).join('')}</div></div>
           <div class="spin-floor" aria-hidden="true"></div>
           <button class="spin-arrow prev" type="button" data-spin="-1" aria-label="Previous dish">${ic('left')}</button>
           <button class="spin-arrow next" type="button" data-spin="1" aria-label="Next dish">${ic('right')}</button>
         </div>
+        <div class="spin-meta"><span class="spin-count" aria-hidden="true"><b>01</b>/ ${String(MENU.length).padStart(2, '0')}</span><span class="spin-prog" aria-hidden="true"><i></i></span><span class="spin-tags"><span>Zabiha Halal</span><span>Flame-grilled</span><span>24h marinade</span></span></div>
         <div class="spin-info" id="spin-info" aria-live="polite"></div>
       </div></section>
 
@@ -449,7 +456,9 @@
   const spin = $('#spin');
   if (spin) {
     const ring = $('.spin-ring', spin), cards = $$('.spin-card', spin), info = $('#spin-info'), n = cards.length, step = 360 / n;
-    let angle = 0, base = 0, r = 0, timer = null, onScreen = false, hold = false, front = -1;
+    let angle = 0, base = 0, r = 0, timer = null, onScreen = false, hold = false, front = -1, heat = 2;
+    const sec = spin.closest('.spin-sec'), word = $('.spin-word', spin), next = $('.spin-next-list', spin), cnt = $('.spin-count b', sec), prog = $('.spin-prog i', sec);
+    const order = k => itemSheet(MENU[k].id, MENU[k].sauce ? heat : null);
     const layout = () => {
       const w = cards[0].offsetWidth; r = Math.round(w / 2 / Math.tan(Math.PI / n)) + (innerWidth < 600 ? 14 : 34);
       cards.forEach((c, k) => { c.style.transform = `rotateY(${k * step}deg) translateZ(${r}px)`; });
@@ -457,12 +466,16 @@
     };
     const draw = () => {
       ring.style.transform = `translateZ(${-r}px) rotateY(${-angle}deg)`;
+      spin.style.setProperty('--turn', (angle / 360).toFixed(4));
       cards.forEach((c, k) => { const rel = Math.abs(((k * step - angle) % 360 + 540) % 360 - 180) / 180; c.style.setProperty('--d', rel.toFixed(3)); c.style.pointerEvents = rel < .3 ? '' : 'none'; c.style.zIndex = Math.round((1 - rel) * 20); });
       const f = ((Math.round(angle / step) % n) + n) % n;
       if (f !== front) {
         front = f; cards.forEach((c, k) => c.classList.toggle('front', k === f));
         const m = MENU[f];
-        info.innerHTML = `<span class="spin-cat">${esc(m.cat)}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div class="spin-cta"><span class="price">${money(m.price)}</span><button class="btn btn-primary" type="button" data-item="${m.id}">${m.sauce ? 'Choose sauce' : 'Order'}</button><a class="tlink" href="${link('menu')}#${slug(m.cat)}">See all ${esc(m.cat.toLowerCase())}</a></div>`;
+        if (word.textContent !== m.cat) { word.classList.remove('swap'); void word.offsetWidth; word.textContent = m.cat; word.classList.add('swap'); }
+        cnt.textContent = String(f + 1).padStart(2, '0'); prog.style.transform = `scaleX(${(f + 1) / n})`;
+        next.innerHTML = [1, 2, 3].map(d => { const j = (f + d) % n, x = MENU[j]; return `<button type="button" data-go="${d}"><span class="disk">${photo(x.img, '')}</span><span><b>${esc(x.name)}</b><small>${money(x.price)}</small></span></button>`; }).join('');
+        info.innerHTML = `<span class="spin-cat">${esc(m.cat)}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div class="spin-cta"><span class="price">${money(m.price)}</span><button class="btn btn-primary" type="button" data-order-front>${m.sauce ? 'Choose sauce' : 'Order'}</button><a class="tlink" href="${link('menu')}#${slug(m.cat)}">See all ${esc(m.cat.toLowerCase())}</a></div>`;
       }
     };
     const to = a => { spin.classList.remove('live'); angle = a; draw(); auto(); };
@@ -470,12 +483,15 @@
     const auto = () => { clearTimeout(timer); if (!calm && onScreen && !hold) timer = setTimeout(() => by(1), 3200); };
     spin.addEventListener('click', e => {
       const b = e.target.closest('[data-spin]'); if (b) return by(+b.dataset.spin);
+      const g = e.target.closest('[data-go]'); if (g) return by(+g.dataset.go);
+      const h = e.target.closest('[data-heat]'); if (h) { heat = +h.dataset.heat; $$('[data-heat]', spin).forEach(x => x.setAttribute('aria-pressed', String(x === h))); return; }
       const c = e.target.closest('.spin-card'); if (!c) return;
       const k = +c.dataset.k;
-      if (k === front) return itemSheet(MENU[k].id);
+      if (k === front) return order(k);
       let d = k - front; if (d > n / 2) d -= n; if (d < -n / 2) d += n; by(d);
     });
-    spin.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } if (e.key === 'Enter' && e.target === spin) itemSheet(MENU[front].id); });
+    spin.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } if (e.key === 'Enter' && e.target === spin) order(front); });
+    info.addEventListener('click', e => { if (e.target.closest('[data-order-front]')) order(front); });
     ['mouseenter', 'focusin'].forEach(t => spin.addEventListener(t, () => { hold = true; clearTimeout(timer); }));
     ['mouseleave', 'focusout'].forEach(t => spin.addEventListener(t, () => { hold = false; auto(); }));
     draggable($('.spin-stage', spin), {
@@ -484,7 +500,7 @@
       end: (dx, v) => to(Math.round((angle - Math.max(-1.5, Math.min(1.5, v)) * step * .8) / step) * step)
     });
     addEventListener('resize', layout, {passive: true});
-    visible(spin, v => { onScreen = v; v ? auto() : clearTimeout(timer); });
+    visible(spin, v => { onScreen = v; sec.classList.toggle('off', !v); v ? auto() : clearTimeout(timer); });
     layout();
   }
 

@@ -797,3 +797,94 @@ html,body{overflow-x:clip}
   .app-sec.in .phone3d{transform:rotate(12deg)}
   .f1{left:6%;top:-40px}.f2{right:4%;top:40%}.f3{display:none}
 }
+
+/* ==========================================================================
+   Spin the menu — filled stage: outline word, heat picker, up next, floating ingredients
+   ========================================================================== */
+.spin-card{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sdots{display:flex;gap:4px;min-height:9px}.sdots i{width:9px;height:9px;border-radius:50%}
+.sadd{margin-top:auto;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font:800 .78rem/1 var(--f);text-transform:uppercase}
+.sadd .icon{width:14px;height:14px}
+.spin-card.front .sadd{background:var(--brand);color:#fff;box-shadow:none}
+@media(min-width:601px){.spin-ring{height:350px}.spin-stage{height:460px}}
+
+/* outline word that changes with the category in front */
+.spin-word{position:absolute;left:50%;top:225px;transform:translate(-50%,-50%);z-index:0;font:900 clamp(150px,19vw,290px)/1 var(--f);font-stretch:62%;text-transform:uppercase;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:2px #ECE4DB;pointer-events:none;user-select:none}
+.spin-word.swap{animation:wordIn .7s var(--ease)}
+@keyframes wordIn{from{opacity:0;letter-spacing:.08em}to{opacity:1;letter-spacing:0}}
+.spin-stage{z-index:1}
+
+/* side panels */
+.spin-side{position:absolute;top:70px;z-index:3;width:clamp(190px,16vw,240px)}
+.spin-side h3{font-size:1.1rem;margin:0 0 14px}
+.spin-heat{left:clamp(64px,6vw,100px)}
+.spin-next{right:clamp(64px,6vw,100px)}
+.spin-heat [role=group]{display:grid;gap:8px}
+.spin-heat button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:var(--soft);font-weight:700;cursor:pointer;text-align:left;transition:background .2s,box-shadow .2s}
+.spin-heat button:hover{background:#EFEBE6}
+.spin-heat button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.spin-heat button>i{width:14px;height:14px;border-radius:50%;flex:none}
+.spin-heat em{display:flex;gap:3px;margin-left:auto}
+.spin-heat em b{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.55}
+.spin-next-list{display:grid;gap:10px}
+.spin-next-list button{display:flex;align-items:center;gap:12px;padding:8px;border:0;border-radius:18px;background:var(--soft);cursor:pointer;text-align:left;animation:nextIn .5s var(--ease) both}
+.spin-next-list button:nth-child(2){animation-delay:.06s}.spin-next-list button:nth-child(3){animation-delay:.12s}
+.spin-next-list button:hover{background:#EFEBE6}
+@keyframes nextIn{from{opacity:0;transform:translateX(12px)}}
+.spin-next-list .disk{position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;background:#fff}
+.spin-next-list .disk img{width:100%;height:100%;object-fit:cover}
+.spin-next-list b{display:block;font:900 .95rem/1.05 var(--f);font-stretch:75%;text-transform:uppercase}
+.spin-next-list small{color:var(--muted);font-weight:700}
+
+/* floating ingredients: drift, and lean with the ring as it turns */
+.spin-fls{position:absolute;inset:0;pointer-events:none;z-index:2}
+.fl{position:absolute;filter:drop-shadow(0 14px 16px #00000026);animation:fl 7s ease-in-out infinite;
+  translate:calc(var(--turn,0) * var(--px,0) * 1px) 0}
+.fl-chili1{width:110px;left:clamp(230px,21vw,320px);top:-34px;--r:-30deg;--px:-60}
+.fl-lemon{width:84px;left:clamp(250px,22vw,340px);top:400px;--r:0deg;--px:40;animation-delay:-2s}
+.fl-leaf{width:72px;right:clamp(260px,23vw,350px);top:-30px;--r:25deg;--px:60;animation-delay:-4s}
+.fl-chili2{width:100px;right:clamp(240px,21vw,330px);top:410px;--r:160deg;--px:-40;animation-delay:-1s}
+@keyframes fl{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(calc(var(--r) + 8deg)) translateY(-12px)}}
+.spin-sec.off .fl{animation-play-state:paused}
+
+/* counter, progress and tags */
+.spin-meta{display:flex;align-items:center;gap:24px;margin:8px 0 34px}
+.spin-count{font-weight:800;color:var(--muted)}.spin-count b{font:900 2.4rem/1 var(--f);font-stretch:75%;color:var(--ink);margin-right:4px}
+.spin-prog{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.spin-prog i{display:block;height:100%;background:var(--brand);transform-origin:left;transition:transform .9s var(--ease)}
+.spin-tags{display:flex;gap:8px}.spin-tags span{padding:8px 14px;border-radius:99px;background:var(--soft);font-weight:800;font-size:.82rem}
+
+@media(max-width:1180px){.spin-side{display:none}.fl-chili1{left:6%}.fl-lemon{left:4%}.fl-leaf{right:6%}.fl-chili2{right:4%}}
+@media(max-width:1180px) and (min-width:921px){.spin-heat{display:block;position:static;width:auto;margin:6px auto 22px;max-width:720px}.spin-heat h3{display:none}.spin-heat [role=group]{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:920px){
+  .spin-heat{display:block;position:static;width:auto;margin:4px -24px 18px;padding:0 24px;overflow-x:auto;scrollbar-width:none}
+  .spin-heat::-webkit-scrollbar{display:none}
+  .spin-heat h3{display:none}
+  .spin-heat [role=group]{display:flex;width:max-content;gap:8px}
+  .spin-heat button{white-space:nowrap}
+  .spin-tags{display:none}
+  .spin-meta{margin-bottom:24px}
+  .spin-word{top:180px;font-size:38vw}
+}
+@media(max-width:600px){
+  .spin-ring{height:280px}.spin-stage{height:350px}
+  .spin-card .disk{width:104px;height:104px}
+  .sadd{padding:7px 11px;font-size:.7rem}
+  .fl-chili1{width:70px;left:-6px;top:-20px}.fl-leaf{width:48px;right:2px;top:-14px}
+  .fl-lemon,.fl-chili2{display:none}
+  .spin-word{top:150px}
+}
+@media(prefers-reduced-motion:reduce){.fl,.spin-word.swap,.spin-next-list button{animation:none}}
+/* outline word sits behind the dish title, where it can be seen */
+.spin-word{top:calc(100% + 150px);-webkit-text-stroke:2px #E9DFD4;font-size:clamp(150px,17vw,260px)}
+.spin-info{z-index:1}
+@media(max-width:1440px){.spin-side{width:clamp(180px,14.5vw,220px)}.spin-heat em{display:none}}
+@media(max-width:920px){.spin-word{top:calc(100% + 140px);font-size:34vw}}
+@media(max-width:600px){
+  .fl-chili1,.fl-leaf{display:none}
+  .fl-lemon,.fl-chili2{display:block;top:auto;bottom:-10px}
+  .fl-lemon{width:54px;left:4px}.fl-chili2{width:70px;right:0}
+  .spin-word{top:calc(100% + 150px);font-size:40vw}
+}
+.spin-word{-webkit-text-stroke-color:#F2ECE5}
