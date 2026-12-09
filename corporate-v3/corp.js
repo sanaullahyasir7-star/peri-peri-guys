@@ -147,6 +147,35 @@
       <div class="band-copy"><span class="eyebrow" style="color:#fff">Peri-Peri Guys Rewards</span><h2>Order more. Earn more. Eat more.</h2><p>Download the app, earn points on every online order and redeem them for free food.</p><div class="stores-badges">${appBadges()}</div></div>
       <div><div class="phone" aria-hidden="true"><div class="phone-screen"><div class="phone-top"><span>Welcome back</span><b>Your rewards</b></div><div class="phone-pts"><span>Points balance</span><b>680</b><div class="phone-bar"><i></i></div><span>320 points to your next reward</span></div><div class="phone-items"><div></div><div></div><div></div></div></div></div></div></div></div></section>`;
 
+  // KFC-style app showcase: tilted phone breaking out of an outlined box, live mini-app on the screen
+  const appShow = () => {
+    const promos = [[P.bogo, '2 whole chickens', '$36.99'], [P.wings, '20 peri-wings', '$28.00'], [P.sandwich, 'The King', '$12.00']];
+    const tabs = [['home', 'Home'], ['menu', 'Menu'], ['star', 'Rewards'], ['bag', 'Orders'], ['user', 'Account']];
+    return `<section class="app-sec" id="app" aria-labelledby="app-h"><div class="wrap"><div class="app-box">
+      <div class="app-stage" aria-hidden="true">
+        <div class="app-float f1">${ic('flame')}</div>
+        <div class="app-float f2">+50 pts</div>
+        <div class="app-float f3">${ic('star')}</div>
+        <div class="phone3d"><div class="phone3d-in"><div class="scr">
+          <div class="scr-status"><b>9:41</b><span><i></i><i></i><i></i></span></div>
+          <div class="scr-hdr"><span class="scr-logo">PERI-PERI <b>GUYS</b></span>${ic('search')}</div>
+          <div class="scr-seg"><span class="on">${ic('truck')} Delivery</span><span>${ic('bag')} Pickup</span></div>
+          <div class="scr-promo">${promos.map(([im, t, pr], k) => `<div class="scr-slide${k ? '' : ' on'}">${photo(im, '')}<span><small>App deal</small>${t}<b>${pr}</b></span></div>`).join('')}<div class="scr-dots">${promos.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div></div>
+          <div class="scr-hey"><span><b>Hey there!</b>Your go-to order is waiting.</span><em>Reorder</em></div>
+          <div class="scr-pts"><span>Rewards</span><b class="scr-num">0</b><small>pts</small><div class="scr-bar"><i></i></div></div>
+          <div class="scr-cats"><div class="scr-cats-in">${[...CATS, ...CATS].map(c => `<span>${c}</span>`).join('')}</div></div>
+          <div class="scr-tabs">${tabs.map(([i, t], k) => `<span${k ? '' : ' class="on"'}>${ic(i)}${t}</span>`).join('')}</div>
+        </div></div></div>
+      </div>
+      <div class="app-copy">
+        <h2 id="app-h">Your shortcut to Peri-Peri Guys deals</h2>
+        <p>Order ahead, earn points on every order and unlock deals you only get in the app.</p>
+        <a class="btn btn-primary btn-xl app-get" href="${APPS.ios}" target="_blank" rel="noopener">Get the app</a>
+        <div class="stores-badges">${appBadges()}</div>
+      </div>
+    </div></div></section>`;
+  };
+
   // ------------------------------------------------------------------ pages
   const pages = {
     home() {
@@ -193,6 +222,7 @@
           [P.story, 'A sauce with 500 years behind it', 'How African bird’s eye chili and a Long Island kitchen came together.', 'Read our story', link('story')]]
           .map(([im, h, p, b, u]) => `<article class="promo rv"><div class="promo-img">${photo(im, '')}</div><div class="promo-body"><h3>${h}</h3><p>${p}</p><a class="tlink" href="${u}">${b}</a></div></article>`).join('')}
       </div></section>
+      ${appShow()}
       ${pillars}
       <section class="section" style="padding-top:0"><div class="wrap"><div class="head-row"><h2 class="h-md">Our restaurants</h2><a class="link-arrow" href="${link('locations')}">All locations</a></div>
         <div class="locs">${STORES.map(s => locCard(s)).join('')}</div></div></section>`;
@@ -456,6 +486,20 @@
     addEventListener('resize', layout, {passive: true});
     visible(spin, v => { onScreen = v; v ? auto() : clearTimeout(timer); });
     layout();
+  }
+
+
+  // ------------------------------------------------------------------ app showcase: start once, run only on screen
+  const app = $('#app');
+  if (app) {
+    const slides = $$('.scr-slide', app), dots = $$('.scr-dots i', app), num = $('.scr-num', app); let k = 0, t = null, counted = false;
+    const get = $('.app-get', app); if (/android/i.test(navigator.userAgent)) get.href = APPS.android;
+    const cycle = () => { slides[k].classList.remove('on'); dots[k].classList.remove('on'); k = (k + 1) % slides.length; slides[k].classList.add('on'); dots[k].classList.add('on'); };
+    const count = () => { if (counted) return; counted = true; if (calm) { num.textContent = '680'; return; } const t0 = performance.now(); const f = now => { const p = Math.min(1, (now - t0) / 1400); num.textContent = Math.round(680 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+    visible(app, v => {
+      if (v) { app.classList.add('in'); app.classList.remove('off'); setTimeout(count, 700); if (!calm && !t) t = setInterval(cycle, 2600); }
+      else { app.classList.add('off'); clearInterval(t); t = null; }
+    });
   }
 
   // ------------------------------------------------------------------ rails: arrow buttons
