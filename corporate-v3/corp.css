@@ -579,3 +579,121 @@ html,body{overflow-x:clip}
 @media(max-width:920px){.cf-track{height:620px}}
 @media(max-width:600px){.cf-track{height:590px}.cf .slide-copy{padding:24px 22px 0}.cf .slide-copy h1,.cf .slide-copy h2{font-size:clamp(36px,10.5vw,48px)}.cf .slide-media{min-height:250px}}
 @media(min-width:601px){.spin{--card:236px}.spin-stage{height:430px;perspective:1300px}.spin-ring{height:320px}.spin-card .disk{width:176px;height:176px}.spin-card b{font-size:1.2rem}.spin-arrow{top:180px}}
+
+/* ==========================================================================
+   v4 — minimal layer: one surface colour, no decorative shadows,
+   orange only for the main action, price and active state
+   ========================================================================== */
+:root{--soft:#F6F4F1;--line:#ECE8E3;--muted:#6A6560}
+.h-md{font-size:clamp(30px,3.2vw,44px)}
+.section{padding-block:clamp(48px,6vw,88px)}
+.head-row{align-items:center;margin-bottom:24px}
+.hdr{border-bottom-color:transparent}
+.hdr.scrolled{box-shadow:none;border-bottom-color:var(--line)}
+.store-chip{border-color:var(--line)}
+.btn{font-weight:800;letter-spacing:.01em}
+.btn-primary{box-shadow:none}
+.tlink{font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--brand)}
+.tlink:hover{color:var(--brand-600)}
+.badge{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-weight:800}
+.badge.new{background:#fff;color:var(--ink)}
+
+/* hero: calm panels */
+.cf-sec{background:none;padding-top:16px}
+.cf .slide.cf-slide{box-shadow:none;border-radius:28px}
+.slide.soft{background:var(--soft)}
+.slide.soft .slide-copy{color:var(--ink)}
+.slide.soft .slide-copy .eyebrow{background:none;padding:0;color:var(--muted);letter-spacing:.04em;text-transform:none;font-size:.95rem;font-weight:700}
+.cf .slide-copy h1,.cf .slide-copy h2{font-size:clamp(40px,4.4vw,68px)}
+.slide.soft .slide-copy p{color:var(--muted);opacity:1}
+.slide.soft .slide-price{color:var(--brand-600)}
+.slide.soft .slide-media::before{display:none}
+.slide.soft .slide-media img{clip-path:none;inset:20px 20px 20px 0;width:calc(100% - 20px);height:calc(100% - 40px);border-radius:20px}
+.cf-slide::after{background:#fff;opacity:calc(var(--dim,0) * 1.1)}
+.cf-arrow{box-shadow:0 0 0 1px var(--line);width:48px;height:48px;margin-top:-24px}
+.cf-dot{width:8px;height:8px;background:#d9d4ce}
+.cf-dot[aria-current]{width:32px;background:#eee9e3}
+.cf-pause{width:32px;height:32px;background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.order-pills{margin-top:8px}
+.order-pills .btn{min-height:54px;font-size:1rem}
+.order-pills .btn+.btn{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.order-pills .btn+.btn:hover{background:var(--ink);color:#fff}
+
+/* spin: light, flat */
+.spin-sec{background:#fff;color:var(--ink);margin-top:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spin-sec::before{display:none}
+.spin-head p{color:var(--muted)}
+.spin-card{background:var(--soft);border-radius:24px;opacity:calc(1 - var(--d,0) * .9);filter:none}
+.spin-card .disk{box-shadow:none;background:#fff}
+.spin-card .sp{color:var(--muted)}
+.spin-card.front{background:#fff;box-shadow:0 0 0 2px var(--ink)}
+.spin-card.front .sp{color:var(--brand-600)}
+.spin-floor{background:radial-gradient(closest-side,#00000014,#0000)}
+.spin-arrow{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.spin-arrow:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.spin-cat{color:var(--muted);text-transform:none;letter-spacing:0;font-size:.95rem}
+.spin-info h3{font-size:clamp(30px,3vw,42px)}
+.spin-info p{color:var(--muted)}
+.spin-cta .price{color:var(--ink)}
+
+/* dish cards: flat surface */
+.dish{background:var(--soft);box-shadow:none;border-radius:24px;padding:22px 18px 18px}
+.dish:hover{box-shadow:none;transform:none;background:#F1EEEA}
+.dish .disk{background:#fff;box-shadow:none}
+.dish:hover .disk img{transform:scale(1.05)}
+.dish h3{font-size:1.25rem}
+.dish .add{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .2s,color .2s}
+.dish:hover .add{transform:none;background:var(--brand);color:#fff;box-shadow:none}
+.rail-nav button{border:1px solid var(--line)}
+
+/* promos: no card chrome */
+.promo{background:none;box-shadow:none;border-radius:0;gap:0}
+.promo-img{border-radius:24px}
+.promo-body{padding:18px 0 0}
+.promo-body h3{font-size:1.6rem}
+
+/* pillars: quiet row */
+.promise{background:none;border-top:1px solid var(--line)}
+.pillar{text-align:left;padding:0}
+.pillar-ic{margin:0 0 12px;width:auto;height:auto;background:none;box-shadow:none;justify-content:start;color:var(--brand-600)}
+.pillar-ic .icon{width:28px;height:28px}
+.pillar h3{font-size:1.3rem}
+
+/* locations */
+.loc{box-shadow:none;background:var(--soft);border:0}
+
+/* page heads: white, typographic */
+.phead{background:#fff;color:var(--ink);padding:clamp(36px,5vw,64px) 0 clamp(20px,3vw,32px)}
+.phead::after{display:none}
+.phead h1{font-size:clamp(44px,6vw,84px)}
+.phead p{color:var(--muted);opacity:1;font-size:1.05rem}
+.phead.dark{background:#fff}
+.crumbs{color:var(--muted);opacity:1}
+
+/* menu: text tabs with sliding underline */
+.catbar{background:#ffffffeb;border-bottom:1px solid var(--line);padding:0;margin-bottom:28px}
+.catbar-in{gap:4px}
+.catbar-in a{min-height:56px;padding:0 16px;border-radius:0;font-size:.88rem;color:var(--muted)}
+.catbar-in a:hover{background:none;color:var(--ink)}
+.catbar-in a.on{color:var(--ink)}
+.catbar-pill{top:auto;bottom:0;height:3px;border-radius:3px}
+.menu-sec-h span{font-weight:600}
+
+/* tab bar: flat */
+@media(max-width:920px){
+  .tabbar{box-shadow:none}
+  .tab-order b{width:auto;height:auto;margin:0;border:0;background:none;color:inherit;box-shadow:none}
+  .tab-order{color:var(--muted)!important}
+  .tabbar a[aria-current]{color:var(--ink)}
+  .tabbar a[aria-current]::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:3px;background:var(--brand)}
+  .tabbar a{position:relative}
+  .promo{flex-direction:column}.promo-img{width:auto;aspect-ratio:2/1}
+}
+@media(max-width:600px){
+  .cf .slide-copy h1,.cf .slide-copy h2{font-size:clamp(34px,9.6vw,44px)}
+  .slide.soft .slide-media img{inset:0 16px 16px;width:calc(100% - 32px);height:calc(100% - 16px)}
+  .order-pills .btn{min-height:52px}
+  .catbar-in a{min-height:50px;padding:0 12px;font-size:.8rem}
+  .catbar-pill{height:3px}
+}
+@media(max-width:920px){.cf .slide-copy{padding-bottom:20px}}
