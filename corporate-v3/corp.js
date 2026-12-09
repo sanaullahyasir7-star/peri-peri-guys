@@ -178,6 +178,25 @@
     </div></div></section>`;
   };
 
+  // Real guest reviews (wording kept exactly as written by the guests)
+  const REVIEWS = [
+    {n: 'Robert G.', q: 'I think they have the best wings on the island and you can hold me to that.', t: "Went to go see what all the hype was about and they DID NOT disappoint. Burger was good, but the wings... I think they have the best wings on the island and you can hold me to that. They're flavorful, fall off the bone, yet crispy off the grill. Their sauces are not too much, not too spicy (unless you want it to be).", d: ['Peri-Wings', 'Burger']},
+    {n: 'Nadia K.', q: 'The chicken is always juicy and cooked perfectly.', t: 'Food is consistently delicious every time I come here. I’ve had the peri platter, peri chicken sandwich, King sandwich, and peri fries, and everything has been flavorful and fresh. The chicken is always juicy and cooked perfectly. I also like that you can choose your own spice level, which makes it even better. Highly recommend', d: ['Peri platter', 'King sandwich']},
+    {n: 'Brian B.', q: 'The PERI WINGS WERE AMAZING!!! DID I MENTION GREAT PRICES!!', t: 'Yo I came in thinking it will be a chicken tender place but the PERI WINGS WERE AMAZING!!! The right amount of crisp on the grilled wings. The mozzarella sticks were also above generic restaurant levels with a great cheese pull and seasoning. Soon as I got in the front desk was helpful and kind. Im coming here again whenever I’m near Roosevelt field mall instead of the food court. DID I MENTION GREAT PRICES!! Especially for Long Island', d: ['Peri-Wings', 'Mozzarella sticks']},
+    {n: 'Ricardo D.', q: 'The sides are good and the sauces are out of this world.', t: 'Gotta love this place. Their chicken, whatever you choose, is super flavorful and juicy (and trust me, I have already tried the whole menu). The sides are good and the sauces are out of this world. Kudos also to the staff, always nice and fun. Lately my favorite has been the chicken thigh skewers with corn on the cob. You can’t go wrong with this combo. I’d you don’t trust me, get one of the bowls, you won’t be disappointed.', d: ['Thigh skewers', 'Bowls']},
+    {n: 'Crissy', q: 'The food & service were both amazing. All 10/10.', t: 'I work at a health care clinic and would get this catered to my job by a pharmaceutical rep. My partner and I decided to go to the restaurant ourselves and we were not disappointed! We’ve gone twice and both times we had a great experience. The food & service were both amazing. So far we’ve had the Smash Burger, 4pc Chicken in mild sauce, Peri Fries, Mashed Potatoes and Mac & Cheese. All 10/10. Highly recommend the mild sauce so flavor rather than spice, its soooo good!', d: ['Catering', 'Mild sauce']}
+  ];
+  const initials = n => n.split(' ').map(x => x[0]).join('').replace('.', '');
+  const starRow = `<span class="rv-stars" aria-label="5 out of 5 stars">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>'.repeat(5)}</span>`;
+  const reviewBody = r => `<blockquote class="rv-q">${esc(r.q)}</blockquote><p class="rv-t">${esc(r.t)}</p><button class="rv-more" type="button">Read full review</button>
+      <div class="rv-by"><span class="rv-av">${initials(r.n)}</span><span><b>${esc(r.n)}</b>${starRow}<span class="rv-tags">${r.d.map(x => `<span>${esc(x)}</span>`).join('')}</span></span></div>`;
+  const reviews = () => `<section class="rv-sec" aria-labelledby="rv-h"><div class="wrap rvw">
+      <div class="rv-sum"><h2 id="rv-h">Long Island loves it</h2><p>Real reviews from guests at Hicksville and Selden.</p>
+        <div class="rv-score"><b>5.0</b><span>${starRow}<small>Every review below is 5 stars</small></span></div></div>
+      <div class="rv-main" id="rv"><div class="rv-stage" aria-live="polite">${reviewBody(REVIEWS[0])}</div>
+        <div class="rv-pick" role="group" aria-label="Choose a review">${REVIEWS.map((r, k) => `<button type="button" data-rv="${k}" aria-pressed="${!k}"><span class="rv-av">${initials(r.n)}</span>${esc(r.n)}<i aria-hidden="true"></i></button>`).join('')}</div></div>
+    </div></section>`;
+
   // ------------------------------------------------------------------ pages
   const pages = {
     home() {
@@ -223,6 +242,7 @@
         <div class="rail-nav"><button type="button" data-rail="-1" aria-label="Scroll back">${ic('left')}</button><button type="button" data-rail="1" aria-label="Scroll forward">${ic('right')}</button></div></div>
         <div class="rail" id="rail">${MENU.filter(m => favs.includes(m.id)).map(dish).join('')}</div></div></section>
 
+      ${reviews()}
       <section class="section" style="padding-top:0"><div class="wrap promos">
         ${[[P.catering, 'Feeding 10 or 1,000?', 'Whole flame-grilled chickens, sharing platters and sides for office lunches, birthdays and game day.', 'Request catering', link('catering')],
           [P.rewards, 'Earn free food', 'Get the Peri-Peri Guys app, collect points on every order and trade them for free food.', 'Get the app', link('rewards')],
@@ -516,6 +536,26 @@
       if (v) { app.classList.add('in'); app.classList.remove('off'); setTimeout(count, 700); if (!calm && !t) t = setInterval(cycle, 2600); }
       else { app.classList.add('off'); clearInterval(t); t = null; }
     });
+  }
+
+
+  // ------------------------------------------------------------------ reviews spotlight: auto-advance, tap a name to switch
+  const rvEl = $('#rv');
+  if (rvEl) {
+    const stage = $('.rv-stage', rvEl), btns = $$('[data-rv]', rvEl), sec = rvEl.closest('.rv-sec'); let k = 0, t = null, on = false, hold = false;
+    const show = (n, user) => {
+      k = (n + REVIEWS.length) % REVIEWS.length;
+      btns.forEach((b, j) => { b.setAttribute('aria-pressed', String(j === k)); b.classList.remove('run'); });
+      stage.setAttribute('aria-live', user ? 'polite' : 'off');
+      if (calm) stage.innerHTML = reviewBody(REVIEWS[k]);
+      else { stage.classList.add('out'); setTimeout(() => { stage.innerHTML = reviewBody(REVIEWS[k]); stage.classList.remove('out'); }, 220); }
+      play();
+    };
+    const play = () => { clearTimeout(t); btns.forEach(b => b.classList.remove('run')); if (calm || !on || hold) return; void btns[k].offsetWidth; btns[k].classList.add('run'); t = setTimeout(() => show(k + 1), 8000); };
+    rvEl.addEventListener('click', e => { const m = e.target.closest('.rv-more'); if (m) { $('.rv-t', stage).classList.add('full'); m.remove(); hold = true; clearTimeout(t); return; } const b = e.target.closest('[data-rv]'); if (b) show(+b.dataset.rv, true); });
+    ['mouseenter', 'focusin'].forEach(x => rvEl.addEventListener(x, () => { hold = true; sec.classList.add('hold'); clearTimeout(t); }));
+    ['mouseleave', 'focusout'].forEach(x => rvEl.addEventListener(x, () => { hold = false; sec.classList.remove('hold'); play(); }));
+    visible(rvEl, v => { on = v; v ? play() : clearTimeout(t); });
   }
 
   // ------------------------------------------------------------------ rails: arrow buttons
