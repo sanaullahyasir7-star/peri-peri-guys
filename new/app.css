@@ -365,26 +365,104 @@ p{margin:0;text-wrap:pretty}
 @media(max-width:920px){.catbar .rail-mcats{padding-inline:2px}}
 @media(max-width:920px){:root{--hdr:108px}.mode{height:40px;gap:6px}.mode small{display:inline;margin:0 4px 0 0}.mode span{display:flex;align-items:baseline}}
 
-/* KFC-style brand system: the three stripes, orange + black + white */
-.hdr{border-top:5px solid var(--brand)}
-.stripes,.sec-h h2::before,.banner-copy::before,.pb-copy::before{content:"";display:block;flex:none;width:26px;height:.9em;border-radius:0;background:repeating-linear-gradient(90deg,var(--brand) 0 6px,transparent 6px 10px)}
-.banner-copy::before,.pb-copy::before{width:34px;height:26px;margin-bottom:18px}
-.banner.brand .banner-copy::before{background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 10px)}
-.banner h2,.pb-copy h2{letter-spacing:.01em}
-.best{border:0;background:var(--soft);padding-bottom:18px}
-.best .card-img{background:#fff}
-.card{border:0;background:var(--soft);padding:12px}
-.card:hover{box-shadow:none;border:0}
-.card .card-img{background:#fff}
-.card-foot{margin:10px -12px -12px;padding:0 0 0 14px;height:52px;border-radius:0 0 var(--r) var(--r);background:var(--ink);color:#fff}
-.card-foot .price{font-size:1.25rem}
-.card-foot .add{height:52px;border-radius:0 0 var(--r) 0;padding:0 18px}
-.hey{border:0;background:var(--ink);color:#fff}.hey p{color:#ffffffb3}
-.hey-ic{background:var(--brand);color:#fff}
-.app-band{background:var(--brand);color:#fff}.ab-copy p{color:#ffffffd9}
-.ftr{border-top:6px solid var(--brand)}
-.rail-mcats a.on{background:var(--brand)}
-@media(max-width:600px){
-  .card{padding:8px}.card-foot{margin:8px -8px -8px;height:44px;padding-left:10px}.card-foot .add{height:44px;width:48px;padding:0}
-  .card-foot .price{font-size:1.05rem}
+/* KFC system: slanted heavy type, 3D buttons, white product cards, orange + black + white */
+:root{--card-sh:0 2px 14px -4px #0000002e}
+h1,h2,h3,.btn,.mode,.flag,.price,.dealbar,.hnav a,.cat b,.story-txt,.eyebrow,.more,.op-h h2,.op-empty b,.grand dt,.grand dd,.dr-nav a,.srow-main b,.pick,.toast button,.bagbar button span:last-child,.rail-mcats a{font-style:italic}
+h1,h2,h3{font-weight:900;font-stretch:78%;letter-spacing:.005em}
+.btn{border-radius:8px;font-weight:900;font-stretch:85%;letter-spacing:.03em;box-shadow:0 4px 0 #00000033}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #00000033}
+.btn-brand{box-shadow:0 4px 0 var(--brand-600),0 6px 14px -6px #F2692580}
+.btn-line,.btn-line-w{box-shadow:inset 0 0 0 2px currentColor}
+.hdr{border-top:0}
+.mode{height:40px;border-width:1.5px;border-radius:8px;font-size:.85rem}
+.mode.on{background:#fff;color:var(--ink);border-color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.mode.on .i{color:var(--brand)}.mode.on small{color:var(--brand-600)}
+.signin{min-height:42px;padding:0 20px}
+.bagbtn{border-radius:8px}
+
+/* section titles: one orange bar, like KFC's red bar */
+.sec-h h2{font-size:clamp(1.5rem,2.2vw,2rem)}
+.sec-h h2::before{width:6px;height:.9em;border-radius:1px;background:var(--brand)}
+.more{border:0;font-style:normal;font-weight:700;display:flex;align-items:center;gap:10px}
+.more::after{content:"";width:3px;height:1.1em;background:var(--brand)}
+
+/* hero banner with campaign countdown */
+.banner.dark{background:radial-gradient(120% 140% at 0% 100%,#3a1606 0%,#141414 55%)}
+.banner h2{font-size:clamp(2.4rem,4.4vw,4rem)}
+.cd{display:flex;align-items:flex-start;gap:10px;margin:18px 0 20px}
+.cd span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cd b{font:900 italic clamp(2.2rem,4vw,3.4rem)/1 var(--f);font-stretch:75%;color:var(--brand)}
+.cd small{font:800 .62rem/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:#ffffffa6}
+.cd i{font:900 2.2rem/1 var(--f);color:var(--brand);font-style:normal}
+
+/* hey card */
+.hey{border:0;box-shadow:var(--card-sh);padding:14px 28px 14px 14px;gap:28px}
+.hey-img{width:200px;height:110px;border-radius:10px}
+.hey h2{font-size:1.7rem}.hey p{font-style:italic;font-weight:600}
+
+/* best sellers: KFC price flag + add to bucket */
+.best{border:0;box-shadow:var(--card-sh);border-radius:10px}
+.flag{display:flex;flex-direction:column;align-items:center;padding:10px 14px 9px;font-size:1.25rem}
+.flag::before{content:"USD";font:800 .55rem/1 var(--f);letter-spacing:.1em;margin-bottom:3px;opacity:.9}
+.best .card-img{aspect-ratio:1;background:none}
+.best .btn{min-height:42px;font-size:.82rem}
+
+/* top deals: title + star, product, full-width orange "price | ADD" bar */
+.card{padding:16px;border:0;border-radius:10px;box-shadow:var(--card-sh);gap:10px}
+.card:hover{box-shadow:0 10px 30px -10px #00000040;border:0}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-height:2.3em}
+.card h3{font-size:1.05rem;padding:0;line-height:1.1}
+.card .fav,.card .fav:hover{position:relative;top:0;right:0;width:28px;height:28px;box-shadow:none;background:none;flex:none;margin:-4px -4px 0 0}
+.card .fav .i{width:22px;height:22px}
+.card .card-img{aspect-ratio:4/3;margin:0;background:var(--soft)}
+.dealbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%;height:44px;margin-top:4px;padding:0 16px;border:0;border-radius:8px;background:var(--brand);color:#fff;font:900 1.05rem/1 var(--f);font-stretch:80%;text-transform:uppercase;box-shadow:0 4px 0 var(--brand-600);transition:transform .15s,box-shadow .15s}
+.dealbar:hover{background:var(--brand-600)}
+.dealbar:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-600)}
+.dealbar span:last-child{letter-spacing:.04em}
+
+/* rewards band: black to orange like KFC's red rewards banner */
+.promo-band{background:linear-gradient(100deg,#141414 30%,#7a2a0a 75%,var(--brand))}
+
+/* app section: white, outlined, grey diagonal stripes */
+.app-band{position:relative;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--brand)}
+.app-band::before{content:"";position:absolute;left:0;top:30%;width:46%;height:45%;background:repeating-linear-gradient(105deg,#ececec 0 22px,transparent 22px 44px);pointer-events:none}
+.app-band>*{position:relative}
+.ab-copy{grid-column:2;grid-row:1;text-align:center}.ab-copy p{color:var(--muted)}
+.ab-copy .apps{justify-content:center}
+.ab-phone{grid-column:1;grid-row:1;transform:rotate(-14deg)}
+
+/* footer: white like KFC */
+.ftr{background:#fff;color:var(--ink);border-top:1px solid var(--line);padding:40px 0 20px}
+.ftr-in{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:start;padding-bottom:28px}
+.ftr-brand{display:flex;flex-direction:column;gap:16px}
+.ftr .logo span{color:var(--ink)}
+.social{display:flex;gap:8px}
+.social a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.social a:hover{background:var(--brand);color:#fff;box-shadow:none}
+.social .i{width:18px;height:18px}
+.ftr-links{border:0;padding:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ftr-links a{font-weight:600}.ftr-links a:hover{color:var(--brand-600)}
+.apps-col{flex-direction:column}
+.ftr-end{border-top:2px solid var(--brand);padding-top:14px;color:var(--muted)}
+
+/* menu page */
+.rail-mcats a{font-weight:900;font-stretch:82%}
+.rail-mcats a.on{background:var(--brand);color:#fff}
+.op{box-shadow:var(--card-sh);border:0}
+.op-h h2{color:var(--ink)}
+.op-bag{background:var(--brand);color:#fff}
+
+@media(max-width:920px){
+  .hey{padding:12px;gap:12px}.hey-img{width:110px;height:76px}.hey h2{font-size:1.25rem}
+  .app-band::before{width:100%;top:0;height:50%}
+  .ab-copy,.ab-phone{grid-column:1}.ab-copy{grid-row:2;padding-bottom:28px}.ab-phone{grid-row:1;margin:24px auto 0}
+  .ftr-in{grid-template-columns:1fr;gap:24px}.ftr-brand{align-items:center}.ftr-links{grid-template-columns:1fr 1fr;text-align:center}
+  .apps-col{flex-direction:row;justify-content:center}
+  .ftr-end{flex-direction:column;align-items:center;text-align:center}
 }
+@media(max-width:600px){
+  .card{padding:10px;gap:8px}.card h3{font-size:.9rem}
+  .dealbar{height:38px;padding:0 10px;font-size:.92rem}
+  .cd{gap:6px}.cd b{font-size:2rem}.cd i{font-size:1.6rem}
+}
+@media(max-width:920px){.banner{grid-template-rows:170px auto}.banner-img{min-height:170px}.story{height:124px}}

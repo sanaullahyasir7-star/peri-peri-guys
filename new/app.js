@@ -52,6 +52,7 @@
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>', heart: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
     home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>', receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
     left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>', down: '<path d="m6 9 6 6 6-6"/>', call: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    fb: '<path d="M14 8h2V5h-2a4 4 0 0 0-4 4v2H8v3h2v7h3v-7h2.2l.8-3h-3V9a1 1 0 0 1 1-1z"/>', ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6"/>', yt: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>', tt: '<path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.5M14 4c.5 2.5 2 4 5 4"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/>',
     repeat: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>', gift: '<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8S10 3 7.5 4 9 8 12 8zm0 0s2-5 4.5-4S15 8 12 8z"/>'
   };
@@ -95,14 +96,15 @@
       <div class="hdr-end">
         ${page === 'menu' ? `<label class="hsearch"><span class="sr">Search the menu</span>${ic('search')}<input id="q" type="search" placeholder="Search the menu" autocomplete="off"></label>` : ''}
         <button class="bagbtn" type="button" data-act="bag" aria-label="Your bag, ${count()} items">${ic('bag')}<b>${count()}</b></button>
-        <a class="btn btn-ink signin" href="#account">Sign in</a>
+        <a class="btn btn-brand signin" href="#account">Login</a>
       </div></div>`;
   }
-  $('#ftr').innerHTML = `<div class="wrap">
-    <div class="ftr-top"><a class="logo logo-w" href="./"><span>PERI-PERI <b>GUYS</b></span></a>
-      <div class="apps">${appBadges()}</div></div>
-    <nav class="ftr-links" aria-label="Footer">${['Store locator', 'Track order', 'Catering', 'Rewards', 'Gift cards', 'Careers', 'Franchising', 'About us', 'Contact us', 'Nutrition & allergens', 'Terms', 'Privacy'].map(t => `<a href="#">${t}</a>`).join('')}</nav>
-    <div class="ftr-end"><span>© ${new Date().getFullYear()} Peri-Peri Guys USA LLC</span><span>Zabiha Halal · Long Island, New York</span></div></div>`;
+  $('#ftr').innerHTML = `<div class="wrap ftr-in">
+    <div class="ftr-brand"><a class="logo" href="./"><img src="${P.logo}" alt="" width="52" height="52" onerror="this.remove()"><span>PERI-PERI <b>GUYS</b></span></a>
+      <div class="social">${[['fb', 'Facebook'], ['ig', 'Instagram'], ['tt', 'TikTok'], ['yt', 'YouTube']].map(([i, t]) => `<a href="#" aria-label="${t}">${ic(i)}</a>`).join('')}</div></div>
+    <nav class="ftr-links" aria-label="Footer">${['Store locator', 'Track order', 'Catering', 'Rewards', 'Careers', 'Franchising', 'About us', 'Contact us', 'Nutrition & allergens', 'Terms & conditions', 'Privacy policy', 'Gift cards'].map(t => `<a href="#">${t}</a>`).join('')}</nav>
+    <div class="apps apps-col">${appBadges()}</div></div>
+    <div class="wrap ftr-end"><span>© ${new Date().getFullYear()} Peri-Peri Guys USA LLC. All rights reserved.</span><span>Zabiha Halal · Long Island, New York</span></div>`;
   function appBadges() {
     return `<a class="appb" href="${APPS.ios}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.7.9s-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3-.5 7.6 1.3 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.6-4.2zM14 5.3A4.2 4.2 0 0 0 15 2a4.3 4.3 0 0 0-2.8 1.4 4 4 0 0 0-1 3.1A3.6 3.6 0 0 0 14 5.3z"/></svg><span><small>Download on the</small>App Store</span></a>
       <a class="appb" href="${APPS.android}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M4 2.5 14 12 4 21.5c-.5-.3-.8-.8-.8-1.5V4c0-.7.3-1.2.8-1.5z"/><path fill="#FBBC04" d="m17.5 8.6-3.5 3.4 3.5 3.4 3.2-1.8c1-.6 1-2.4 0-3z"/><path fill="#EA4335" d="M14 12 4 21.5c.4.3 1 .3 1.6 0l11.9-6.1z"/><path fill="#4285F4" d="M14 12 17.5 8.6 5.6 2.5C5 2.2 4.4 2.2 4 2.5z"/></svg><span><small>Get it on</small>Google Play</span></a>`;
@@ -113,12 +115,12 @@
   // ------------------------------------------------------------------ shared pieces
   const title = (t, more) => `<div class="sec-h"><h2>${t}</h2>${more ? `<a class="more" href="${more[1]}">${more[0]}</a>` : ''}</div>`;
   const addBtn = m => `<button class="add" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}">${ic('plus')}<span>Add</span></button>`;
-  const favBtn = m => `<button class="fav${favs.has(m.id) ? ' on' : ''}" type="button" data-fav="${m.id}" aria-pressed="${favs.has(m.id)}" aria-label="Save ${esc(m.name)} to favorites">${ic('heart')}</button>`;
+  const favBtn = m => `<button class="fav${favs.has(m.id) ? ' on' : ''}" type="button" data-fav="${m.id}" aria-pressed="${favs.has(m.id)}" aria-label="Save ${esc(m.name)} to favorites">${ic('star')}</button>`;
   const card = m => `<article class="card">
-      ${favBtn(m)}<button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
+      <button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
+      <div class="card-top"><h3>${esc(m.name)}</h3>${favBtn(m)}</div>
       <span class="card-img">${photo(m.img, '')}</span>
-      <h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p>
-      <div class="card-foot"><span class="price">${money(m.price)}</span>${addBtn(m)}</div></article>`;
+      <button class="dealbar" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}, ${money(m.price)}"><span>${money(m.price)}</span><span>Add</span></button></article>`;
   const best = m => `<article class="best">
       <span class="flag">${money(m.price)}</span><button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
       <h3>${esc(m.name)}</h3><span class="card-img">${photo(m.img, '')}</span>
@@ -146,7 +148,7 @@
 
       <section class="wrap hero" aria-roledescription="carousel" aria-label="Offers" id="hero">
         <div class="hero-track">${banners.map(([c, e, h, p, pr, im, id], k) => `<article class="banner ${c}" aria-roledescription="slide" aria-label="${k + 1} of ${banners.length}">
-          <div class="banner-copy"><span class="eyebrow">${e}</span><h2>${h}</h2><p>${p}</p>${pr ? `<span class="bprice">${pr}</span>` : ''}
+          <div class="banner-copy"><span class="eyebrow">${e}</span><h2>${h}</h2>${k === 0 ? `<div class="cd" aria-label="Deal ends soon">${['Days', 'Hours', 'Mins', 'Secs'].map((u, j) => `${j ? '<i>:</i>' : ''}<span><b data-cd="${j}">00</b><small>${u}</small></span>`).join('')}</div>` : `<p>${p}</p>`}${pr ? `<span class="bprice">${pr}</span>` : ''}
             <div class="banner-cta">${id ? `<button class="btn ${c === 'brand' ? 'btn-ink' : 'btn-brand'}" type="button" data-add="${id}">Order now</button>` : '<a class="btn btn-brand" href="#">Request catering</a>'}<a class="btn btn-line" href="${link('menu')}">See menu</a></div></div>
           <div class="banner-img">${photo(im, '', k === 0)}</div></article>`).join('')}</div>
         <div class="hero-dots">${banners.map((_, k) => `<button type="button" data-slide="${k}" aria-label="Offer ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
@@ -154,7 +156,7 @@
 
       <section class="wrap hey" aria-label="Your order">
         ${last ? `<div class="hey-img">${photo(item(last[0].id).img, '')}</div><div class="hey-copy"><h2>Hey, there!</h2><p>Your go-to order is waiting.</p></div><button class="btn btn-brand" type="button" data-act="reorder">${ic('repeat')} Reorder</button>`
-          : `<div class="hey-ic">${ic(s ? 'store' : 'pin')}</div><div class="hey-copy"><h2>${s ? `Ordering from ${esc(s.name)}` : 'Hey, there! Where are you eating?'}</h2><p>${s ? `${esc(s.address)} · ${status(s).text}` : 'Pick a restaurant for pickup or delivery to see times and prices.'}</p></div>
+          : `<div class="hey-img">${photo(P.bogo, '')}</div><div class="hey-copy"><h2>${s ? `Ordering from ${esc(s.name)}` : 'Hey, there! Where are you eating?'}</h2><p>${s ? `${esc(s.address)} · ${status(s).text}` : 'Pick a restaurant for pickup or delivery to see times and prices.'}</p></div>
              <button class="btn btn-brand" type="button" data-act="${s ? 'menu' : 'store'}">${s ? 'Start your order' : 'Find a restaurant'}</button>`}
       </section>
 
@@ -333,6 +335,13 @@
       const play = () => { clearInterval(t); if (!calm) t = setInterval(() => heroGo(k + 1), 6000); };
       h.addEventListener('pointerenter', () => clearInterval(t)); h.addEventListener('pointerleave', play); h.addEventListener('focusin', () => clearInterval(t));
       play();
+    }
+    // campaign countdown (to the end of the month, New York time is close enough for a layout)
+    const cds = $$('[data-cd]');
+    if (cds.length) {
+      const now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const tick = () => { let t = Math.max(0, (end - Date.now()) / 1000) | 0; const v = [t / 86400 | 0, t / 3600 % 24 | 0, t / 60 % 60 | 0, t % 60]; cds.forEach(b => { b.textContent = String(v[+b.dataset.cd]).padStart(2, '0'); }); };
+      tick(); clearInterval(wire.cd); wire.cd = setInterval(tick, 1000);
     }
     // store finder filter
     const fq = $('#fq');
