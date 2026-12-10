@@ -738,3 +738,80 @@ h1,h2,h3{line-height:1.08}
   .loc-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .loc-cta .btn{padding:0 10px;font-size:.85rem}
 }
+
+/* ===== KFC-clean pass (v7): grey page, white cards, soft glowing buttons ===== */
+:root{--page:#F4F4F5;--card-sh:0 1px 2px #0000000a,0 4px 14px -6px #00000026}
+body{background:var(--page)}
+.hdr,.modebar{background:#fff}
+h1,h2,h3{font-variation-settings:"wdth" 88}
+/* buttons: rounded, flat colour, soft glow (no 3D edge) */
+.btn{border-radius:10px;box-shadow:none}
+.btn:active{transform:scale(.97);box-shadow:none}
+.btn-brand,.dealbar{background:var(--btn);box-shadow:0 8px 18px -8px #C94A12b3}
+.btn-brand:hover,.dealbar:hover{background:var(--btn-600)}
+.btn-brand:active,.dealbar:active{box-shadow:0 4px 10px -6px #C94A12b3}
+.btn-ink{box-shadow:none}
+.dealbar{border-radius:10px}.dealbar:active{transform:scale(.98)}
+/* white cards on the grey page */
+.info article,.store-box,.loc,.how li,.faq details,.people article,.finder,.slist .srow,.acc-card,.role{background:#fff}
+.finder{border:0;box-shadow:var(--card-sh)}
+.srow{border-color:#ececec}
+.hey{background:#fff}
+.chips span{background:#fff;box-shadow:var(--card-sh)}
+.catbar{background:var(--page)}
+.rail-mcats a{background:#fff}
+.op{background:#fff}
+
+@media(max-width:920px){
+  /* header like KFC: logo + bag; Delivery / Pickup underneath */
+  .hdr{border-bottom:0}
+  .logo img{height:48px}
+  .modebar{padding:2px 0 12px;box-shadow:0 1px 0 #00000012}
+  .modebar .mode{height:52px;border:1.5px solid var(--brand);border-radius:12px;background:#fff;color:var(--ink);font-size:1.05rem;gap:10px;box-shadow:none}
+  .modebar .mode .i{color:var(--ink);width:22px;height:22px}
+  .modebar .mode.on{background:var(--brand-50);border-width:2px}
+  .modebar .mode.on .i{color:var(--btn)}
+  .where-line{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:2px;padding:0 4px;border:0;background:none;font-size:.92rem;color:var(--muted);text-align:left}
+  .where-line .i{width:18px;height:18px;color:var(--btn)}
+  .where-line b{color:var(--ink)}
+  .where-line span{flex:1}
+  .where-line em{font-style:normal;font-weight:700;color:var(--btn);text-decoration:underline;text-underline-offset:3px}
+  /* stories: plain square pictures, caption below */
+  .stories{padding-top:14px}
+  .rail-stories{grid-auto-columns:112px;gap:12px}
+  .story{height:auto;background:none;overflow:visible;border-radius:0}
+  .story::after{content:none}
+  .story-img{position:relative;display:block;height:112px;border-radius:12px;overflow:hidden}
+  .story-txt{position:static;display:block;margin-top:6px;color:var(--ink);font-size:.8rem;text-align:center;font-stretch:90%}
+  /* deal card: one compact, centred campaign card */
+  .hero{margin-top:16px}
+  .banner{min-height:0;height:auto;border-radius:16px;text-align:center}
+  .banner-img::after{background:linear-gradient(#000000a6,#000000cc)!important}
+  .banner-copy{padding:22px 18px 20px;display:flex;flex-direction:column;align-items:center}
+  .banner h1,.banner h2{font-size:1.55rem}
+  .cd{justify-content:center;margin:10px 0 14px}
+  .cd b{font-size:2rem}
+  .banner-cta{justify-content:center}
+  .banner-cta .btn{min-height:44px;padding:0 26px;border-radius:999px}
+  .hero-dots{margin-top:4px}
+  /* hey card like KFC: picture left, centred text and pill button right */
+  .hey{grid-template-columns:44% 1fr;padding:12px;gap:4px 12px;border-radius:16px;text-align:center}
+  .hey-img{width:100%;height:96px;grid-row:span 2}
+  .hey-copy{align-self:end}
+  .hey h2{font-size:1rem}.hey p{font-size:.78rem;font-style:italic;font-weight:600;color:var(--ink)}
+  .hey .btn{justify-self:center;border-radius:999px;min-height:40px;padding:0 22px}
+  /* explore menu: orange italic names */
+  .cat b{color:var(--btn)}
+  /* tab bar: bold uppercase like KFC */
+  .tabbar{background:#fff}
+  .tabbar a{font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+  .tabbar a[aria-current]{color:var(--btn)}
+  .tabbar .i{stroke-width:2.2}
+}
+
+/* v7 tidy: fewer decorations on phones */
+@media (max-width:640px){
+  .promo-band .coin{display:none}
+  .sec{padding-block:28px}
+  .tabbar a{font-size:.62rem;letter-spacing:0}
+}

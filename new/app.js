@@ -93,7 +93,7 @@
   function renderHeader() {
     const s = cur();
     const where = cls => `<button class="where ${cls}" type="button" data-act="store">${ic('pin')}<span><small>${mode === 'delivery' ? 'Delivering from' : 'Picking up from'}</small>${s ? esc(s.name) : 'Select store'}</span>${ic('down')}</button>`;
-    $('#modebar').innerHTML = `<div class="wrap modebar-in"><div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div>${where('where-m')}</div>`;
+    $('#modebar').innerHTML = `<div class="wrap modebar-in"><div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div>${s ? `<button class="where-line" type="button" data-act="store">${ic('pin')}<span>${mode === 'delivery' ? 'Delivery' : 'Pickup'} from <b>${esc(s.name)}</b></span><em>Change</em></button>` : ''}</div>`;
     hdr.innerHTML = `<div class="wrap hdr-in">
       <button class="iconbtn burger" type="button" data-act="drawer" aria-label="Open menu">${ic('menu')}</button>
       <a class="logo" href="./" aria-label="Peri-Peri Guys home"><img src="${P.logo}" alt="" width="52" height="52" onerror="this.remove()"><span>PERI-PERI <b>GUYS</b></span></a>
@@ -152,7 +152,7 @@
       ];
       const s = cur();
       return `
-      <section class="stories" aria-label="What’s new"><div class="wrap">${rail('st', stories.map(([tag, t, im, h]) => `<a class="story" href="${h}"><span class="story-img">${photo(im, '', false, '150px')}</span><span class="story-txt"><small>${tag}</small>${t}</span></a>`).join(''), 'rail-stories')}</div></section>
+      <section class="stories" aria-label="What’s new"><div class="wrap">${rail('st', stories.map(([tag, t, im, h]) => `<a class="story" href="${h}"><span class="story-img">${photo(im, '', false, '150px')}</span><span class="story-txt">${t}</span></a>`).join(''), 'rail-stories')}</div></section>
 
       <section class="wrap hero" aria-roledescription="carousel" aria-label="Offers" id="hero">
         <div class="hero-track">${banners.map(([c, e, h, p, pr, im, id], k) => `<article class="banner ${c}" aria-roledescription="slide" aria-label="${k + 1} of ${banners.length}">
@@ -456,7 +456,7 @@
     if (d.act === 'checkout') { save('ppg4-last', bag); return open('Checkout', `<div class="sh-h"><h2>Checkout</h2><button class="iconbtn" type="button" data-act="close" aria-label="Close">${ic('x')}</button></div>
       <ol class="steps"><li class="on"><b>Your details</b><span>Name, phone and email</span></li><li><b>${mode === 'delivery' ? 'Delivery address' : 'Pickup time'}</b><span>${mode === 'delivery' ? 'Where and when' : 'ASAP or schedule'}</span></li><li><b>Payment</b><span>Card, Apple Pay or Google Pay</span></li></ol>
       <p class="hint">This is the layout preview. Real checkout and payments are built in the ordering-system phase.</p><button class="btn btn-ink btn-block" type="button" data-act="close" data-first>Back to menu</button>`); }
-    if (d.mode) { mode = d.mode; save('ppg4-mode', mode); renderHeader(); renderBag(); if (layerKind === 'Choose a restaurant') layer.onclick2(); return; }
+    if (d.mode) { mode = d.mode; save('ppg4-mode', mode); renderHeader(); renderBag(); if (layerKind === 'Choose a restaurant') layer.onclick2(); else if (!cur()) storeSheet(); return; }
     if (d.pick) { storeId = d.pick; save('ppg4-store', storeId); renderHeader(); renderBag(); if (page === 'home') { main.innerHTML = pages.home(); wire(); } close(); toast(`${mode === 'delivery' ? 'Delivering from' : 'Picking up from'} ${cur().name}`); const n = storeNext; storeNext = null; if (n) setTimeout(n, 260); return; }
     if (d.add) return add(d.add);
     if (d.open) return add(d.open);
