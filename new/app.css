@@ -879,3 +879,87 @@ h1,h2,h3{font-variation-settings:"wdth" 88}
 .banner .bprice{display:none}
 @media (max-width:640px){.msec{margin-bottom:8px}}
 @media (max-width:1560px){.hsearch{display:none}.sbtn{display:grid}}
+
+/* v10: real logo lockup, floating 3D bucket, KFC-scale phone layout */
+.lockup{--H:46px;display:flex;align-items:center;gap:6px;flex:none}
+.lockup i{display:block;flex:none}
+.lg-r{height:var(--H);width:calc(var(--H) * 217 / 207);background:var(--logo) no-repeat;background-size:100% auto;background-position:0 calc(var(--H) * -8 / 207)}
+.lg-w{--W:calc(var(--H) * .8);height:var(--W);width:calc(var(--W) * 217 / 124);background:var(--ink);-webkit-mask:var(--logo) no-repeat;mask:var(--logo) no-repeat;-webkit-mask-size:100% auto;mask-size:100% auto;-webkit-mask-position:0 calc(var(--W) * -221 / 124);mask-position:0 calc(var(--W) * -221 / 124)}
+.ftr .lockup{--H:40px}
+.dr-h .lockup{--H:36px}
+.bucket{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .bucket:has(b.bump){animation:wob .6s var(--ease)}
+  @keyframes wob{25%{transform:rotate(-10deg) scale(1.08)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
+}
+@media (max-width:920px){
+  :root{--hdr:56px}
+  .hdr-in{min-height:56px}
+  .hdr .lockup{--H:40px}
+  .hdr .bagbtn{display:none}
+  .bucket{display:block;position:fixed;right:10px;top:44vh;z-index:55;width:64px;height:64px;padding:0;border:0;border-radius:0;background:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
+  .bucket svg{display:block;width:100%;height:100%}
+  .bucket b{position:absolute;inset:auto 0 auto 0;top:33px;min-width:0;height:auto;padding:0;border:0;border-radius:0;background:none;color:#fff;font:900 1.2rem/1 var(--f);font-style:italic;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .bagbar{display:none!important}
+  body,body:has(#bagbar:not([hidden])){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media (max-width:640px){
+  /* Delivery / Pickup like KFC */
+  .modebar{padding-bottom:12px}
+  .modebar .modes{gap:12px}
+  .modebar .mode,body[data-page="menu"] .modebar .mode{height:40px;border-radius:8px;border:1.5px solid var(--brand);background:#F6F6F7;font-size:1rem;gap:8px}
+  .modebar .mode.on{background:var(--brand-50);border-width:1.5px}
+  .modebar .mode .i{width:20px;height:20px}
+  .where-line{font-size:.8rem;min-height:36px}
+  /* stories */
+  .rail-stories{grid-auto-columns:96px;gap:12px}
+  .story-img{width:96px;height:118px;aspect-ratio:auto;border-radius:8px}
+  .story-txt{font-size:.68rem;margin-top:6px}
+  /* deal card */
+  .banner{min-height:0;border-radius:16px}
+  .banner-copy{padding:18px 16px}
+  .banner h1,.banner h2{font-size:1.15rem;line-height:1.1}
+  .cd b{font-size:1.9rem}.cd small{font-size:.6rem}.cd i{font-size:1.4rem}
+  .banner .btn{min-height:38px;font-size:.82rem;padding:0 18px}
+  /* hey card */
+  .hey{border-radius:16px;padding:10px 12px;gap:10px}
+  .hey h2{font-size:.88rem}.hey p{font-size:.72rem;font-style:italic;font-weight:600}
+  .hey .btn{min-height:36px;font-size:.82rem;padding:0 18px}
+  /* section titles */
+  .sec-h h2,.msec .sec-h h2{font-size:1.08rem}
+  .sec-h h2::before{width:5px}
+  .more{font-size:.85rem}
+  /* one button system */
+  .btn{min-height:40px;border-radius:8px;font-size:.85rem}
+  .btn-brand,.dealbar{background:linear-gradient(180deg,#D9551A,#C24510);box-shadow:0 6px 14px -8px rgba(201,74,18,.9)}
+  .dealbar{height:36px;border-radius:8px;font-size:.78rem}
+  /* cards (menu, best sellers, deals) */
+  .card{padding:10px;border-radius:12px}
+  .card h3{font-size:.78rem;line-height:1.15;min-height:2.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .card-img{aspect-ratio:1;border-radius:8px}
+  .rail-best{grid-auto-columns:44%;gap:12px}
+  /* categories */
+  .rail-cats{grid-auto-columns:76px}.cat-img{width:64px;height:64px}
+  .cat b{font-size:.7rem}
+  /* tab bar like KFC */
+  .tabbar a{font-size:.62rem;font-weight:600;letter-spacing:.01em;gap:3px}
+  .tabbar .i{width:24px;height:24px;stroke-width:2}
+}
+@media (max-width:640px){
+  .banner .btn,.hey .btn,.promo-band .btn{min-height:40px;border-radius:8px}
+  .banner .btn{min-height:38px}
+  .pb-img{max-height:140px}
+  .pb-copy h2{font-size:1.3rem}.pb-copy p{font-size:.85rem}
+}
+@media (max-width:920px){.bucket{width:68px;height:68px}.bucket b{top:35px}}
+@media (max-width:640px){
+  .card h3{display:block;-webkit-line-clamp:unset;overflow:visible;min-height:2.3em}
+  .banner-copy{align-items:center;text-align:center}
+  .hey{grid-template-columns:42% 1fr;min-height:0}
+  .hey-img{width:100%;height:104px;aspect-ratio:auto;border-radius:10px;overflow:hidden}
+  .hey-img img{width:100%;height:100%;object-fit:cover}
+  .hey h2{font-size:.85rem;line-height:1.15}
+  .hey p{margin-top:2px}
+  .hey .btn{margin-top:8px}
+}
+@media (max-width:640px){.card h3{min-height:3.45em}}

@@ -2,15 +2,11 @@
 (() => {
   // ------------------------------------------------------------------ data
   const SITE = 'https://periperiguys.com';
-  const img = (id, w = 800) => `${SITE}/pluto-images/${id}?w=${w}&fit=cover`;
-  const prod = id => `${SITE}/pluto-images/external-images/${id}.jpg?w=600&h=600&fit=cover`;
+  const loc = k => `img/${k}-800.webp`;   // the restaurant's own photos, hosted with the site (fast, and not blocked by periperiguys.com)
   const P = {
-    logo: `${SITE}/pluto-images/46f118a2-d122-458c-823a-67cee38dd9e6.png?h=104&dpr=2&fit=cover`,
-    whole: img('d80d3a48-97d4-4731-a21f-314abaa578dd'), wings: prod('UB0AHzrjjUvY-ZmnliwFZvvkb'), sandwich: prod('oHYmCWJAX42x-cvTUTIhRAPMa'),
-    skewers: prod('CZb40aVuM5jC-rvM4YRrdyOyK'), bowl: prod('EHlO40PxryQ7-joFpm5Dfemjx'), tenders: prod('WtYdnrsGm3Bo-hYFhGTHdKf7I'),
-    bogo: prod('HstHkxn8yNmi-2aM2x1CGJ5R3'), sides: img('9f423590-be94-4ef4-90de-e4c56623666b'), shakes: img('71bfaa28-fb90-41ff-a5a7-d05ece092ebe.jpg'),
-    store: img('5ece26bd-39ec-4483-b997-2960209409c7', 1200), story: img('71d1c239-d06e-4c2b-8f7a-7b99f62c65e2'),
-    rewards: img('9ae04eee-3dbf-4e33-896c-999aa9422ccd'), catering: img('d6adb646-cd38-45ef-8f8e-b54b-42eca19a12c7', 1200)
+    logo: 'img/logo.webp', logoHi: 'img/logo.webp',
+    whole: loc('whole'), wings: loc('wings'), sandwich: loc('sandwich'), skewers: loc('skewers'), bowl: loc('bowl'), tenders: loc('tenders'),
+    bogo: loc('bogo'), sides: loc('sides'), shakes: loc('shakes'), store: loc('store'), story: loc('story'), rewards: loc('rewards'), catering: loc('bogo')
   };
   // Every restaurant is one entry here. Adding branch 3…22 means adding rows, not changing the design.
   const STORES = [
@@ -59,10 +55,10 @@
   const ic = (n, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
   const chick = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M40 10c6 0 12 6 12 14 0 6-3 10-7 12l-4 14c-1 3-4 4-6 2l-3-4-5 6c-2 2-6 1-6-2l1-8-6-1c-3-1-4-5-1-7l8-6c-2-8 5-20 17-20z"/></svg>';
   window.__ppgImg = el => el.replaceWith(Object.assign(document.createElement('span'), {className: 'ph', innerHTML: chick}));
-  const sized = (src, w) => src.replace(/([?&])w=\d+/, `$1w=${w}`).replace(/([?&])h=\d+/, `$1h=${w}`);
+  const sized = (src, w) => src.replace(/-\d+\.webp$/, `-${w}.webp`);
   const photo = (src, alt = '', eager, sizes = '(max-width:600px) 45vw, 300px') => {
     if (!src) return `<span class="ph">${chick}</span>`;
-    const set = /[?&]w=\d+/.test(src) ? ` srcset="${[200, 400, 800, 1200].map(w => `${sized(src, w)} ${w}w`).join(', ')}" sizes="${sizes}"` : '';
+    const set = /-\d+\.webp$/.test(src) ? ` srcset="${[400, 800, 1200].map(w => `${sized(src, w)} ${w}w`).join(', ')}" sizes="${sizes}"` : '';
     return `<img src="${src}"${set} alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async" onerror="__ppgImg(this)">`;
   };
   const store_ = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -94,9 +90,10 @@
     const s = cur();
     const where = cls => `<button class="where ${cls}" type="button" data-act="store">${ic('pin')}<span><small>${mode === 'delivery' ? 'Delivering from' : 'Picking up from'}</small>${s ? esc(s.name) : 'Select store'}</span>${ic('down')}</button>`;
     $('#modebar').innerHTML = `<div class="wrap modebar-in"><div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div>${s ? `<button class="where-line" type="button" data-act="store">${ic('pin')}<span>${mode === 'delivery' ? 'Delivery' : 'Pickup'} from <b>${esc(s.name)}</b></span><em>Change</em></button>` : ''}</div>`;
+    if (!$('#bucket')) document.body.insertAdjacentHTML('beforeend', `<button class="bagbtn bucket" id="bucket" type="button" data-act="bag" aria-label="Your bag, ${count()} items">${bucketSVG}<b>${count()}</b></button>`);
     hdr.innerHTML = `<div class="wrap hdr-in">
       <button class="iconbtn burger" type="button" data-act="drawer" aria-label="Open menu">${ic('menu')}</button>
-      <a class="logo" href="./" aria-label="Peri-Peri Guys home"><img src="${P.logo}" alt="" width="52" height="52" onerror="this.remove()"><span>PERI-PERI <b>GUYS</b></span></a>
+      ${logoHTML()}
       <div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div>
       ${where('')}
       <nav class="hnav" aria-label="Main"><a href="${link('menu')}"${page === 'menu' ? ' aria-current="page"' : ''}>Menu</a>${[['deals', 'Deals'], ['rewards', 'Rewards'], ['locations', 'Locations']].map(([p, t]) => `<a href="${link(p)}"${page === p || (p === 'locations' && page === 'store') ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
@@ -108,7 +105,7 @@
       </div></div>`;
   }
   $('#ftr').innerHTML = `<div class="wrap ftr-in">
-    <div class="ftr-brand"><a class="logo" href="./"><img src="${P.logo}" alt="" width="52" height="52" onerror="this.remove()"><span>PERI-PERI <b>GUYS</b></span></a>
+    <div class="ftr-brand">${logoHTML()}
       <div class="social">${[['fb', 'Facebook'], ['ig', 'Instagram'], ['tt', 'TikTok'], ['yt', 'YouTube']].map(([i, t]) => `<a href="#" aria-label="${t}">${ic(i)}</a>`).join('')}</div></div>
     <nav class="ftr-links" aria-label="Footer">${[['Store locator', 'locations'], ['Track order', 'orders'], ['Catering', 'catering'], ['Rewards', 'rewards'], ['Careers', 'careers'], ['Franchising', 'franchising'], ['Our story', 'story'], ['Contact us', 'contact'], ['Nutrition & allergens', 'nutrition'], ['Terms & conditions', 'terms'], ['Privacy policy', 'privacy'], ['Gift cards', 'giftcards']].map(([t, p]) => `<a href="${link(p)}">${t}</a>`).join('')}</nav>
     <div class="apps apps-col">${appBadges()}</div></div>
@@ -124,6 +121,11 @@
   const title = (t, more) => `<div class="sec-h"><h2>${t}</h2>${more ? `<a class="more" href="${more[1]}">${more[0]}</a>` : ''}</div>`;
   const addBtn = m => `<button class="add" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}">${ic('plus')}<span>Add</span></button>`;
   const favBtn = m => `<button class="fav${favs.has(m.id) ? ' on' : ''}" type="button" data-fav="${m.id}" aria-pressed="${favs.has(m.id)}" aria-label="Save ${esc(m.name)} to favorites">${ic('star')}</button>`;
+  function logoHTML() { return `<a class="logo lockup" href="./" aria-label="Peri-Peri Guys home" style="--logo:url('${P.logoHi}')"><i class="lg-r"></i><i class="lg-w"></i></a>`; }
+  const bucketSVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="bk-b" x1="0" x2="1"><stop offset="0" stop-color="#B7400C"/><stop offset=".3" stop-color="#F26A21"/><stop offset=".55" stop-color="#FF9152"/><stop offset=".8" stop-color="#E5581A"/><stop offset="1" stop-color="#A9380A"/></linearGradient><linearGradient id="bk-r" x1="0" x2="1"><stop offset="0" stop-color="#e9e9ec"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d9d9de"/></linearGradient></defs>
+    <path d="M7 15h50l-5.5 41.5c-.3 2.4-9 4.5-19.5 4.5s-19.2-2.1-19.5-4.5z" fill="url(#bk-b)"/>
+    <path d="M8.2 21.5c6 2.6 41.6 2.6 47.6 0l-.6 4.8c-6.5 2.6-39.9 2.6-46.4 0z" fill="#141414"/>
+    <ellipse cx="32" cy="15" rx="26" ry="6.5" fill="url(#bk-r)"/><ellipse cx="32" cy="15" rx="22" ry="4.2" fill="#7A2806"/><path d="M10 15c0 2.3 9.8 4.2 22 4.2s22-1.9 22-4.2" fill="none" stroke="#5b1d03" stroke-width="1.2" opacity=".6"/></svg>`;
   const card = m => `<article class="card">
       <button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
       <div class="card-top"><h3>${esc(m.name)}</h3>${favBtn(m)}</div>
@@ -397,7 +399,7 @@
     if (e.key === 'Tab') { const f = $$('button, a[href], input, select', layer).filter(x => !x.disabled); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
   });
 
-  const drawer = () => open('Menu', `<div class="dr-h"><a class="logo" href="./"><span>PERI-PERI <b>GUYS</b></span></a><button class="iconbtn" type="button" data-act="close" aria-label="Close">${ic('x')}</button></div>
+  const drawer = () => open('Menu', `<div class="dr-h">${logoHTML()}<button class="iconbtn" type="button" data-act="close" aria-label="Close">${ic('x')}</button></div>
     <a class="btn btn-ink btn-block" href="${link('account')}">Sign in or join</a>
     <nav class="dr-nav" aria-label="All pages">${[['Menu', 'menu'], ['Deals', 'deals'], ['Rewards', 'rewards'], ['Locations', 'locations'], ['Track order', 'orders'], ['Catering', 'catering'], ['Gift cards', 'giftcards'], ['Our story', 'story'], ['Careers', 'careers'], ['Franchising', 'franchising'], ['Contact us', 'contact']].map(([t, p]) => `<a href="${link(p)}">${t}${ic('right')}</a>`).join('')}</nav>`, 'drawer');
 
