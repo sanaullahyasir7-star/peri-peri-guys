@@ -157,7 +157,7 @@
       <section class="wrap hero" aria-roledescription="carousel" aria-label="Offers" id="hero">
         <div class="hero-track">${banners.map(([c, e, h, p, pr, im, id], k) => `<article class="banner ${c}" aria-roledescription="slide" aria-label="${k + 1} of ${banners.length}">
           <div class="banner-copy">${k === 0 ? `<h1>${h}</h1>` : `<h2>${h}</h2>`}${k === 0 ? `<div class="cd" aria-label="Deal ends soon">${['Days', 'Hours', 'Mins', 'Secs'].map((u, j) => `${j ? '<i>:</i>' : ''}<span><b data-cd="${j}">00</b><small>${u}</small></span>`).join('')}</div>` : `<p>${p}</p>`}${pr ? `<span class="bprice">${pr}</span>` : ''}
-            <div class="banner-cta">${id ? `<button class="btn ${c === 'brand' ? 'btn-ink' : 'btn-brand'}" type="button" data-add="${id}">Order now${pr ? `<span class="bp"> · ${pr}</span>` : ''}</button>` : `<a class="btn btn-brand" href="${link('catering')}">Request catering</a>`}<a class="btn btn-line see" href="${link('menu')}">See menu</a></div></div>
+            <div class="banner-cta">${id ? `<button class="btn ${c === 'brand' ? 'btn-ink' : 'btn-brand'}" type="button" data-add="${id}">${pr ? `Order for ${pr}` : 'Order now'}</button>` : `<a class="btn btn-brand" href="${link('catering')}">Request catering</a>`}<a class="btn btn-line see" href="${link('menu')}">See menu</a></div></div>
           <div class="banner-img">${photo(im, '', k === 0, '(max-width:920px) 100vw, 680px')}</div></article>`).join('')}</div>
         <div class="hero-dots">${banners.map((_, k) => `<button type="button" data-slide="${k}" aria-label="Offer ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
       </section>
@@ -174,7 +174,7 @@
         <div class="pb-copy"><h2>Earn free food on every order.</h2><p>Join free, collect points every time you order and unlock app-only deals.</p><div class="banner-cta"><a class="btn btn-brand" href="${link('account')}">Join now</a><a class="btn btn-line-w" href="${link('rewards')}">How it works</a></div></div>
         <div class="pb-img">${photo(P.rewards, '', false, '(max-width:920px) 100vw, 600px')}<span class="coin c1">+50</span><span class="coin c2">${ic('star')}</span></div></div></section>
 
-      <section class="wrap sec" aria-labelledby="h-best">${title('<span id="h-best">Best sellers</span>', ['View all', link('menu')])}${rail('best', MENU.filter(m => m.best).map(best).join(''), 'rail-best')}</section>
+      <section class="wrap sec" aria-labelledby="h-best">${title('<span id="h-best">Best sellers</span>', ['View all', link('menu')])}${rail('best', MENU.filter(m => m.best).map(card).join(''), 'rail-best')}</section>
       <section class="wrap sec" id="deals" aria-labelledby="h-deals">${title('<span id="h-deals">Top deals</span>', ['All deals', link('deals')])}<div class="grid4">${MENU.filter(m => m.deal).concat(MENU.filter(m => m.id === 'tenders')).map(card).join('')}</div></section>
 
       <section class="wrap sec" id="find" aria-labelledby="h-find">${title('<span id="h-find">Find a store</span>', ['All locations', link('locations')])}
@@ -261,7 +261,7 @@
           <div class="loc-cta"><a class="btn btn-ink" href="${maps(s)}" target="_blank" rel="noopener">${ic('pin')} Directions</a><button class="btn btn-line" type="button" data-order-at="${s.id}" data-mode-set="delivery">Delivery</button></div></div>
         <div class="store-box"><h2>Good to know</h2><ul class="ticks"><li>Zabiha Halal chicken</li><li>Dine in, pickup and delivery</li><li>Catering for groups</li><li>Order ahead in the app</li></ul></div>
       </section>
-      <section class="wrap sec" aria-labelledby="h-pop">${title(`<span id="h-pop">Popular at ${esc(s.name)}</span>`, ['Full menu', link('menu')])}${rail('pop', MENU.filter(m => m.best).map(best).join(''), 'rail-best')}</section>
+      <section class="wrap sec" aria-labelledby="h-pop">${title(`<span id="h-pop">Popular at ${esc(s.name)}</span>`, ['Full menu', link('menu')])}${rail('pop', MENU.filter(m => m.best).map(card).join(''), 'rail-best')}</section>
       <section class="wrap sec" aria-labelledby="h-oth">${title('<span id="h-oth">Other locations</span>', ['All locations', link('locations')])}<div class="loc-list">${STORES.filter(x => x !== s).map(x => `<div class="loc-item">${locCard(x)}</div>`).join('')}</div></section>`;
     },
 

@@ -839,3 +839,43 @@ h1,h2,h3{font-variation-settings:"wdth" 88}
   .msec{padding-top:4px;margin-top:0}
   .msec+.msec{padding-top:20px}
 }
+
+/* v9: logo + name, one button system, even spacing, tidy footer */
+.logo img{width:auto;height:44px;aspect-ratio:217/200;object-fit:cover;object-position:50% 0}
+.logo img+span{display:inline;color:var(--ink);font-style:italic}
+.logo b{color:var(--brand)}
+.btn{border-radius:10px;min-height:48px;padding:0 22px;font:900 .95rem/1 var(--f);font-stretch:88%;font-style:italic;text-transform:uppercase;letter-spacing:.01em;box-shadow:none}
+.btn-brand,.dealbar{background:var(--btn);color:#fff;box-shadow:none}
+.btn-brand:hover,.dealbar:hover{background:var(--btn-600)}
+.btn-line-w{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.dealbar{border-radius:10px;height:44px}
+.hey p{text-decoration:none;font-style:normal}
+.hey p *{text-decoration:none}
+@media (max-width:640px){
+  .hdr .logo img{height:40px}
+  .logo span{font-size:1.3rem}
+  .sec{margin-top:28px;padding:0}
+  .ftr{margin-top:32px}
+  .banner .btn,.hey .btn,.promo-band .btn{border-radius:10px;min-height:46px}
+  .promo-band .banner-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .promo-band .banner-cta .btn{width:100%;padding:0 10px}
+  .rail-best{grid-auto-columns:46%}
+  /* footer */
+  .ftr-in{gap:20px}
+  .ftr-brand{flex-direction:row;align-items:center;justify-content:space-between}
+  .ftr .logo img{height:36px}.ftr .logo span{font-size:1.15rem}
+  .social{gap:6px}.social a{width:40px;height:40px;box-shadow:inset 0 0 0 1.5px #d4d4d8}
+  .social a .i{width:16px;height:16px}
+  .ftr-links{grid-template-columns:1fr 1fr;text-align:left;gap:0 16px;border-top:1px solid var(--line);padding-top:8px}
+  .ftr-links a{justify-content:flex-start;min-height:40px;font-size:.9rem;font-weight:600}
+  .ftr-end{align-items:flex-start;text-align:left;font-size:.78rem;gap:4px;border-top:1px solid var(--line)}
+}
+@media (max-width:920px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  body:has(#bagbar:not([hidden])){padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+}
+.pick{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:8px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.srow.on .pick{background:var(--btn);color:#fff;box-shadow:none}
+.banner .bprice{display:none}
+@media (max-width:640px){.msec{margin-bottom:8px}}
+@media (max-width:1560px){.hsearch{display:none}.sbtn{display:grid}}
