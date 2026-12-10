@@ -466,3 +466,112 @@ h1,h2,h3{font-weight:900;font-stretch:78%;letter-spacing:.005em}
   .cd{gap:6px}.cd b{font-size:2rem}.cd i{font-size:1.6rem}
 }
 @media(max-width:920px){.banner{grid-template-rows:170px auto}.banner-img{min-height:170px}.story{height:124px}}
+
+/* ===== Audit fixes (layout v5) ===== */
+:root{--btn:#C94A12;--btn-600:#A93C0C}
+/* 9: comfortable multi-line headings */
+h1,h2,h3{line-height:1.08}
+.banner h1{font-size:clamp(2.4rem,4.4vw,4rem)}
+/* 11: buttons with small text pass WCAG AA (4.7:1); brand orange stays for marks and surfaces */
+.btn-brand,.dealbar,.add,.bagbar button,.toast button{background:var(--btn)}
+.btn-brand{box-shadow:0 4px 0 var(--btn-600),0 6px 14px -6px #C94A1280}
+.btn-brand:hover,.dealbar:hover,.add:hover{background:var(--btn-600)}
+.dealbar{box-shadow:0 4px 0 var(--btn-600)}.dealbar:active{box-shadow:0 1px 0 var(--btn-600)}
+/* 13: no currency code on price flags */
+.flag::before{content:none}
+.flag{padding:12px 14px 10px}
+/* 8: nothing under 11px */
+.cd small{font-size:.7rem}
+.story-txt small{font-size:.7rem}
+.appb small{font-size:.72rem}
+.tabbar a{font-size:.75rem}
+/* 10: 44px tap areas without changing the look */
+.more{min-height:44px}
+.ftr-links a{display:inline-flex;align-items:center;min-height:44px}
+.social a{width:44px;height:44px}
+.card .fav,.card .fav:hover{width:44px;height:44px;margin:-12px -12px -8px 0}
+.hero-dots{gap:0;margin-top:6px}
+.hero-dots button{position:relative;width:28px;height:28px;background:none;border-radius:0}
+.hero-dots button::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:99px;background:#d6d0c9;transition:width .3s,margin .3s,background .3s}
+.hero-dots button[aria-current]{width:40px;background:none}
+.hero-dots button[aria-current]::before{width:28px;margin-left:-14px;background:var(--brand)}
+/* 20: one spacing rhythm */
+.sec{margin-top:64px}
+.hero{margin-top:24px}.hey{margin-top:24px}
+/* mobile bar with Delivery / Pickup + store (scrolls away; desktop keeps it in the header) */
+.modebar{display:none}
+.sbtn{display:none}
+
+@media(max-width:920px){
+  :root{--hdr:60px}
+  /* 3: only the slim logo + bag row stays sticky */
+  .hdr-in{flex-wrap:nowrap;height:var(--hdr);padding:0}
+  .hdr .modes,.hdr .where{display:none}
+  .hdr-end{margin-left:auto;gap:4px}
+  .logo img{height:40px}
+  .sbtn{display:grid}
+  .modebar{display:block;padding:10px 0 4px}
+  .modebar-in{display:grid;gap:8px}
+  .modebar .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;width:auto}
+  .modebar .mode{justify-content:center;height:44px;font-size:.95rem}
+  /* 4: store picker as a full-width line, never truncated */
+  .where-m{display:flex;max-width:none;width:100%;height:48px}
+  .where-m span{flex:1}
+  /* 1/2: compact image-led hero with text on top */
+  .hero{margin-top:12px}
+  .banner{position:relative;display:block;min-height:0;height:300px;grid-template-rows:none}
+  .banner-img{position:absolute;inset:0;min-height:0}
+  .banner-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 15%,#000000d9 68%)}
+  .banner.brand .banner-img::after{background:linear-gradient(180deg,#0000 10%,#C94A12f2 68%)}
+  .banner.cream{color:#fff}
+  .banner-copy{position:absolute;left:0;right:0;bottom:0;padding:18px;z-index:1}
+  .banner h1,.banner h2{font-size:1.75rem}
+  .banner p,.bprice,.banner .see{display:none}
+  .cd{margin:8px 0 12px}.cd b{font-size:1.7rem}.cd i{font-size:1.3rem}
+  .banner-cta .btn{min-height:44px}
+  /* 16: tidy hello card */
+  .hey{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:6px 12px;padding:10px}
+  .hey-img{width:96px;height:72px;grid-row:span 2}
+  .hey h2{font-size:1.1rem}.hey p{font-size:.85rem;line-height:1.35}
+  .hey .btn{grid-column:2;width:auto;justify-self:start;min-height:40px;padding:0 16px;font-size:.85rem}
+  /* 20 */
+  .sec{margin-top:40px}.hey{margin-top:16px}
+  .sec-h{margin-bottom:12px}
+  /* 14: smaller circles so the row reads as scrollable */
+  .rail-cats{grid-auto-columns:84px;gap:8px}.cat{padding:6px 2px;gap:8px}.cat-img{width:72px;height:72px}.cat b{font-size:.82rem}
+  /* rewards band compact */
+  .pb-img{height:150px}
+  .pb-copy{padding:20px}.pb-copy h2{font-size:1.6rem}.pb-copy p{margin:8px 0 16px;font-size:.92rem}
+  /* 6: no placeholder map on phones */
+  .finder-map{display:none}
+  .finder-l{padding:14px}
+  .fnote{display:none}
+  /* 5: compact app strip */
+  .app-band{display:flex;align-items:center;min-height:0;padding:18px;gap:12px}
+  .app-band::before,.ab-phone{display:none}
+  .ab-copy{text-align:left;padding:0}.ab-copy h2{font-size:1.25rem}.ab-copy p{font-size:.85rem;margin:6px 0 12px}
+  .ab-copy .apps{justify-content:flex-start}
+  .appb{height:42px;padding:0 12px}
+  /* 18: footer without the duplicate badges */
+  .ftr .apps-col{display:none}
+  .ftr{padding-top:28px}
+  /* 7: menu page — thin category strip, search behind an icon */
+  .msearch{display:none;margin-bottom:14px}.msearch.open{display:block}
+  .rail-mcats{padding:8px 2px;gap:6px}
+  .rail-mcats a{height:38px;padding:0 12px 0 4px;font-size:.78rem;gap:6px}
+  .ci{width:30px;height:30px}
+  .order-layout{margin-top:14px}
+  .msec{margin-bottom:28px}
+  .msec .sec-h{margin-bottom:10px}
+  .sec-h h2{font-size:1.4rem}
+}
+@media(max-width:380px){.banner h1,.banner h2{font-size:1.5rem}.modebar .mode{font-size:.85rem}}
+@media(max-width:920px){
+  .banner{height:auto;min-height:320px;display:flex;align-items:flex-end}
+  .banner-copy{position:relative;padding:20px 18px 18px}
+  .ftr .logo{order:0}
+  .ftr-links a{justify-content:center}
+  .rail-mcats a{height:44px}
+  .logo img{height:44px}
+}
+@media(max-width:920px){.where-m{order:2}.modebar .modes{order:1}}

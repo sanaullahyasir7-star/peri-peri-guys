@@ -59,7 +59,12 @@
   const ic = (n, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
   const chick = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M40 10c6 0 12 6 12 14 0 6-3 10-7 12l-4 14c-1 3-4 4-6 2l-3-4-5 6c-2 2-6 1-6-2l1-8-6-1c-3-1-4-5-1-7l8-6c-2-8 5-20 17-20z"/></svg>';
   window.__ppgImg = el => el.replaceWith(Object.assign(document.createElement('span'), {className: 'ph', innerHTML: chick}));
-  const photo = (src, alt = '', eager) => src ? `<img src="${src}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" onerror="__ppgImg(this)">` : `<span class="ph">${chick}</span>`;
+  const sized = (src, w) => src.replace(/([?&])w=\d+/, `$1w=${w}`).replace(/([?&])h=\d+/, `$1h=${w}`);
+  const photo = (src, alt = '', eager, sizes = '(max-width:600px) 45vw, 300px') => {
+    if (!src) return `<span class="ph">${chick}</span>`;
+    const set = /[?&]w=\d+/.test(src) ? ` srcset="${[200, 400, 800, 1200].map(w => `${sized(src, w)} ${w}w`).join(', ')}" sizes="${sizes}"` : '';
+    return `<img src="${src}"${set} alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async" onerror="__ppgImg(this)">`;
+  };
   const store_ = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
@@ -84,17 +89,20 @@
 
   // ------------------------------------------------------------------ layout: header, footer, tab bar
   const hdr = $('#hdr');
-  const modeBtn = (m, label, icon) => `<button type="button" class="mode${mode === m ? ' on' : ''}" data-mode="${m}" aria-pressed="${mode === m}">${ic(icon)}<span><small>${m === 'delivery' ? 'To' : 'From'}</small>${label}</span></button>`;
+  const modeBtn = (m, label, icon) => `<button type="button" class="mode${mode === m ? ' on' : ''}" data-mode="${m}" aria-pressed="${mode === m}">${ic(icon)}<span>${label}</span></button>`;
   function renderHeader() {
     const s = cur();
+    const where = cls => `<button class="where ${cls}" type="button" data-act="store">${ic('pin')}<span><small>${mode === 'delivery' ? 'Delivering from' : 'Picking up from'}</small>${s ? esc(s.name) : 'Select store'}</span>${ic('down')}</button>`;
+    $('#modebar').innerHTML = `<div class="wrap modebar-in"><div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div>${where('where-m')}</div>`;
     hdr.innerHTML = `<div class="wrap hdr-in">
       <button class="iconbtn burger" type="button" data-act="drawer" aria-label="Open menu">${ic('menu')}</button>
       <a class="logo" href="./" aria-label="Peri-Peri Guys home"><img src="${P.logo}" alt="" width="52" height="52" onerror="this.remove()"><span>PERI-PERI <b>GUYS</b></span></a>
       <div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div>
-      <button class="where" type="button" data-act="store">${ic('pin')}<span><small>${mode === 'delivery' ? 'Delivering from' : 'Picking up from'}</small>${s ? esc(s.name) : 'Choose a restaurant'}</span>${ic('down')}</button>
+      ${where('')}
       <nav class="hnav" aria-label="Main"><a href="${link('menu')}"${page === 'menu' ? ' aria-current="page"' : ''}>Menu</a><a href="#deals">Deals</a><a href="#rewards">Rewards</a><a href="#find">Locations</a></nav>
       <div class="hdr-end">
         ${page === 'menu' ? `<label class="hsearch"><span class="sr">Search the menu</span>${ic('search')}<input id="q" type="search" placeholder="Search the menu" autocomplete="off"></label>` : ''}
+        ${page === 'menu' ? `<button class="iconbtn sbtn" type="button" data-act="search" aria-label="Search the menu">${ic('search')}</button>` : ''}
         <button class="bagbtn" type="button" data-act="bag" aria-label="Your bag, ${count()} items">${ic('bag')}<b>${count()}</b></button>
         <a class="btn btn-brand signin" href="#account">Login</a>
       </div></div>`;
@@ -109,7 +117,7 @@
     return `<a class="appb" href="${APPS.ios}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.7.9s-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3-.5 7.6 1.3 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.6-4.2zM14 5.3A4.2 4.2 0 0 0 15 2a4.3 4.3 0 0 0-2.8 1.4 4 4 0 0 0-1 3.1A3.6 3.6 0 0 0 14 5.3z"/></svg><span><small>Download on the</small>App Store</span></a>
       <a class="appb" href="${APPS.android}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M4 2.5 14 12 4 21.5c-.5-.3-.8-.8-.8-1.5V4c0-.7.3-1.2.8-1.5z"/><path fill="#FBBC04" d="m17.5 8.6-3.5 3.4 3.5 3.4 3.2-1.8c1-.6 1-2.4 0-3z"/><path fill="#EA4335" d="M14 12 4 21.5c.4.3 1 .3 1.6 0l11.9-6.1z"/><path fill="#4285F4" d="M14 12 17.5 8.6 5.6 2.5C5 2.2 4.4 2.2 4 2.5z"/></svg><span><small>Get it on</small>Google Play</span></a>`;
   }
-  $('#tabbar').innerHTML = [['home', 'Home', './'], ['menu', 'Menu', link('menu')], ['gift', 'Deals', './#deals'], ['star', 'Rewards', './#rewards'], ['user', 'Account', '#account']]
+  $('#tabbar').innerHTML = [['home', 'Home', './'], ['menu', 'Menu', link('menu')], ['receipt', 'Orders', '#orders'], ['star', 'Rewards', './#rewards'], ['user', 'Account', '#account']]
     .map(([i, t, h]) => `<a href="${h}"${(t === 'Home' && page === 'home') || (t === 'Menu' && page === 'menu') ? ' aria-current="page"' : ''}>${ic(i)}<span>${t}</span></a>`).join('');
 
   // ------------------------------------------------------------------ shared pieces
@@ -125,7 +133,7 @@
       <span class="flag">${money(m.price)}</span><button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
       <h3>${esc(m.name)}</h3><span class="card-img">${photo(m.img, '')}</span>
       <button class="btn btn-brand btn-block" type="button" data-add="${m.id}">Add to bag</button></article>`;
-  const catTile = ([id, name, im]) => `<a class="cat" href="${link('menu')}#${id}"><span class="cat-img">${photo(im, '')}</span><b>${name}</b></a>`;
+  const catTile = ([id, name, im]) => `<a class="cat" href="${link('menu')}#${id}"><span class="cat-img">${photo(im, '', false, '110px')}</span><b>${name}</b></a>`;
   const rail = (id, html, cls = '') => `<div class="rail-wrap"><button class="rail-btn prev" type="button" data-rail="${id}" data-dir="-1" aria-label="Scroll back">${ic('left')}</button>
       <div class="rail ${cls}" id="${id}">${html}</div><button class="rail-btn next" type="button" data-rail="${id}" data-dir="1" aria-label="Scroll forward">${ic('right')}</button></div>`;
   const storeRow = (s, i) => { const st = status(s); return `<li><button type="button" class="srow${s.id === storeId ? ' on' : ''}" data-pick="${s.id}">
@@ -144,32 +152,32 @@
       ];
       const s = cur();
       return `
-      <section class="stories" aria-label="What’s new"><div class="wrap">${rail('st', stories.map(([tag, t, im, h]) => `<a class="story" href="${h}"><span class="story-img">${photo(im, '')}</span><span class="story-txt"><small>${tag}</small>${t}</span></a>`).join(''), 'rail-stories')}</div></section>
+      <section class="stories" aria-label="What’s new"><div class="wrap">${rail('st', stories.map(([tag, t, im, h]) => `<a class="story" href="${h}"><span class="story-img">${photo(im, '', false, '150px')}</span><span class="story-txt"><small>${tag}</small>${t}</span></a>`).join(''), 'rail-stories')}</div></section>
 
       <section class="wrap hero" aria-roledescription="carousel" aria-label="Offers" id="hero">
         <div class="hero-track">${banners.map(([c, e, h, p, pr, im, id], k) => `<article class="banner ${c}" aria-roledescription="slide" aria-label="${k + 1} of ${banners.length}">
-          <div class="banner-copy"><span class="eyebrow">${e}</span><h2>${h}</h2>${k === 0 ? `<div class="cd" aria-label="Deal ends soon">${['Days', 'Hours', 'Mins', 'Secs'].map((u, j) => `${j ? '<i>:</i>' : ''}<span><b data-cd="${j}">00</b><small>${u}</small></span>`).join('')}</div>` : `<p>${p}</p>`}${pr ? `<span class="bprice">${pr}</span>` : ''}
-            <div class="banner-cta">${id ? `<button class="btn ${c === 'brand' ? 'btn-ink' : 'btn-brand'}" type="button" data-add="${id}">Order now</button>` : '<a class="btn btn-brand" href="#">Request catering</a>'}<a class="btn btn-line" href="${link('menu')}">See menu</a></div></div>
-          <div class="banner-img">${photo(im, '', k === 0)}</div></article>`).join('')}</div>
+          <div class="banner-copy">${k === 0 ? `<h1>${h}</h1>` : `<h2>${h}</h2>`}${k === 0 ? `<div class="cd" aria-label="Deal ends soon">${['Days', 'Hours', 'Mins', 'Secs'].map((u, j) => `${j ? '<i>:</i>' : ''}<span><b data-cd="${j}">00</b><small>${u}</small></span>`).join('')}</div>` : `<p>${p}</p>`}${pr ? `<span class="bprice">${pr}</span>` : ''}
+            <div class="banner-cta">${id ? `<button class="btn ${c === 'brand' ? 'btn-ink' : 'btn-brand'}" type="button" data-add="${id}">Order now${pr ? `<span class="bp"> · ${pr}</span>` : ''}</button>` : '<a class="btn btn-brand" href="#">Request catering</a>'}<a class="btn btn-line see" href="${link('menu')}">See menu</a></div></div>
+          <div class="banner-img">${photo(im, '', k === 0, '(max-width:920px) 100vw, 680px')}</div></article>`).join('')}</div>
         <div class="hero-dots">${banners.map((_, k) => `<button type="button" data-slide="${k}" aria-label="Offer ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
       </section>
 
       <section class="wrap hey" aria-label="Your order">
         ${last ? `<div class="hey-img">${photo(item(last[0].id).img, '')}</div><div class="hey-copy"><h2>Hey, there!</h2><p>Your go-to order is waiting.</p></div><button class="btn btn-brand" type="button" data-act="reorder">${ic('repeat')} Reorder</button>`
-          : `<div class="hey-img">${photo(P.bogo, '')}</div><div class="hey-copy"><h2>${s ? `Ordering from ${esc(s.name)}` : 'Hey, there! Where are you eating?'}</h2><p>${s ? `${esc(s.address)} · ${status(s).text}` : 'Pick a restaurant for pickup or delivery to see times and prices.'}</p></div>
-             <button class="btn btn-brand" type="button" data-act="${s ? 'menu' : 'store'}">${s ? 'Start your order' : 'Find a restaurant'}</button>`}
+          : `<div class="hey-img">${photo(P.bogo, '')}</div><div class="hey-copy"><h2>${s ? `Ordering from ${esc(s.name)}` : 'Hey, there! Pick your store.'}</h2><p>${s ? `${esc(s.address)} · ${status(s).text}` : 'See pickup times and prices near you.'}</p></div>
+             <button class="btn btn-brand" type="button" data-act="${s ? 'menu' : 'store'}">${s ? 'Start order' : 'Select store'}</button>`}
       </section>
 
       <section class="wrap sec" aria-labelledby="h-explore">${title('<span id="h-explore">Explore the menu</span>', ['View all', link('menu')])}${rail('cats', CATS.map(catTile).join(''), 'rail-cats')}</section>
 
       <section class="wrap sec" id="rewards"><div class="promo-band">
-        <div class="pb-copy"><span class="eyebrow">Peri-Peri Guys Rewards</span><h2>Earn free food on every order.</h2><p>Join free, collect points every time you order and unlock app-only deals.</p><div class="banner-cta"><a class="btn btn-brand" href="#account">Join now</a><a class="btn btn-line-w" href="#">How it works</a></div></div>
-        <div class="pb-img">${photo(P.rewards, '')}<span class="coin c1">+50</span><span class="coin c2">${ic('star')}</span></div></div></section>
+        <div class="pb-copy"><h2>Earn free food on every order.</h2><p>Join free, collect points every time you order and unlock app-only deals.</p><div class="banner-cta"><a class="btn btn-brand" href="#account">Join now</a><a class="btn btn-line-w" href="#">How it works</a></div></div>
+        <div class="pb-img">${photo(P.rewards, '', false, '(max-width:920px) 100vw, 600px')}<span class="coin c1">+50</span><span class="coin c2">${ic('star')}</span></div></div></section>
 
       <section class="wrap sec" aria-labelledby="h-best">${title('<span id="h-best">Best sellers</span>', ['View all', link('menu')])}${rail('best', MENU.filter(m => m.best).map(best).join(''), 'rail-best')}</section>
       <section class="wrap sec" id="deals" aria-labelledby="h-deals">${title('<span id="h-deals">Top deals</span>', ['All deals', link('menu')])}<div class="grid4">${MENU.filter(m => m.deal).concat(MENU.filter(m => m.id === 'tenders')).map(card).join('')}</div></section>
 
-      <section class="wrap sec" id="find" aria-labelledby="h-find">${title('<span id="h-find">Find a Peri-Peri Guys</span>', ['All locations', '#'])}
+      <section class="wrap sec" id="find" aria-labelledby="h-find">${title('<span id="h-find">Find a store</span>', ['All locations', '#'])}
         <div class="finder"><div class="finder-l">
           <div class="fsearch"><label><span class="sr">City or ZIP code</span>${ic('search')}<input type="search" placeholder="City or ZIP code" id="fq" autocomplete="postal-code"></label><button class="btn btn-ink" type="button" data-act="near">${ic('locate')} Near me</button></div>
           <ul class="slist" id="flist">${STORES.map(storeRow).join('')}</ul>
@@ -285,6 +293,7 @@
     if (d.act === 'close') return close();
     if (d.act === 'drawer') return drawer();
     if (d.act === 'store') return storeSheet();
+    if (d.act === 'search') { const m = $('.msearch'); m.classList.toggle('open'); if (m.classList.contains('open')) { $('#q2').focus(); scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'}); } return; }
     if (d.act === 'bag') { $('#toast').classList.remove('on'); return open('Your bag', bagHTML(false), 'side'); }
     if (d.act === 'menu') { location.href = link('menu'); return; }
     if (d.act === 'near') return near(t);
