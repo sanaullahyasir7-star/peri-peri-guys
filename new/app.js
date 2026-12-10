@@ -90,7 +90,7 @@
     const s = cur();
     const where = cls => `<button class="where ${cls}" type="button" data-act="store">${ic('pin')}<span><small>${mode === 'delivery' ? 'Delivering from' : 'Picking up from'}</small>${s ? esc(s.name) : 'Select store'}</span>${ic('down')}</button>`;
     $('#modebar').innerHTML = `<div class="wrap modebar-in"><div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div>${s ? `<button class="where-line" type="button" data-act="store">${ic('pin')}<span>${mode === 'delivery' ? 'Delivery' : 'Pickup'} from <b>${esc(s.name)}</b></span><em>Change</em></button>` : ''}</div>`;
-    if (!$('#bucket')) document.body.insertAdjacentHTML('beforeend', `<button class="bagbtn bucket" id="bucket" type="button" data-act="bag" aria-label="Your bag, ${count()} items">${bucketSVG}<b>${count()}</b></button>`);
+    if (!$('#bucket')) { document.body.insertAdjacentHTML('beforeend', `<button class="bagbtn bucket" id="bucket" type="button" data-act="bag" aria-label="Your bag, ${count()} items" style="--logo:url('${P.logo}')"><span class="bk">${bucketSVG}<i class="bk-logo"></i></span><b>${count()}</b></button>`); dragBucket($('#bucket')); }
     hdr.innerHTML = `<div class="wrap hdr-in">
       <button class="iconbtn burger" type="button" data-act="drawer" aria-label="Open menu">${ic('menu')}</button>
       ${logoHTML()}
@@ -107,7 +107,7 @@
   $('#ftr').innerHTML = `<div class="wrap ftr-in">
     <div class="ftr-brand">${logoHTML()}
       <div class="social">${[['fb', 'Facebook'], ['ig', 'Instagram'], ['tt', 'TikTok'], ['yt', 'YouTube']].map(([i, t]) => `<a href="#" aria-label="${t}">${ic(i)}</a>`).join('')}</div></div>
-    <nav class="ftr-links" aria-label="Footer">${[['Store locator', 'locations'], ['Track order', 'orders'], ['Catering', 'catering'], ['Rewards', 'rewards'], ['Careers', 'careers'], ['Franchising', 'franchising'], ['Our story', 'story'], ['Contact us', 'contact'], ['Nutrition & allergens', 'nutrition'], ['Terms & conditions', 'terms'], ['Privacy policy', 'privacy'], ['Gift cards', 'giftcards']].map(([t, p]) => `<a href="${link(p)}">${t}</a>`).join('')}</nav>
+    <nav class="ftr-links" aria-label="Footer">${[['Store locator', 'locations'], ['Track order', 'orders'], ['Catering', 'catering'], ['Franchising', 'franchising'], ['Our story', 'story'], ['Contact us', 'contact'], ['Terms & conditions', 'terms'], ['Privacy policy', 'privacy']].map(([t, p]) => `<a href="${link(p)}">${t}</a>`).join('')}</nav>
     <div class="apps apps-col">${appBadges()}</div></div>
     <div class="wrap ftr-end"><span>© ${new Date().getFullYear()} Peri-Peri Guys USA LLC. All rights reserved.</span><span>Zabiha Halal · Long Island, New York</span></div>`;
   function appBadges() {
@@ -122,10 +122,23 @@
   const addBtn = m => `<button class="add" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}">${ic('plus')}<span>Add</span></button>`;
   const favBtn = m => `<button class="fav${favs.has(m.id) ? ' on' : ''}" type="button" data-fav="${m.id}" aria-pressed="${favs.has(m.id)}" aria-label="Save ${esc(m.name)} to favorites">${ic('star')}</button>`;
   function logoHTML() { return `<a class="logo lockup" href="./" aria-label="Peri-Peri Guys home" style="--logo:url('${P.logoHi}')"><i class="lg-r"></i><i class="lg-w"></i></a>`; }
-  const bucketSVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="bk-b" x1="0" x2="1"><stop offset="0" stop-color="#B7400C"/><stop offset=".3" stop-color="#F26A21"/><stop offset=".55" stop-color="#FF9152"/><stop offset=".8" stop-color="#E5581A"/><stop offset="1" stop-color="#A9380A"/></linearGradient><linearGradient id="bk-r" x1="0" x2="1"><stop offset="0" stop-color="#e9e9ec"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d9d9de"/></linearGradient></defs>
-    <path d="M7 15h50l-5.5 41.5c-.3 2.4-9 4.5-19.5 4.5s-19.2-2.1-19.5-4.5z" fill="url(#bk-b)"/>
-    <path d="M8.2 21.5c6 2.6 41.6 2.6 47.6 0l-.6 4.8c-6.5 2.6-39.9 2.6-46.4 0z" fill="#141414"/>
-    <ellipse cx="32" cy="15" rx="26" ry="6.5" fill="url(#bk-r)"/><ellipse cx="32" cy="15" rx="22" ry="4.2" fill="#7A2806"/><path d="M10 15c0 2.3 9.8 4.2 22 4.2s22-1.9 22-4.2" fill="none" stroke="#5b1d03" stroke-width="1.2" opacity=".6"/></svg>`;
+  const bucketSVG = `<svg viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="53" rx="17" ry="2.5" fill="#000" opacity=".14"/><path d="M6 12h44l-5 37.5c-.3 2-7.6 3.5-17 3.5s-16.7-1.5-17-3.5z" fill="#F26A21"/><path d="M44.4 12h5.6l-5 37.5c-.2 1.3-3.4 2.4-8.2 3 4.1-.9 6.4-1.9 6.6-3z" fill="#D9551A"/><rect x="4" y="8" width="48" height="6" rx="3" fill="#fff"/></svg>`;
+  // Floating bucket: drag it anywhere, it glides to the nearest side. Transform-only, so it stays smooth.
+  function dragBucket(el) {
+    if (!el) return;
+    const M = 12, size = () => el.offsetWidth || 56;
+    let pos = store_('ppg4-bucket') || {side: 'r', y: .58}, x = 0, y = 0, sx, sy, ox, oy, moved = false, id = null, raf = 0;
+    const bounds = () => { const top = (document.getElementById('hdr')?.getBoundingClientRect().bottom || 60) + 8, tb = document.getElementById('tabbar'), bottom = (tb && tb.offsetHeight ? tb.getBoundingClientRect().top : innerHeight) - size() - 8; return [top, Math.max(top, bottom)]; };
+    const put = () => { raf = 0; el.style.transform = `translate3d(${x}px,${y}px,0)`; };
+    const place = (anim) => { const [t, b] = bounds(); x = pos.side === 'l' ? M : innerWidth - size() - M; y = Math.min(b, Math.max(t, pos.y * innerHeight)); el.classList.toggle('glide', !!anim); put(); };
+    place(false); requestAnimationFrame(() => el.classList.add('ready'));
+    addEventListener('resize', () => place(false), {passive: true});
+    el.addEventListener('pointerdown', e => { if (e.button) return; id = e.pointerId; moved = false; sx = e.clientX; sy = e.clientY; ox = x; oy = y; el.classList.remove('glide'); });
+    el.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (!moved && Math.hypot(dx, dy) < 6) return; if (!moved) { moved = true; el.setPointerCapture(id); el.classList.add('drag'); } x = ox + dx; y = oy + dy; if (!raf) raf = requestAnimationFrame(put); });
+    const end = e => { if (e.pointerId !== id) return; id = null; el.classList.remove('drag'); if (!moved) return; const [t, b] = bounds(); pos = {side: x + size() / 2 < innerWidth / 2 ? 'l' : 'r', y: Math.min(b, Math.max(t, y)) / innerHeight}; save('ppg4-bucket', pos); place(true); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  }
   const card = m => `<article class="card">
       <button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
       <div class="card-top"><h3>${esc(m.name)}</h3>${favBtn(m)}</div>
@@ -164,11 +177,11 @@
         <div class="hero-dots">${banners.map((_, k) => `<button type="button" data-slide="${k}" aria-label="Offer ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
       </section>
 
-      <section class="wrap hey" aria-label="Your order">
-        ${last ? `<div class="hey-img">${photo(item(last[0].id).img, '')}</div><div class="hey-copy"><h2>Hey, there!</h2><p>Your go-to order is waiting.</p></div><button class="btn btn-brand" type="button" data-act="reorder">${ic('repeat')} Reorder</button>`
-          : `<div class="hey-img">${photo(P.bogo, '')}</div><div class="hey-copy"><h2>${s ? `Ordering from ${esc(s.name)}` : 'Hey, there! Pick your store.'}</h2><p>${s ? `${esc(s.address)} · ${status(s).text}` : 'See pickup times and prices near you.'}</p></div>
-             <button class="btn btn-brand" type="button" data-act="${s ? 'menu' : 'store'}">${s ? 'Start order' : 'Select store'}</button>`}
-      </section>
+      <section class="wrap hey" aria-label="Your order">${(() => {
+        if (last) return `<span class="hey-ic">${ic('repeat')}</span><div class="hey-copy"><h2>Hey, there!</h2><p>Your go-to order is waiting.</p></div><button class="btn btn-brand" type="button" data-act="reorder">Reorder</button>`;
+        if (s) { const st = status(s); return `<span class="hey-ic">${ic('store')}</span><div class="hey-copy"><small>${mode === 'delivery' ? 'Delivering from' : 'Ordering from'}</small><h2>${esc(s.name)}</h2><p><i class="dot${st.open ? ' on' : ''}"></i>${st.text}</p></div><button class="btn btn-brand" type="button" data-act="menu">Start order</button>`; }
+        return `<span class="hey-ic">${ic('pin')}</span><div class="hey-copy"><h2>Hey, there!</h2><p>Pick a store to see times and prices.</p></div><button class="btn btn-brand" type="button" data-act="store">Select store</button>`;
+      })()}</section>
 
       <section class="wrap sec" aria-labelledby="h-explore">${title('<span id="h-explore">Explore the menu</span>', ['View all', link('menu')])}${rail('cats', CATS.map(catTile).join(''), 'rail-cats')}</section>
 
@@ -176,7 +189,7 @@
         <div class="pb-copy"><h2>Earn free food on every order.</h2><p>Join free, collect points every time you order and unlock app-only deals.</p><div class="banner-cta"><a class="btn btn-brand" href="${link('account')}">Join now</a><a class="btn btn-line-w" href="${link('rewards')}">How it works</a></div></div>
         <div class="pb-img">${photo(P.rewards, '', false, '(max-width:920px) 100vw, 600px')}<span class="coin c1">+50</span><span class="coin c2">${ic('star')}</span></div></div></section>
 
-      <section class="wrap sec" aria-labelledby="h-best">${title('<span id="h-best">Best sellers</span>', ['View all', link('menu')])}${rail('best', MENU.filter(m => m.best).map(card).join(''), 'rail-best')}</section>
+      <section class="wrap sec" aria-labelledby="h-best">${title('<span id="h-best">Best sellers</span>', ['View all', link('menu')])}${rail('best', MENU.filter(m => m.best).map(best).join(''), 'rail-best')}</section>
       <section class="wrap sec" id="deals" aria-labelledby="h-deals">${title('<span id="h-deals">Top deals</span>', ['All deals', link('deals')])}<div class="grid4">${MENU.filter(m => m.deal).concat(MENU.filter(m => m.id === 'tenders')).map(card).join('')}</div></section>
 
       <section class="wrap sec" id="find" aria-labelledby="h-find">${title('<span id="h-find">Find a store</span>', ['All locations', link('locations')])}
@@ -263,7 +276,7 @@
           <div class="loc-cta"><a class="btn btn-ink" href="${maps(s)}" target="_blank" rel="noopener">${ic('pin')} Directions</a><button class="btn btn-line" type="button" data-order-at="${s.id}" data-mode-set="delivery">Delivery</button></div></div>
         <div class="store-box"><h2>Good to know</h2><ul class="ticks"><li>Zabiha Halal chicken</li><li>Dine in, pickup and delivery</li><li>Catering for groups</li><li>Order ahead in the app</li></ul></div>
       </section>
-      <section class="wrap sec" aria-labelledby="h-pop">${title(`<span id="h-pop">Popular at ${esc(s.name)}</span>`, ['Full menu', link('menu')])}${rail('pop', MENU.filter(m => m.best).map(card).join(''), 'rail-best')}</section>
+      <section class="wrap sec" aria-labelledby="h-pop">${title(`<span id="h-pop">Popular at ${esc(s.name)}</span>`, ['Full menu', link('menu')])}${rail('pop', MENU.filter(m => m.best).map(best).join(''), 'rail-best')}</section>
       <section class="wrap sec" aria-labelledby="h-oth">${title('<span id="h-oth">Other locations</span>', ['All locations', link('locations')])}<div class="loc-list">${STORES.filter(x => x !== s).map(x => `<div class="loc-item">${locCard(x)}</div>`).join('')}</div></section>`;
     },
 
