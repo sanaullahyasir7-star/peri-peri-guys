@@ -83,26 +83,23 @@
 
   // ------------------------------------------------------------------ layout: header, footer, tab bar
   const hdr = $('#hdr');
-  const modeBtn = (m, label, icon) => `<button type="button" class="mode${mode === m ? ' on' : ''}" data-mode="${m}" aria-pressed="${mode === m}">${ic(icon)}<span><small>${m === 'delivery' ? 'To' : 'From'}</small>${label}</span></button>`;
   function renderHeader() {
     const s = cur();
     hdr.innerHTML = `<div class="wrap hdr-in">
       <button class="iconbtn burger" type="button" data-act="drawer" aria-label="Open menu">${ic('menu')}</button>
-      <a class="logo" href="./" aria-label="Peri-Peri Guys home"><img src="${P.logo}" alt="" width="52" height="52" onerror="this.remove()"><span>PERI-PERI <b>GUYS</b></span></a>
-      <div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div>
-      <button class="where" type="button" data-act="store">${ic('pin')}<span><small>${mode === 'delivery' ? 'Delivering from' : 'Picking up from'}</small>${s ? esc(s.name) : 'Choose a restaurant'}</span>${ic('down')}</button>
-      <nav class="hnav" aria-label="Main"><a href="${link('menu')}"${page === 'menu' ? ' aria-current="page"' : ''}>Menu</a><a href="#deals">Deals</a><a href="#rewards">Rewards</a><a href="#find">Locations</a></nav>
+      <a class="logo" href="./" aria-label="Peri-Peri Guys home"><img src="${P.logo}" alt="" width="48" height="48" onerror="this.remove()"><span>Peri-Peri <b>Guys</b></span></a>
+      <nav class="hnav" aria-label="Main"><a href="${link('menu')}"${page === 'menu' ? ' aria-current="page"' : ''}>Menu</a><a href="./#deals">Deals</a><a href="./#rewards">Rewards</a><a href="./#find">Locations</a></nav>
       <div class="hdr-end">
-        ${page === 'menu' ? `<label class="hsearch"><span class="sr">Search the menu</span>${ic('search')}<input id="q" type="search" placeholder="Search the menu" autocomplete="off"></label>` : ''}
+        ${page === 'menu' ? `<label class="hsearch"><span class="sr">Search the menu</span>${ic('search')}<input id="q" type="search" placeholder="Search" autocomplete="off"></label>` : ''}
+        <button class="ctx" type="button" data-act="store">${ic(mode === 'delivery' ? 'truck' : 'store')}<span><small>${mode === 'delivery' ? 'Delivery' : 'Pickup'}</small>${s ? esc(s.name) : 'Choose a restaurant'}</span>${ic('down')}</button>
+        <a class="signin" href="#account">Sign in</a>
         <button class="bagbtn" type="button" data-act="bag" aria-label="Your bag, ${count()} items">${ic('bag')}<b>${count()}</b></button>
-        <a class="btn btn-ink signin" href="#account">Sign in</a>
       </div></div>`;
   }
   $('#ftr').innerHTML = `<div class="wrap">
-    <div class="ftr-top"><a class="logo logo-w" href="./"><span>PERI-PERI <b>GUYS</b></span></a>
-      <div class="apps">${appBadges()}</div></div>
-    <nav class="ftr-links" aria-label="Footer">${['Store locator', 'Track order', 'Catering', 'Rewards', 'Gift cards', 'Careers', 'Franchising', 'About us', 'Contact us', 'Nutrition & allergens', 'Terms', 'Privacy'].map(t => `<a href="#">${t}</a>`).join('')}</nav>
-    <div class="ftr-end"><span>© ${new Date().getFullYear()} Peri-Peri Guys USA LLC</span><span>Zabiha Halal · Long Island, New York</span></div></div>`;
+    <div class="ftr-top"><a class="logo" href="./"><span>Peri-Peri <b>Guys</b></span></a><div class="apps">${appBadges()}</div></div>
+    <nav class="ftr-links" aria-label="Footer">${['Locations', 'Track order', 'Catering', 'Rewards', 'Gift cards', 'Careers', 'Franchising', 'About us', 'Contact us', 'Nutrition & allergens', 'Terms', 'Privacy'].map(t => `<a href="#">${t}</a>`).join('')}</nav>
+    <div class="ftr-end"><span>© ${new Date().getFullYear()} Peri-Peri Guys USA LLC</span><span>Zabiha halal, Long Island, New York</span></div></div>`;
   function appBadges() {
     return `<a class="appb" href="${APPS.ios}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.7.9s-2-.9-3.3-.8a4.9 4.9 0 0 0-4.1 2.5c-1.8 3-.5 7.6 1.3 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.6-4.2zM14 5.3A4.2 4.2 0 0 0 15 2a4.3 4.3 0 0 0-2.8 1.4 4 4 0 0 0-1 3.1A3.6 3.6 0 0 0 14 5.3z"/></svg><span><small>Download on the</small>App Store</span></a>
       <a class="appb" href="${APPS.android}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M4 2.5 14 12 4 21.5c-.5-.3-.8-.8-.8-1.5V4c0-.7.3-1.2.8-1.5z"/><path fill="#FBBC04" d="m17.5 8.6-3.5 3.4 3.5 3.4 3.2-1.8c1-.6 1-2.4 0-3z"/><path fill="#EA4335" d="M14 12 4 21.5c.4.3 1 .3 1.6 0l11.9-6.1z"/><path fill="#4285F4" d="M14 12 17.5 8.6 5.6 2.5C5 2.2 4.4 2.2 4 2.5z"/></svg><span><small>Get it on</small>Google Play</span></a>`;
@@ -112,74 +109,57 @@
 
   // ------------------------------------------------------------------ shared pieces
   const title = (t, more) => `<div class="sec-h"><h2>${t}</h2>${more ? `<a class="more" href="${more[1]}">${more[0]}</a>` : ''}</div>`;
-  const addBtn = m => `<button class="add" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}">${ic('plus')}<span>Add</span></button>`;
-  const favBtn = m => `<button class="fav${favs.has(m.id) ? ' on' : ''}" type="button" data-fav="${m.id}" aria-pressed="${favs.has(m.id)}" aria-label="Save ${esc(m.name)} to favorites">${ic('heart')}</button>`;
+  const addBtn = m => `<button class="add" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}">${ic('plus')}</button>`;
   const card = m => `<article class="card">
-      ${favBtn(m)}<button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
+      <button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
       <span class="card-img">${photo(m.img, '')}</span>
       <h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p>
       <div class="card-foot"><span class="price">${money(m.price)}</span>${addBtn(m)}</div></article>`;
-  const best = m => `<article class="best">
-      <span class="flag">${money(m.price)}</span><button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
-      <h3>${esc(m.name)}</h3><span class="card-img">${photo(m.img, '')}</span>
-      <button class="btn btn-brand btn-block" type="button" data-add="${m.id}">Add to bag</button></article>`;
-  const catTile = ([id, name, im]) => `<a class="cat" href="${link('menu')}#${id}"><span class="cat-img">${photo(im, '')}</span><b>${name}</b></a>`;
+  const catTile = ([id, name, im]) => `<a class="cat" href="${link('menu')}#${id}"><span class="cat-img">${photo(im, '')}</span><span>${name}</span></a>`;
   const rail = (id, html, cls = '') => `<div class="rail-wrap"><button class="rail-btn prev" type="button" data-rail="${id}" data-dir="-1" aria-label="Scroll back">${ic('left')}</button>
       <div class="rail ${cls}" id="${id}">${html}</div><button class="rail-btn next" type="button" data-rail="${id}" data-dir="1" aria-label="Scroll forward">${ic('right')}</button></div>`;
-  const storeRow = (s, i) => { const st = status(s); return `<li><button type="button" class="srow${s.id === storeId ? ' on' : ''}" data-pick="${s.id}">
-      <span class="srow-main"><b>${esc(s.name)}</b><span>${esc(s.address)}, ${esc(s.city)}</span><span class="st${st.open ? ' open' : ''}"><i></i>${st.text}</span></span>
-      <span class="srow-end"><span class="dist" data-dist="${s.id}"></span><span class="pick">${s.id === storeId ? 'Selected' : 'Select'}</span></span></button></li>`; };
-
+  const storeRow = s => { const st = status(s); return `<li><button type="button" class="srow${s.id === storeId ? ' on' : ''}" data-pick="${s.id}">
+      <span class="srow-main"><b>${esc(s.name)}</b><span>${esc(s.address)}, ${esc(s.city)}</span><span class="st${st.open ? ' open' : ''}"><i></i>${st.text}<span class="dist" data-dist="${s.id}"></span></span></span>
+      <span class="pick">${s.id === storeId ? 'Selected' : 'Order here'}</span></button></li>`; };
   // ------------------------------------------------------------------ pages
   const pages = {
     home() {
-      const stories = [['New', 'The King', P.sandwich, link('menu') + '#sandwiches'], ['Deal', 'BOGO chicken', P.bogo, link('menu') + '#chicken'], ['Hot', 'Peri-Wings', P.wings, link('menu') + '#wings'],
-        ['Groups', 'Catering', P.catering, '#'], ['App', 'Rewards', P.rewards, '#rewards'], ['Fresh', 'Bowls', P.bowl, link('menu') + '#bowls'], ['Sweet', 'Shakes', P.shakes, link('menu') + '#shakes'], ['Story', '500 years', P.story, '#']];
-      const banners = [
-        ['dark', 'Limited-time deal', '2 whole chickens. 1 price.', 'Buy one whole flame-grilled peri chicken, get one free.', '$36.99', P.bogo, 'bogo'],
-        ['brand', 'Fan favorite', 'The King is here.', 'Grilled chicken, American cheese, a hash brown and peri mayo.', '$12.00', P.sandwich, 'king'],
-        ['cream', 'Feeding a crowd?', 'Catering for 10 to 1,000.', 'Whole chickens, platters and sides for office lunches and parties.', '', P.catering, '']
+      const slides = [
+        ['Limited-time deal', '2 whole chickens for the price of 1', 'Two flame-grilled peri chickens with your choice of sauce.', '$36.99', P.bogo, 'bogo'],
+        ['New', 'The King chicken sandwich', 'Grilled chicken, American cheese, a hash brown and peri mayo.', '$12.00', P.sandwich, 'king'],
+        ['Catering', 'Feeding a crowd?', 'Whole chickens, platters and sides for 10 to 1,000 people.', '', P.catering, '']
       ];
       const s = cur();
       return `
-      <section class="stories" aria-label="What’s new"><div class="wrap">${rail('st', stories.map(([tag, t, im, h]) => `<a class="story" href="${h}"><span class="story-img">${photo(im, '')}</span><span class="story-txt"><small>${tag}</small>${t}</span></a>`).join(''), 'rail-stories')}</div></section>
-
       <section class="wrap hero" aria-roledescription="carousel" aria-label="Offers" id="hero">
-        <div class="hero-track">${banners.map(([c, e, h, p, pr, im, id], k) => `<article class="banner ${c}" aria-roledescription="slide" aria-label="${k + 1} of ${banners.length}">
-          <div class="banner-copy"><span class="eyebrow">${e}</span><h2>${h}</h2><p>${p}</p>${pr ? `<span class="bprice">${pr}</span>` : ''}
-            <div class="banner-cta">${id ? `<button class="btn ${c === 'brand' ? 'btn-ink' : 'btn-brand'}" type="button" data-add="${id}">Order now</button>` : '<a class="btn btn-brand" href="#">Request catering</a>'}<a class="btn btn-line" href="${link('menu')}">See menu</a></div></div>
-          <div class="banner-img">${photo(im, '', k === 0)}</div></article>`).join('')}</div>
-        <div class="hero-dots">${banners.map((_, k) => `<button type="button" data-slide="${k}" aria-label="Offer ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
+        <div class="hero-track">${slides.map(([e, h, p, pr, im, id], k) => `<article class="slide" aria-roledescription="slide" aria-label="${k + 1} of ${slides.length}">
+          <div class="slide-copy"><span class="kicker">${e}</span><h2>${h}</h2><p>${p}</p>
+            <div class="slide-cta">${id ? `<button class="btn btn-brand" type="button" data-add="${id}">Order now${pr ? ` · ${pr}` : ''}</button>` : '<a class="btn btn-brand" href="#">Plan your order</a>'}<a class="tlink" href="${link('menu')}">See the menu</a></div></div>
+          <div class="slide-img">${photo(im, '', k === 0)}</div></article>`).join('')}</div>
+        <div class="hero-dots">${slides.map((_, k) => `<button type="button" data-slide="${k}" aria-label="Offer ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
       </section>
 
-      <section class="wrap hey" aria-label="Your order">
-        ${last ? `<div class="hey-img">${photo(item(last[0].id).img, '')}</div><div class="hey-copy"><h2>Hey, there!</h2><p>Your go-to order is waiting.</p></div><button class="btn btn-brand" type="button" data-act="reorder">${ic('repeat')} Reorder</button>`
-          : `<div class="hey-ic">${ic(s ? 'store' : 'pin')}</div><div class="hey-copy"><h2>${s ? `Ordering from ${esc(s.name)}` : 'Hey, there! Where are you eating?'}</h2><p>${s ? `${esc(s.address)} · ${status(s).text}` : 'Pick a restaurant for pickup or delivery to see times and prices.'}</p></div>
-             <button class="btn btn-brand" type="button" data-act="${s ? 'menu' : 'store'}">${s ? 'Start your order' : 'Find a restaurant'}</button>`}
+      <section class="wrap start" aria-label="Your order">
+        ${last ? `<p><b>Welcome back.</b> Your last order is one tap away.</p><button class="btn btn-ink" type="button" data-act="reorder">${ic('repeat')} Reorder</button>`
+          : s ? `<p><b>${mode === 'delivery' ? 'Delivery' : 'Pickup'} from ${esc(s.name)}</b><span class="st${status(s).open ? ' open' : ''}"><i></i>${status(s).text}</span></p><button class="btn btn-ink" type="button" data-act="menu">Start your order</button>`
+          : `<p><b>Where are you eating?</b> Choose a restaurant to see times and prices.</p><button class="btn btn-ink" type="button" data-act="store">Choose a restaurant</button>`}
       </section>
 
-      <section class="wrap sec" aria-labelledby="h-explore">${title('<span id="h-explore">Explore the menu</span>', ['View all', link('menu')])}${rail('cats', CATS.map(catTile).join(''), 'rail-cats')}</section>
+      <section class="wrap sec" aria-labelledby="h-menu">${title('<span id="h-menu">Menu</span>', ['See all', link('menu')])}${rail('cats', CATS.map(catTile).join(''), 'rail-cats')}</section>
 
-      <section class="wrap sec" id="rewards"><div class="promo-band">
-        <div class="pb-copy"><span class="eyebrow">Peri-Peri Guys Rewards</span><h2>Earn free food on every order.</h2><p>Join free, collect points every time you order and unlock app-only deals.</p><div class="banner-cta"><a class="btn btn-brand" href="#account">Join now</a><a class="btn btn-line-w" href="#">How it works</a></div></div>
-        <div class="pb-img">${photo(P.rewards, '')}<span class="coin c1">+50</span><span class="coin c2">${ic('star')}</span></div></div></section>
+      <section class="wrap sec" id="deals" aria-labelledby="h-pop">${title('<span id="h-pop">Popular right now</span>', ['See all', link('menu')])}${rail('pop', MENU.filter(m => m.best || m.deal).map(card).join(''), 'rail-cards')}</section>
 
-      <section class="wrap sec" aria-labelledby="h-best">${title('<span id="h-best">Best sellers</span>', ['View all', link('menu')])}${rail('best', MENU.filter(m => m.best).map(best).join(''), 'rail-best')}</section>
-      <section class="wrap sec" id="deals" aria-labelledby="h-deals">${title('<span id="h-deals">Top deals</span>', ['All deals', link('menu')])}<div class="grid4">${MENU.filter(m => m.deal).concat(MENU.filter(m => m.id === 'tenders')).map(card).join('')}</div></section>
+      <section class="wrap sec" id="rewards"><div class="band">
+        <div class="band-copy"><h2>Rewards that add up</h2><p>Earn points on every order and trade them for free food. Joining is free.</p><div class="slide-cta"><a class="btn btn-ink" href="#account">Join rewards</a><a class="tlink" href="#">How it works</a></div></div>
+        <div class="band-img">${photo(P.rewards, '')}</div></div></section>
 
-      <section class="wrap sec" id="find" aria-labelledby="h-find">${title('<span id="h-find">Find a Peri-Peri Guys</span>', ['All locations', '#'])}
-        <div class="finder"><div class="finder-l">
-          <div class="fsearch"><label><span class="sr">City or ZIP code</span>${ic('search')}<input type="search" placeholder="City or ZIP code" id="fq" autocomplete="postal-code"></label><button class="btn btn-ink" type="button" data-act="near">${ic('locate')} Near me</button></div>
-          <ul class="slist" id="flist">${STORES.map(storeRow).join('')}</ul>
-          <p class="fnote">${STORES.length} restaurants on Long Island. More opening soon.</p></div>
-          <div class="finder-map" aria-hidden="true"><div class="map-grid"></div>${STORES.map((s, k) => `<span class="mpin" style="left:${18 + k * 52}%;top:${42 - k * 14}%">${ic('pin')}<b>${esc(s.name)}</b></span>`).join('')}</div></div></section>
-
-      <section class="wrap sec"><div class="app-band"><div class="ab-copy"><h2>Your shortcut to Peri-Peri Guys deals</h2><p>Order ahead, track your order and earn rewards in the app.</p><div class="apps">${appBadges()}</div></div>
-        <div class="ab-phone" aria-hidden="true"><div class="ab-screen"><b>PERI-PERI <i>GUYS</i></b><span class="ab-seg"><i>Delivery</i><i>Pickup</i></span><span class="ab-hero">${photo(P.bogo, '')}</span><span class="ab-row"></span><span class="ab-row s"></span></div></div></div></section>`;
+      <section class="wrap sec" id="find" aria-labelledby="h-find"><div class="sec-h"><h2 id="h-find">Locations</h2>
+          <div class="fsearch"><label><span class="sr">City or ZIP code</span>${ic('search')}<input type="search" placeholder="City or ZIP" id="fq" autocomplete="postal-code"></label><button class="iconbtn line" type="button" data-act="near" aria-label="Use my location">${ic('locate')}</button></div></div>
+        <ul class="slist cards" id="flist">${STORES.map(storeRow).join('')}</ul></section>`;
     },
 
     menu() {
-      return `<div class="catbar" id="catbar"><div class="wrap">${rail('mcats', CATS.map(([id, n, im]) => `<a href="#${id}" data-cat="${id}"><span class="ci">${photo(im, '')}</span>${n}</a>`).join(''), 'rail-mcats')}</div></div>
+      return `<div class="catbar" id="catbar"><div class="wrap">${rail('mcats', CATS.map(([id, n]) => `<a href="#${id}" data-cat="${id}">${n}</a>`).join(''), 'rail-mcats')}</div></div>
       <div class="wrap order-layout">
         <div class="menu-col">
           <div class="msearch"><label><span class="sr">Search the menu</span>${ic('search')}<input id="q2" type="search" placeholder="Search the menu" autocomplete="off"></label></div>
@@ -212,7 +192,7 @@
     const op = $('#op'); if (op) op.innerHTML = bagHTML(true);
     const bb = $('#bagbar'); bb.hidden = !n || page === 'home' && false;
     bb.innerHTML = n ? `<button type="button" data-act="bag"><span><b>${n} item${n > 1 ? 's' : ''}</b> · ${money(subtotal())}</span><span>View bag ${ic('right')}</span></button>` : '';
-    if (layerKind === 'bag') $('.sheet', layer).innerHTML = bagHTML(false);
+    if (layerKind === 'Your bag') $('.sheet', layer).innerHTML = bagHTML(false);
   }
 
   // ------------------------------------------------------------------ layers: drawer, sheets
@@ -232,7 +212,7 @@
     if (e.key === 'Tab') { const f = $$('button, a[href], input, select', layer).filter(x => !x.disabled); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
   });
 
-  const drawer = () => open('Menu', `<div class="dr-h"><a class="logo" href="./"><span>PERI-PERI <b>GUYS</b></span></a><button class="iconbtn" type="button" data-act="close" aria-label="Close">${ic('x')}</button></div>
+  const drawer = () => open('Menu', `<div class="dr-h"><a class="logo" href="./"><span>Peri-Peri <b>Guys</b></span></a><button class="iconbtn" type="button" data-act="close" aria-label="Close">${ic('x')}</button></div>
     <a class="btn btn-ink btn-block" href="#account">Sign in or join</a>
     <nav class="dr-nav" aria-label="All pages">${[['Menu', link('menu')], ['Deals', './#deals'], ['Rewards', './#rewards'], ['Locations', './#find'], ['Track order', '#'], ['Catering', '#'], ['Gift cards', '#'], ['Our story', '#'], ['Careers', '#'], ['Franchising', '#'], ['Contact us', '#']].map(([t, h]) => `<a href="${h}">${t}${ic('right')}</a>`).join('')}</nav>`, 'drawer');
 
