@@ -80,100 +80,101 @@
     sd9: {"k": "side", "n": "Choose a side", "min": 1, "max": 1, "o": [["Fries"], ["Mac & Cheese"], ["Peri-Rice"], ["Onion Rings"], ["Corn on the Cob"], ["Garlic Mash"], ["Coleslaw"], ["Peri-Fries"]]},
     ad8: {"k": "add", "n": "Whipped cream", "min": 0, "max": 1, "o": [["Whipped cream"], ["No whipped cream"]]}};
   const MENU_RAW = [
-    {"id": "peri-chicken-rice-platter", "name": "Peri-Chicken Rice Platter", "cat": "chicken", "price": 12.0, "desc": "Boneless Peri-Chicken over rice, with salad and Sauteed onions.", "img": "oOzzq7s0wrcq", "opt": ["cb1", "lv1", "ad1", "ad2"], "tag": "New", "best": 2},
-    {"id": "1-4-peri-chicken", "name": "1/4 Peri-Chicken", "cat": "chicken", "price": 9.0, "desc": "Breast w/ Wing OR Breast w/Leg 2pcs", "img": "Miur0QDq73D8", "opt": ["ad3", "fl1", "ad2", "sc1"]},
-    {"id": "1-2-peri-chicken", "name": "1/2 Peri-Chicken", "cat": "chicken", "price": 15.0, "desc": "House Favorite - Breast, Leg, Thigh, Wing 4pcs", "img": "oOB5Ihk5z01s", "opt": ["fl1", "sc1", "ad2"], "best": 7},
-    {"id": "whole-peri-chicken", "name": "Whole Peri-Chicken", "cat": "chicken", "price": 28.0, "desc": "8 pieces of Flame-Grill Peri-Chicken (2 of each Breast, leg, thigh, wings)", "img": "2iYN2J8HmTx0", "opt": ["fl1", "cb1", "sc1"]},
-    {"id": "platter2", "name": "Platter for 2", "cat": "chicken", "price": 32.0, "desc": "Whole Chicken & 2 Sides of your choice (8 pieces of Flame-Grilled Peri-Chicken + 2 sides of your choice)", "img": "lY8KiJmctKnp", "opt": ["fl1", "sd2", "sc2"]},
-    {"id": "bogo", "name": "2 Whole Chickens BOGO", "cat": "chicken", "price": 36.99, "desc": "8 pieces of Flame-Grilled Peri-Chicken. (2 pieces each, breast, leg, thigh, & wing)", "img": "2aM2x1CGJ5R3", "opt": ["fl2", "sc2"], "best": 5},
-    {"id": "breast-1-pc", "name": "Breast (1 pc)", "cat": "chicken", "price": 5.5, "img": null, "opt": ["fl1"]},
-    {"id": "drumstick-1-pc", "name": "Drumstick (1 pc)", "cat": "chicken", "price": 2.5, "desc": "Single Leg", "img": null, "opt": ["fl1"]},
-    {"id": "wing-1-pc", "name": "Wing (1 pc)", "cat": "chicken", "price": 2.5, "img": null, "opt": ["fl1"]},
-    {"id": "thigh-1-pc", "name": "Thigh (1 pc)", "cat": "chicken", "price": 3.5, "img": null, "opt": ["fl1", "sd3", "sd4", "dr2", "sc1"]},
-    {"id": "skewers", "name": "Chicken Thigh Skewers", "cat": "boneless", "price": 15.0, "desc": "Two Chicken Skewers of Skin on Thighs. Comes with one FREE sauce.", "img": "rvM4YRrdyOyK", "opt": ["fl1", "cb1", "sc3", "ad2"]},
-    {"id": "butterfly-chicken-breast", "name": "Butterfly Chicken Breast", "cat": "boneless", "price": 15.0, "desc": "(10oz) Butterfly Whole Chicken Breast with Crispy Skin, comes with one FREE sauce.", "img": "J2pvBDDL6lJw", "opt": ["fl1", "cb1", "sc1"]},
-    {"id": "3-peri-crispy-tenders", "name": "3 Peri-Crispy Tenders", "cat": "boneless", "price": 9.0, "desc": "3pc boneless tenders", "img": "IYk7ZkYHtAci", "opt": ["cb1", "sc4", "sc1"]},
-    {"id": "tenders", "name": "6 Peri-Crispy Tenders", "cat": "boneless", "price": 15.0, "desc": "6 pcs of boneless Tenders", "img": "hYFhGTHdKf7I", "opt": ["sc5", "sc1"]},
-    {"id": "3-grilled-naked-tenders", "name": "3 Grilled Naked Tenders", "cat": "boneless", "price": 9.0, "img": null, "opt": ["fl1", "sc4", "cb2"], "tag": "New"},
-    {"id": "6-grilled-naked-tenders", "name": "6 Grilled Naked Tenders", "cat": "boneless", "price": 15.0, "img": null, "opt": ["fl1", "cb2", "sc6"], "tag": "New"},
-    {"id": "5-peri-wings", "name": "5 Peri-Wings", "cat": "wings", "price": 9.0, "desc": "5 Peri-Wings, Choose ONE flavor or why not bingo them! (Mix of all flavors)", "img": "QJTYlXgJ9pag", "opt": ["fl3", "sc1", "sc5"], "best": 6},
-    {"id": "10-peri-wings", "name": "10 Peri-Wings", "cat": "wings", "price": 16.0, "desc": "10 Peri-Wings - choose ONE flavor or Bingo them! (Mix of all flavors)", "img": "hB60Rru56bJj", "opt": ["fl3", "sc6", "sc1"]},
-    {"id": "wings", "name": "20 Peri-Wings", "cat": "wings", "price": 28.0, "desc": "20 Peri-Wings - choose ONE flavor or Bingo them! (Mix of all flavors)", "img": "ZmnliwFZvvkb", "opt": ["fl4", "cb2", "sc7", "sc1"]},
+    {"id": "peri-chicken-rice-platter", "name": "Peri-Chicken Rice Platter", "cat": "chicken", "price": 12.0, "desc": "Boneless Peri-Chicken over rice, with salad and Sauteed onions.", "img": "oOzzq7s0wrcq", "opt": ["cb1", "lv1", "ad1", "ad2"], "tag": "New", "best": 2, "n": [38, 62, 14, 540]},
+    {"id": "1-4-peri-chicken", "name": "1/4 Peri-Chicken", "cat": "chicken", "price": 9.0, "desc": "Breast w/ Wing OR Breast w/Leg 2pcs", "img": "Miur0QDq73D8", "opt": ["ad3", "fl1", "ad2", "sc1"], "n": [30, 1, 16, 280]},
+    {"id": "1-2-peri-chicken", "name": "1/2 Peri-Chicken", "cat": "chicken", "price": 15.0, "desc": "House Favorite - Breast, Leg, Thigh, Wing 4pcs", "img": "oOB5Ihk5z01s", "opt": ["fl1", "sc1", "ad2"], "best": 7, "n": [58, 2, 30, 520]},
+    {"id": "whole-peri-chicken", "name": "Whole Peri-Chicken", "cat": "chicken", "price": 28.0, "desc": "8 pieces of Flame-Grill Peri-Chicken (2 of each Breast, leg, thigh, wings)", "img": "2iYN2J8HmTx0", "opt": ["fl1", "cb1", "sc1"], "n": [116, 4, 60, 1040]},
+    {"id": "platter2", "name": "Platter for 2", "cat": "chicken", "price": 32.0, "desc": "Whole Chicken & 2 Sides of your choice (8 pieces of Flame-Grilled Peri-Chicken + 2 sides of your choice)", "img": "lY8KiJmctKnp", "opt": ["fl1", "sd2", "sc2"], "n": [116, 4, 60, 1040]},
+    {"id": "bogo", "name": "2 Whole Chickens BOGO", "cat": "chicken", "price": 36.99, "desc": "8 pieces of Flame-Grilled Peri-Chicken. (2 pieces each, breast, leg, thigh, & wing)", "img": "2aM2x1CGJ5R3", "opt": ["fl2", "sc2"], "best": 5, "n": [232, 8, 120, 2080]},
+    {"id": "breast-1-pc", "name": "Breast (1 pc)", "cat": "chicken", "price": 5.5, "img": null, "opt": ["fl1"], "n": [31, 0, 8, 200]},
+    {"id": "drumstick-1-pc", "name": "Drumstick (1 pc)", "cat": "chicken", "price": 2.5, "desc": "Single Leg", "img": null, "opt": ["fl1"], "n": [12, 0, 6, 105]},
+    {"id": "wing-1-pc", "name": "Wing (1 pc)", "cat": "chicken", "price": 2.5, "img": null, "opt": ["fl1"], "n": [9, 0, 6, 95]},
+    {"id": "thigh-1-pc", "name": "Thigh (1 pc)", "cat": "chicken", "price": 3.5, "img": null, "opt": ["fl1", "sd3", "sd4", "dr2", "sc1"], "n": [15, 0, 11, 160]},
+    {"id": "skewers", "name": "Chicken Thigh Skewers", "cat": "boneless", "price": 15.0, "desc": "Two Chicken Skewers of Skin on Thighs. Comes with one FREE sauce.", "img": "rvM4YRrdyOyK", "opt": ["fl1", "cb1", "sc3", "ad2"], "n": [46, 6, 22, 410]},
+    {"id": "butterfly-chicken-breast", "name": "Butterfly Chicken Breast", "cat": "boneless", "price": 15.0, "desc": "(10oz) Butterfly Whole Chicken Breast with Crispy Skin, comes with one FREE sauce.", "img": "J2pvBDDL6lJw", "opt": ["fl1", "cb1", "sc1"], "n": [52, 2, 24, 440]},
+    {"id": "3-peri-crispy-tenders", "name": "3 Peri-Crispy Tenders", "cat": "boneless", "price": 9.0, "desc": "3pc boneless tenders", "img": "IYk7ZkYHtAci", "opt": ["cb1", "sc4", "sc1"], "n": [24, 22, 16, 340]},
+    {"id": "tenders", "name": "6 Peri-Crispy Tenders", "cat": "boneless", "price": 15.0, "desc": "6 pcs of boneless Tenders", "img": "hYFhGTHdKf7I", "opt": ["sc5", "sc1"], "n": [48, 44, 32, 680]},
+    {"id": "3-grilled-naked-tenders", "name": "3 Grilled Naked Tenders", "cat": "boneless", "price": 9.0, "img": null, "opt": ["fl1", "sc4", "cb2"], "tag": "New", "n": [27, 2, 5, 160]},
+    {"id": "6-grilled-naked-tenders", "name": "6 Grilled Naked Tenders", "cat": "boneless", "price": 15.0, "img": null, "opt": ["fl1", "cb2", "sc6"], "tag": "New", "n": [54, 4, 10, 320]},
+    {"id": "5-peri-wings", "name": "5 Peri-Wings", "cat": "wings", "price": 9.0, "desc": "5 Peri-Wings, Choose ONE flavor or why not bingo them! (Mix of all flavors)", "img": "QJTYlXgJ9pag", "opt": ["fl3", "sc1", "sc5"], "best": 6, "n": [27, 1, 20, 300]},
+    {"id": "10-peri-wings", "name": "10 Peri-Wings", "cat": "wings", "price": 16.0, "desc": "10 Peri-Wings - choose ONE flavor or Bingo them! (Mix of all flavors)", "img": "hB60Rru56bJj", "opt": ["fl3", "sc6", "sc1"], "n": [54, 2, 40, 600]},
+    {"id": "wings", "name": "20 Peri-Wings", "cat": "wings", "price": 28.0, "desc": "20 Peri-Wings - choose ONE flavor or Bingo them! (Mix of all flavors)", "img": "ZmnliwFZvvkb", "opt": ["fl4", "cb2", "sc7", "sc1"], "n": [108, 4, 80, 1200]},
     {"ref": "platter2", "cat": "platters"},
-    {"id": "platter-for-4", "name": "Platter for 4", "cat": "platters", "price": 55.0, "desc": "2 Whole Chickens + 4 Sides of your choice (16 pieces of Flame-Grilled Peri-Chicken + any 4 sides)", "img": "B7rUrFEqxEEL", "opt": ["fl5", "sd5", "sc1"]},
-    {"id": "platter-for-6-8", "name": "Platter for 6–8", "cat": "platters", "price": 99.0, "desc": "3 Whole Chickens+ 20-Wings + 6 sides of your choice (24 pieces of Flame-Grilled Peri-Chicken, 20 Peri-Wings, any 6 sides)", "img": "b4HweegjGwot", "opt": ["fl6", "fl3", "sd6", "sc1"]},
-    {"id": "1-2-peri-chicken-combo", "name": "1/2 Peri-Chicken Combo", "cat": "combos", "price": 14.99, "desc": "1/2 Peri-Chicken + ANY SIDE+ Coke can/Water Bottle", "img": "aDDRP44B4nSU", "opt": ["fl1", "sd7", "dr3", "sc1"], "tag": "New"},
-    {"id": "platter-for-2-combo", "name": "Platter for 2 Combo", "cat": "combos", "price": 29.99, "desc": "A whole flame-grilled peri-chicken (8 pieces) with any 2 sides.", "img": null, "opt": ["fl1", "cb3"]},
-    {"id": "5-peri-wings-combo", "name": "5 Peri-Wings Combo", "cat": "combos", "price": 17.99, "desc": "5 Peri-Wings, Choose ONE flavor or why not bingo them! (Mix of all flavors )", "img": "q7FOu6tNnUNQ", "opt": ["fl3", "sd7", "dr3", "sc1"], "tag": "New"},
-    {"id": "peri-chicken-sandwich-combo", "name": "Peri-Chicken Sandwich Combo", "cat": "combos", "price": 13.99, "desc": "5oz Chicken Breast Grilled, american cheese, w/pickles, shredded lettuce, & house peri-mayo. + Any Side + Drink.", "img": "807c0G2iAZBK", "opt": ["fl1", "sd7", "dr3", "ad4", "sc1", "lv3"]},
-    {"id": "chicken-thigh-skewers-combo", "name": "Chicken Thigh Skewers Combo", "cat": "combos", "price": 18.99, "desc": "Two Chicken Skewers of Skin on Thighs. Comes with one FREE sauce. Why not add a side for $2 only!", "img": "0iiXUqgc08kA", "opt": ["fl1", "sd7", "dr3", "ad2"]},
-    {"id": "3-peri-crispy-tenders-combo", "name": "3 Peri-Crispy Tenders Combo", "cat": "combos", "price": 12.99, "desc": "3pc boneless tenders", "img": "QpBTAQ4uYfQU", "opt": ["sd7", "dr3", "sc4", "sc1"], "tag": "New"},
-    {"id": "falafel-sandwich-combo", "name": "Falafel Sandwich Combo", "cat": "combos", "price": 14.0, "desc": "Falafel in a bun w/mixed greens, onion, Tzatziki sauce", "img": "Pc87axLlGnXN", "opt": ["sd7", "dr3", "ad5"], "tag": "New"},
-    {"id": "6-nuggets-meal", "name": "6 Nuggets Meal", "cat": "combos", "price": 11.0, "img": "Yz1MlJhLiXi8", "opt": ["sd7", "dr3"]},
-    {"id": "peri-chicken-sandwich", "name": "Peri-Chicken Sandwich", "cat": "sandwiches", "price": 11.0, "desc": "5oz Chicken Breast Grilled, american cheese, w/pickles, shredded lettuce, & house peri-mayo", "img": "YPRJ0LnCgRzB", "opt": ["fl1", "cb1", "ad1", "sc1", "lv3"], "best": 3},
-    {"id": "king", "name": "The King Chicken Sandwich", "cat": "sandwiches", "price": 12.0, "desc": "5oz Grilled Peri- Chicken Breast w/ American cheese, hash brown patty, shredded lettuce, onions, & house peri-mayo", "img": "cvTUTIhRAPMa", "opt": ["fl1", "cb1", "sc3", "lv4", "ad1"], "best": 1},
-    {"id": "peri-royal-chicken-sandwich", "name": "Peri-Royal Chicken Sandwich", "cat": "sandwiches", "price": 12.0, "desc": "5oz Chicken Breast, American cheese, two Fried Jersey Shore red onion rings, shredded lettuce, & peri-mayo", "img": "LGRhH5oEYtCm", "opt": ["fl1", "cb1", "sc1", "ad1", "lv3"]},
-    {"id": "grass-fed-cheeseburger", "name": "Grass-Fed Cheeseburger", "cat": "burgers", "price": 12.0, "desc": "(2) 3oz Grass Fed Beef patties, American cheese, shredded lettuce, pickles, & peri-mayo", "img": "vWNr5S9cHgss", "opt": ["cb1", "lv3", "sc1", "lv5"]},
-    {"id": "mountain-burger", "name": "Mountain Burger", "cat": "burgers", "price": 13.0, "desc": "(2) 3oz beef patties w/house seasoning, american cheese, turkey Bacon, shredded lettuce & house peri-mayo", "img": "wUbGbCLTuy6V", "opt": ["cb1", "sc3", "lv3", "lv5"]},
-    {"id": "peri-smash-burger", "name": "Peri-Smash Burger", "cat": "burgers", "price": 9.0, "desc": "(2) 3oz Grass Fed Beef patties, American cheese, shredded lettuce, pickles, & peri-mayo", "img": "ao4ZgGmrrlhX", "opt": ["cb1", "ad6", "ad7", "lv3", "sc1", "lv6"], "tag": "New"},
-    {"id": "peri-smash-mountain-burger", "name": "Peri-Smash Mountain Burger", "cat": "burgers", "price": 10.0, "desc": "(2) 3oz beef patties w/house seasoning, american cheese, turkey Bacon, shredded lettuce & house peri-mayo", "img": "bQQ97GCrEvnV", "opt": ["cb1", "sc3", "ad6", "ad7", "lv3", "lv6"], "tag": "New"},
-    {"id": "triple-beef-burger", "name": "Triple Beef Burger", "cat": "burgers", "price": 14.0, "desc": "(3) 3oz Grass fed beef patties, American cheese, shredded lettuce, pickles, & peri mayo", "img": "qdRdLxHOifOD", "opt": ["cb1", "sc3", "lv3"]},
-    {"id": "crispy-chicken-avocado-bowl", "name": "Crispy Chicken Avocado Bowl", "cat": "bowls", "price": 16.0, "img": "Agjob4YcHn2C", "opt": ["fl1", "cb1", "ad1", "lv7", "sc1", "sd8"]},
-    {"id": "bowl", "name": "Avocado Chicken Salad Bowl", "cat": "bowls", "price": 16.0, "desc": "Peri Chicken, White Rice with vegetables, Sweet potatoes, Avocado, Cherry Tomatoes, red onion", "img": "joFpm5Dfemjx", "opt": ["fl1", "cb1", "ad1", "lv7", "sd8", "sc1"], "best": 4},
-    {"id": "avocado-falafel-bowl-vegan", "name": "Avocado Falafel Bowl (Vegan)", "cat": "bowls", "price": 15.0, "desc": "Falafel balls over white rice, sweet potatoes, avocado, cherry tomatoes, & red onion", "img": "gw3khTvyoaw3", "opt": ["sc1", "lv7"]},
-    {"id": "chicken-caesar-salad", "name": "Chicken Caesar Salad", "cat": "bowls", "price": 13.0, "desc": "Peri Chicken, chopped romaine, shaved parmesan, croutons, black pepper & of course caesar dressing.", "img": "SH5VkBBy0C7Z", "opt": ["fl1", "sd8", "ad1", "sc2"]},
-    {"id": "crispy-cauliflower-bites", "name": "Crispy Cauliflower Bites", "cat": "appetizers", "price": 8.0, "desc": "Fried Crispy Cauliflower Bites, with tabasco seasoning, served with ranch sauce", "img": "VBYVIh5ehR7D"},
-    {"id": "peri-onion-rings-6pcs", "name": "Peri-Onion Rings (6pcs)", "cat": "appetizers", "price": 8.0, "desc": "6pcs of Peri-Fried Onion Rings- tossed in mild sauce, served with peri mayo for dipping!", "img": "fVY3NDlO68kY"},
-    {"id": "fries", "name": "Fries", "cat": "sides", "price": 4.5, "desc": "McCain's Skin on fries, extra crispy", "img": "j5QlwAkvnZQF"},
-    {"id": "peri-fries", "name": "Peri-Fries", "cat": "sides", "price": 5.0, "desc": "McCain's Skin on fries, extra crispy, topped with a peri-salt seasoning, giving them a slight kick!", "img": "H4zgezlvCG28", "best": 8},
-    {"id": "peri-rice", "name": "Peri-Rice", "cat": "sides", "price": 4.5, "desc": "White long grain rice, with mixed veg and a touch of peri-salt seasoning.", "img": "lNrPmw3fFAHs", "opt": ["lv2"]},
-    {"id": "not-your-mamma-s-coleslaw", "name": "Not Your Mamma’s Coleslaw", "cat": "sides", "price": 4.5, "desc": "Not your mamma's coleslaw", "img": "QO5EyMZrW9Jh"},
-    {"id": "corn-on-the-cob", "name": "Corn on the Cob", "cat": "sides", "price": 4.5, "desc": "2 pieces of 3'' inch corn on the cob, topped with peri-seasoning.", "img": "ILuxo5ZqwiUQ"},
-    {"id": "creamy-garlic-mashed-potato", "name": "Creamy Garlic Mashed Potato", "cat": "sides", "price": 4.5, "desc": "Skin on mashed potatoes, freshly made every day!", "img": "BzYlSTvv0yfy"},
-    {"id": "side-salad", "name": "Side Salad", "cat": "sides", "price": 4.5, "img": null},
-    {"id": "onion-rings", "name": "Onion Rings", "cat": "sides", "price": 4.5, "desc": "Fried Onion Rings, topped with peri-salt seasoning", "img": "6u0nUipuwEwh"},
-    {"id": "fries-largesides", "name": "Fries", "cat": "largesides", "price": 7.0, "img": "j5QlwAkvnZQF"},
-    {"id": "peri-fries-largesides", "name": "Peri-Fries", "cat": "largesides", "price": 7.75, "img": "H4zgezlvCG28"},
-    {"id": "mac-cheese", "name": "Mac & Cheese", "cat": "largesides", "price": 7.0, "img": null},
-    {"id": "peri-rice-largesides", "name": "Peri-Rice", "cat": "largesides", "price": 7.0, "img": "lNrPmw3fFAHs"},
-    {"id": "not-your-mamma-s-coleslaw-largesides", "name": "Not Your Mamma’s Coleslaw", "cat": "largesides", "price": 7.0, "img": "QO5EyMZrW9Jh"},
-    {"id": "creamy-garlic-mashed-potato-largesides", "name": "Creamy Garlic Mashed Potato", "cat": "largesides", "price": 7.0, "img": "BzYlSTvv0yfy"},
-    {"id": "onion-rings-largesides", "name": "Onion Rings", "cat": "largesides", "price": 7.0, "img": "6u0nUipuwEwh"},
-    {"id": "side-salad-largesides", "name": "Side Salad", "cat": "largesides", "price": 7.0, "img": null},
-    {"id": "corn-on-the-cob-largesides", "name": "Corn on the Cob", "cat": "largesides", "price": 7.0, "img": "ILuxo5ZqwiUQ"},
-    {"id": "kids-cheeseburger-meal", "name": "Kids Cheeseburger Meal", "cat": "kids", "price": 10.0, "desc": "3oz house beef patty, cheese with some peri-mayo. comes with any side & kids apple juice", "img": "K7uBVc8FBtex", "opt": ["sd9"]},
-    {"id": "6-nuggets-meal-kids", "name": "6 Nuggets Meal", "cat": "kids", "price": 10.0, "desc": "Comes with any side & kids apple juice", "img": "Yz1MlJhLiXi8", "opt": ["sd9"]},
-    {"id": "vanilla", "name": "Vanilla Deluxe", "cat": "shakes", "price": 8.0, "desc": "Deluxe Italian Vanilla Shake", "img": "sH7Eymvcgw6b", "opt": ["ad8"]},
-    {"id": "nutella-shake", "name": "Nutella Shake", "cat": "shakes", "price": 7.0, "desc": "Original Nutella Milkshake", "img": "q8rEgeG4QAWU", "opt": ["ad8"]},
-    {"id": "ferrero-rocher-shake", "name": "Ferrero Rocher Shake", "cat": "shakes", "price": 8.0, "desc": "The OG of Milkshakes, crushed Ferrero Rochers mixed with Premium Deluxe Italian Vanilla Mix.", "img": "T1EsCQ5167A3", "opt": ["ad8"]},
-    {"id": "oreo-shake", "name": "Oreo Shake", "cat": "shakes", "price": 7.0, "desc": "Crushed Oreos mixed with Premium Deluxe Italian Vanilla.", "img": "Dndyeb7HJ2LB", "opt": ["ad8"]},
-    {"id": "chocolate-shake", "name": "Chocolate Shake", "cat": "shakes", "price": 7.0, "desc": "Ghirardelli Premium Deluxe Chocolate Shake", "img": "gDU9763reOxB", "opt": ["ad8"]},
-    {"id": "strawberry-shake", "name": "Strawberry Shake", "cat": "shakes", "price": 7.0, "desc": "Premium Deluxe Italian Strawberry puree Milkshake", "img": "IGVJgM75Dkhq", "opt": ["ad8"]},
-    {"id": "extra-shake-topping", "name": "Extra Shake Topping", "cat": "shakes", "price": 2.0, "img": null},
-    {"id": "tres", "name": "Tres Leches", "cat": "desserts", "price": 5.0, "desc": "Tres Leches cake slice, so good", "img": "EwDKuIoG7ntS"},
-    {"id": "chocolate-chip-cookies-4", "name": "Chocolate Chip Cookies (4)", "cat": "desserts", "price": 2.99, "desc": "4 pcs of Home Baked Thin Cookies- Chocolate Chip", "img": "DtYQh2OUDn1a"},
-    {"id": "can-of-coca-cola", "name": "Can of Coca-Cola", "cat": "drinks", "price": 1.75, "desc": "Coca-Cola's crisp, refreshing taste has stood the test of time since 1886. These carefully crafted soft drinks are meant to be enjoyed anytime, anywhere. Pop open a Coca-Cola soda for a taste experience like no other. The familiar fizz and caffeine create an instant magic moment. Refreshing the world for over 130 years, Coca-Cola brings people together and spreads optimism wherever it goes. Find your magic and make life delicious with an ice-cold Coca-Cola.", "img": "pFVMWTUCUagZ"},
-    {"id": "can-of-sprite", "name": "Can of Sprite", "cat": "drinks", "price": 1.75, "desc": "Sprite's cool and crisp lemon-lime flavor will keep you invigorated and inspired. You know why? Because Sprite keeps it real just like you when pursuing your passions. No caffeine. Just you, an iconic flavor, and whatever you can think of next.", "img": "MnsGvK1eSTO1"},
-    {"id": "can-of-diet-coke", "name": "Can of Diet Coke", "cat": "drinks", "price": 1.75, "desc": "Enjoy a break with Diet Coke, the perfect no-sugar, no-calorie companion. With its bold taste and distinctive blend of flavors, Diet Coke is an everyday hero when it comes to refreshing your day. Every sip of Diet Coke delivers the same great taste that's delighted fans for over 40 years. When you want a sugar-free soda that doesn't sacrifice on taste, reach for a Diet Coke.", "img": "wFQGdKk1aPR7"},
-    {"id": "can-of-coca-cola-zero-sugar", "name": "Can of Coca-Cola Zero Sugar", "cat": "drinks", "price": 1.75, "desc": "There's nothing quite like the crisp, refreshing taste of an ice-cold Coca-Cola Zero Sugar. With zero sugar and zero calories, you can enjoy the same great Coca-Cola taste anytime, anywhere. This zero-sugar cola's secret formula creates a no-sugar taste experience like no other. The familiar fizz and caffeine refresh with every sip. Make the sweetest moments better (without the sugar), with Coca-Cola Zero Sugar.", "img": "a55hRMlqDCMG"},
-    {"id": "fresh-pink-lemonade", "name": "Fresh Pink Lemonade", "cat": "drinks", "price": 2.95, "desc": "Freshly made Pink Lemonade", "img": null},
-    {"id": "fresh-fruit-punch", "name": "Fresh Fruit Punch", "cat": "drinks", "price": 2.95, "img": null},
-    {"id": "juice-refill", "name": "Juice Refill", "cat": "drinks", "price": 1.25, "img": null},
-    {"id": "american-cheese-slice", "name": "American Cheese Slice", "cat": "extras", "price": 0.99, "img": null},
-    {"id": "peri-mayo", "name": "Peri-Mayo", "cat": "extras", "price": 0.5, "img": null},
-    {"id": "avocado", "name": "Avocado", "cat": "extras", "price": 2.0, "img": null},
-    {"id": "turkey-bacon", "name": "Turkey Bacon", "cat": "extras", "price": 2.0, "img": null},
-    {"id": "hash-brown-patty", "name": "Hash Brown Patty", "cat": "extras", "price": 1.5, "img": null},
-    {"id": "chicken-breast-5-oz", "name": "Chicken Breast (5 oz)", "cat": "extras", "price": 4.0, "img": null},
-    {"id": "grass-fed-beef-patty-3-oz", "name": "Grass-Fed Beef Patty (3 oz)", "cat": "extras", "price": 4.0, "img": null},
-    {"id": "3-falafel", "name": "3 Falafel", "cat": "extras", "price": 3.0, "img": null},
-    {"id": "mild-sauce", "name": "Mild Sauce", "cat": "extras", "price": 0.5, "img": null},
-    {"id": "hot-sauce", "name": "Hot Sauce", "cat": "extras", "price": 0.5, "img": null},
-    {"id": "very-hot-sauce", "name": "Very Hot Sauce", "cat": "extras", "price": 0.5, "img": null},
-    {"id": "lemon-herb-sauce", "name": "Lemon & Herb Sauce", "cat": "extras", "price": 0.5, "img": null},
-    {"id": "mango-lime-sauce", "name": "Mango & Lime Sauce", "cat": "extras", "price": 0.5, "img": null},
-    {"id": "peri-mayo-extras", "name": "Peri-Mayo", "cat": "extras", "price": 0.5, "img": null},
-    {"id": "any-5-sauces", "name": "Any 5 Sauces", "cat": "extras", "price": 2.0, "img": null, "opt": ["sc3"]}];
+    {"id": "platter-for-4", "name": "Platter for 4", "cat": "platters", "price": 55.0, "desc": "2 Whole Chickens + 4 Sides of your choice (16 pieces of Flame-Grilled Peri-Chicken + any 4 sides)", "img": "B7rUrFEqxEEL", "opt": ["fl5", "sd5", "sc1"], "n": [232, 8, 120, 2080]},
+    {"id": "platter-for-6-8", "name": "Platter for 6–8", "cat": "platters", "price": 99.0, "desc": "3 Whole Chickens+ 20-Wings + 6 sides of your choice (24 pieces of Flame-Grilled Peri-Chicken, 20 Peri-Wings, any 6 sides)", "img": "b4HweegjGwot", "opt": ["fl6", "fl3", "sd6", "sc1"], "n": [456, 12, 260, 4320]},
+    {"id": "1-2-peri-chicken-combo", "name": "1/2 Peri-Chicken Combo", "cat": "combos", "price": 14.99, "desc": "1/2 Peri-Chicken + ANY SIDE+ Coke can/Water Bottle", "img": "aDDRP44B4nSU", "opt": ["fl1", "sd7", "dr3", "sc1"], "tag": "New", "n": [58, 2, 30, 520]},
+    {"id": "platter-for-2-combo", "name": "Platter for 2 Combo", "cat": "combos", "price": 29.99, "desc": "A whole flame-grilled peri-chicken (8 pieces) with any 2 sides.", "img": null, "opt": ["fl1", "cb3"], "n": [116, 4, 60, 1040]},
+    {"id": "5-peri-wings-combo", "name": "5 Peri-Wings Combo", "cat": "combos", "price": 17.99, "desc": "5 Peri-Wings, Choose ONE flavor or why not bingo them! (Mix of all flavors )", "img": "q7FOu6tNnUNQ", "opt": ["fl3", "sd7", "dr3", "sc1"], "tag": "New", "n": [27, 1, 20, 300]},
+    {"id": "peri-chicken-sandwich-combo", "name": "Peri-Chicken Sandwich Combo", "cat": "combos", "price": 13.99, "desc": "5oz Chicken Breast Grilled, american cheese, w/pickles, shredded lettuce, & house peri-mayo. + Any Side + Drink.", "img": "807c0G2iAZBK", "opt": ["fl1", "sd7", "dr3", "ad4", "sc1", "lv3"], "n": [42, 40, 26, 570]},
+    {"id": "chicken-thigh-skewers-combo", "name": "Chicken Thigh Skewers Combo", "cat": "combos", "price": 18.99, "desc": "Two Chicken Skewers of Skin on Thighs. Comes with one FREE sauce. Why not add a side for $2 only!", "img": "0iiXUqgc08kA", "opt": ["fl1", "sd7", "dr3", "ad2"], "n": [46, 6, 22, 410]},
+    {"id": "3-peri-crispy-tenders-combo", "name": "3 Peri-Crispy Tenders Combo", "cat": "combos", "price": 12.99, "desc": "3pc boneless tenders", "img": "QpBTAQ4uYfQU", "opt": ["sd7", "dr3", "sc4", "sc1"], "tag": "New", "n": [24, 22, 16, 340]},
+    {"id": "falafel-sandwich-combo", "name": "Falafel Sandwich Combo", "cat": "combos", "price": 14.0, "desc": "Falafel in a bun w/mixed greens, onion, Tzatziki sauce", "img": "Pc87axLlGnXN", "opt": ["sd7", "dr3", "ad5"], "tag": "New", "n": [14, 62, 22, 520]},
+    {"id": "6-nuggets-meal", "name": "6 Nuggets Meal", "cat": "combos", "price": 11.0, "img": "Yz1MlJhLiXi8", "opt": ["sd7", "dr3"], "n": [15, 16, 13, 250]},
+    {"id": "peri-chicken-sandwich", "name": "Peri-Chicken Sandwich", "cat": "sandwiches", "price": 11.0, "desc": "5oz Chicken Breast Grilled, american cheese, w/pickles, shredded lettuce, & house peri-mayo", "img": "YPRJ0LnCgRzB", "opt": ["fl1", "cb1", "ad1", "sc1", "lv3"], "best": 3, "n": [42, 40, 26, 570]},
+    {"id": "king", "name": "The King Chicken Sandwich", "cat": "sandwiches", "price": 12.0, "desc": "5oz Grilled Peri- Chicken Breast w/ American cheese, hash brown patty, shredded lettuce, onions, & house peri-mayo", "img": "cvTUTIhRAPMa", "opt": ["fl1", "cb1", "sc3", "lv4", "ad1"], "best": 1, "n": [44, 58, 34, 730]},
+    {"id": "peri-royal-chicken-sandwich", "name": "Peri-Royal Chicken Sandwich", "cat": "sandwiches", "price": 12.0, "desc": "5oz Chicken Breast, American cheese, two Fried Jersey Shore red onion rings, shredded lettuce, & peri-mayo", "img": "LGRhH5oEYtCm", "opt": ["fl1", "cb1", "sc1", "ad1", "lv3"], "n": [44, 52, 32, 690]},
+    {"id": "grass-fed-cheeseburger", "name": "Grass-Fed Cheeseburger", "cat": "burgers", "price": 12.0, "desc": "(2) 3oz Grass Fed Beef patties, American cheese, shredded lettuce, pickles, & peri-mayo", "img": "vWNr5S9cHgss", "opt": ["cb1", "lv3", "sc1", "lv5"], "n": [38, 38, 36, 640]},
+    {"id": "mountain-burger", "name": "Mountain Burger", "cat": "burgers", "price": 13.0, "desc": "(2) 3oz beef patties w/house seasoning, american cheese, turkey Bacon, shredded lettuce & house peri-mayo", "img": "wUbGbCLTuy6V", "opt": ["cb1", "sc3", "lv3", "lv5"], "n": [44, 39, 42, 730]},
+    {"id": "peri-smash-burger", "name": "Peri-Smash Burger", "cat": "burgers", "price": 9.0, "desc": "(2) 3oz Grass Fed Beef patties, American cheese, shredded lettuce, pickles, & peri-mayo", "img": "ao4ZgGmrrlhX", "opt": ["cb1", "ad6", "ad7", "lv3", "sc1", "lv6"], "tag": "New", "n": [36, 36, 34, 610]},
+    {"id": "peri-smash-mountain-burger", "name": "Peri-Smash Mountain Burger", "cat": "burgers", "price": 10.0, "desc": "(2) 3oz beef patties w/house seasoning, american cheese, turkey Bacon, shredded lettuce & house peri-mayo", "img": "bQQ97GCrEvnV", "opt": ["cb1", "sc3", "ad6", "ad7", "lv3", "lv6"], "tag": "New", "n": [42, 37, 40, 700]},
+    {"id": "triple-beef-burger", "name": "Triple Beef Burger", "cat": "burgers", "price": 14.0, "desc": "(3) 3oz Grass fed beef patties, American cheese, shredded lettuce, pickles, & peri mayo", "img": "qdRdLxHOifOD", "opt": ["cb1", "sc3", "lv3"], "n": [55, 39, 52, 850]},
+    {"id": "crispy-chicken-avocado-bowl", "name": "Crispy Chicken Avocado Bowl", "cat": "bowls", "price": 16.0, "img": "Agjob4YcHn2C", "opt": ["fl1", "cb1", "ad1", "lv7", "sc1", "sd8"], "n": [36, 78, 30, 720]},
+    {"id": "bowl", "name": "Avocado Chicken Salad Bowl", "cat": "bowls", "price": 16.0, "desc": "Peri Chicken, White Rice with vegetables, Sweet potatoes, Avocado, Cherry Tomatoes, red onion", "img": "joFpm5Dfemjx", "opt": ["fl1", "cb1", "ad1", "lv7", "sd8", "sc1"], "best": 4, "n": [41, 55, 19, 560]},
+    {"id": "avocado-falafel-bowl-vegan", "name": "Avocado Falafel Bowl (Vegan)", "cat": "bowls", "price": 15.0, "desc": "Falafel balls over white rice, sweet potatoes, avocado, cherry tomatoes, & red onion", "img": "gw3khTvyoaw3", "opt": ["sc1", "lv7"], "n": [14, 70, 24, 560]},
+    {"id": "chicken-caesar-salad", "name": "Chicken Caesar Salad", "cat": "bowls", "price": 13.0, "desc": "Peri Chicken, chopped romaine, shaved parmesan, croutons, black pepper & of course caesar dressing.", "img": "SH5VkBBy0C7Z", "opt": ["fl1", "sd8", "ad1", "sc2"], "n": [40, 16, 24, 440]},
+    {"id": "crispy-cauliflower-bites", "name": "Crispy Cauliflower Bites", "cat": "appetizers", "price": 8.0, "desc": "Fried Crispy Cauliflower Bites, with tabasco seasoning, served with ranch sauce", "img": "VBYVIh5ehR7D", "n": [5, 32, 18, 310]},
+    {"id": "peri-onion-rings-6pcs", "name": "Peri-Onion Rings (6pcs)", "cat": "appetizers", "price": 8.0, "desc": "6pcs of Peri-Fried Onion Rings- tossed in mild sauce, served with peri mayo for dipping!", "img": "fVY3NDlO68kY", "n": [4, 38, 20, 350]},
+    {"id": "fries", "name": "Fries", "cat": "sides", "price": 4.5, "desc": "McCain's Skin on fries, extra crispy", "img": "j5QlwAkvnZQF", "n": [4, 48, 17, 365]},
+    {"id": "peri-fries", "name": "Peri-Fries", "cat": "sides", "price": 5.0, "desc": "McCain's Skin on fries, extra crispy, topped with a peri-salt seasoning, giving them a slight kick!", "img": "H4zgezlvCG28", "best": 8, "n": [4, 49, 17, 370]},
+    {"id": "peri-rice", "name": "Peri-Rice", "cat": "sides", "price": 4.5, "desc": "White long grain rice, with mixed veg and a touch of peri-salt seasoning.", "img": "lNrPmw3fFAHs", "opt": ["lv2"], "n": [4, 45, 3, 220]},
+    {"id": "not-your-mamma-s-coleslaw", "name": "Not Your Mamma’s Coleslaw", "cat": "sides", "price": 4.5, "desc": "Not your mamma's coleslaw", "img": "QO5EyMZrW9Jh", "n": [1, 12, 14, 180]},
+    {"id": "corn-on-the-cob", "name": "Corn on the Cob", "cat": "sides", "price": 4.5, "desc": "2 pieces of 3'' inch corn on the cob, topped with peri-seasoning.", "img": "ILuxo5ZqwiUQ", "n": [3, 25, 2, 130]},
+    {"id": "creamy-garlic-mashed-potato", "name": "Creamy Garlic Mashed Potato", "cat": "sides", "price": 4.5, "desc": "Skin on mashed potatoes, freshly made every day!", "img": "BzYlSTvv0yfy", "n": [4, 30, 12, 240]},
+    {"id": "side-salad", "name": "Side Salad", "cat": "sides", "price": 4.5, "img": null, "n": [1, 6, 0, 30]},
+    {"id": "onion-rings", "name": "Onion Rings", "cat": "sides", "price": 4.5, "desc": "Fried Onion Rings, topped with peri-salt seasoning", "img": "6u0nUipuwEwh", "n": [4, 34, 18, 320]},
+    {"id": "fries-largesides", "name": "Fries", "cat": "largesides", "price": 7.0, "img": "j5QlwAkvnZQF", "n": [6, 77, 27, 585]},
+    {"id": "peri-fries-largesides", "name": "Peri-Fries", "cat": "largesides", "price": 7.75, "img": "H4zgezlvCG28", "n": [6, 78, 27, 590]},
+    {"id": "mac-cheese", "name": "Mac & Cheese", "cat": "largesides", "price": 7.0, "img": null, "n": [16, 48, 24, 480]},
+    {"id": "peri-rice-largesides", "name": "Peri-Rice", "cat": "largesides", "price": 7.0, "img": "lNrPmw3fFAHs", "n": [6, 72, 5, 350]},
+    {"id": "not-your-mamma-s-coleslaw-largesides", "name": "Not Your Mamma’s Coleslaw", "cat": "largesides", "price": 7.0, "img": "QO5EyMZrW9Jh", "n": [2, 19, 22, 290]},
+    {"id": "creamy-garlic-mashed-potato-largesides", "name": "Creamy Garlic Mashed Potato", "cat": "largesides", "price": 7.0, "img": "BzYlSTvv0yfy", "n": [6, 48, 19, 385]},
+    {"id": "onion-rings-largesides", "name": "Onion Rings", "cat": "largesides", "price": 7.0, "img": "6u0nUipuwEwh", "n": [6, 54, 29, 510]},
+    {"id": "side-salad-largesides", "name": "Side Salad", "cat": "largesides", "price": 7.0, "img": null, "n": [2, 10, 0, 50]},
+    {"id": "corn-on-the-cob-largesides", "name": "Corn on the Cob", "cat": "largesides", "price": 7.0, "img": "ILuxo5ZqwiUQ", "n": [5, 40, 3, 210]},
+    {"id": "kids-cheeseburger-meal", "name": "Kids Cheeseburger Meal", "cat": "kids", "price": 10.0, "desc": "3oz house beef patty, cheese with some peri-mayo. comes with any side & kids apple juice", "img": "K7uBVc8FBtex", "opt": ["sd9"], "n": [20, 45, 18, 430]},
+    {"id": "6-nuggets-meal-kids", "name": "6 Nuggets Meal", "cat": "kids", "price": 10.0, "desc": "Comes with any side & kids apple juice", "img": "Yz1MlJhLiXi8", "opt": ["sd9"], "n": [15, 31, 13, 310]},
+    {"id": "vanilla", "name": "Vanilla Deluxe", "cat": "shakes", "price": 8.0, "desc": "Deluxe Italian Vanilla Shake", "img": "sH7Eymvcgw6b", "opt": ["ad8"], "n": [12, 90, 30, 680]},
+    {"id": "nutella-shake", "name": "Nutella Shake", "cat": "shakes", "price": 7.0, "desc": "Original Nutella Milkshake", "img": "q8rEgeG4QAWU", "opt": ["ad8"], "n": [13, 105, 36, 800]},
+    {"id": "ferrero-rocher-shake", "name": "Ferrero Rocher Shake", "cat": "shakes", "price": 8.0, "desc": "The OG of Milkshakes, crushed Ferrero Rochers mixed with Premium Deluxe Italian Vanilla Mix.", "img": "T1EsCQ5167A3", "opt": ["ad8"], "n": [14, 110, 40, 860]},
+    {"id": "oreo-shake", "name": "Oreo Shake", "cat": "shakes", "price": 7.0, "desc": "Crushed Oreos mixed with Premium Deluxe Italian Vanilla.", "img": "Dndyeb7HJ2LB", "opt": ["ad8"], "n": [12, 105, 34, 780]},
+    {"id": "chocolate-shake", "name": "Chocolate Shake", "cat": "shakes", "price": 7.0, "desc": "Ghirardelli Premium Deluxe Chocolate Shake", "img": "gDU9763reOxB", "opt": ["ad8"], "n": [13, 100, 32, 740]},
+    {"id": "strawberry-shake", "name": "Strawberry Shake", "cat": "shakes", "price": 7.0, "desc": "Premium Deluxe Italian Strawberry puree Milkshake", "img": "IGVJgM75Dkhq", "opt": ["ad8"], "n": [11, 95, 28, 690]},
+    {"id": "extra-shake-topping", "name": "Extra Shake Topping", "cat": "shakes", "price": 2.0, "img": null, "n": [1, 15, 5, 110]},
+    {"id": "tres", "name": "Tres Leches", "cat": "desserts", "price": 5.0, "desc": "Tres Leches cake slice, so good", "img": "EwDKuIoG7ntS", "n": [6, 45, 15, 340]},
+    {"id": "chocolate-chip-cookies-4", "name": "Chocolate Chip Cookies (4)", "cat": "desserts", "price": 2.99, "desc": "4 pcs of Home Baked Thin Cookies- Chocolate Chip", "img": "DtYQh2OUDn1a", "n": [2, 30, 10, 220]},
+    {"id": "can-of-coca-cola", "name": "Can of Coca-Cola", "cat": "drinks", "price": 1.75, "desc": "Coca-Cola's crisp, refreshing taste has stood the test of time since 1886. These carefully crafted soft drinks are meant to be enjoyed anytime, anywhere. Pop open a Coca-Cola soda for a taste experience like no other. The familiar fizz and caffeine create an instant magic moment. Refreshing the world for over 130 years, Coca-Cola brings people together and spreads optimism wherever it goes. Find your magic and make life delicious with an ice-cold Coca-Cola.", "img": "pFVMWTUCUagZ", "n": [0, 39, 0, 140]},
+    {"id": "can-of-sprite", "name": "Can of Sprite", "cat": "drinks", "price": 1.75, "desc": "Sprite's cool and crisp lemon-lime flavor will keep you invigorated and inspired. You know why? Because Sprite keeps it real just like you when pursuing your passions. No caffeine. Just you, an iconic flavor, and whatever you can think of next.", "img": "MnsGvK1eSTO1", "n": [0, 38, 0, 140]},
+    {"id": "can-of-diet-coke", "name": "Can of Diet Coke", "cat": "drinks", "price": 1.75, "desc": "Enjoy a break with Diet Coke, the perfect no-sugar, no-calorie companion. With its bold taste and distinctive blend of flavors, Diet Coke is an everyday hero when it comes to refreshing your day. Every sip of Diet Coke delivers the same great taste that's delighted fans for over 40 years. When you want a sugar-free soda that doesn't sacrifice on taste, reach for a Diet Coke.", "img": "wFQGdKk1aPR7", "n": [0, 0, 0, 0]},
+    {"id": "can-of-coca-cola-zero-sugar", "name": "Can of Coca-Cola Zero Sugar", "cat": "drinks", "price": 1.75, "desc": "There's nothing quite like the crisp, refreshing taste of an ice-cold Coca-Cola Zero Sugar. With zero sugar and zero calories, you can enjoy the same great Coca-Cola taste anytime, anywhere. This zero-sugar cola's secret formula creates a no-sugar taste experience like no other. The familiar fizz and caffeine refresh with every sip. Make the sweetest moments better (without the sugar), with Coca-Cola Zero Sugar.", "img": "a55hRMlqDCMG", "n": [0, 0, 0, 0]},
+    {"id": "fresh-pink-lemonade", "name": "Fresh Pink Lemonade", "cat": "drinks", "price": 2.95, "desc": "Freshly made Pink Lemonade", "img": null, "n": [0, 30, 0, 120]},
+    {"id": "fresh-fruit-punch", "name": "Fresh Fruit Punch", "cat": "drinks", "price": 2.95, "img": null, "n": [0, 32, 0, 130]},
+    {"id": "juice-refill", "name": "Juice Refill", "cat": "drinks", "price": 1.25, "img": null, "n": [0, 15, 0, 60]},
+    {"id": "american-cheese-slice", "name": "American Cheese Slice", "cat": "extras", "price": 0.99, "img": null, "n": [4, 1, 6, 70]},
+    {"id": "peri-mayo", "name": "Peri-Mayo", "cat": "extras", "price": 0.5, "img": null, "n": [0, 1, 10, 90]},
+    {"id": "avocado", "name": "Avocado", "cat": "extras", "price": 2.0, "img": null, "n": [1, 6, 10, 120]},
+    {"id": "turkey-bacon", "name": "Turkey Bacon", "cat": "extras", "price": 2.0, "img": null, "n": [6, 0, 3, 60]},
+    {"id": "hash-brown-patty", "name": "Hash Brown Patty", "cat": "extras", "price": 1.5, "img": null, "n": [1, 15, 9, 150]},
+    {"id": "chicken-breast-5-oz", "name": "Chicken Breast (5 oz)", "cat": "extras", "price": 4.0, "img": null, "n": [40, 0, 5, 210]},
+    {"id": "grass-fed-beef-patty-3-oz", "name": "Grass-Fed Beef Patty (3 oz)", "cat": "extras", "price": 4.0, "img": null, "n": [18, 0, 15, 210]},
+    {"id": "3-falafel", "name": "3 Falafel", "cat": "extras", "price": 3.0, "img": null, "n": [6, 20, 10, 200]},
+    {"id": "mild-sauce", "name": "Mild Sauce", "cat": "extras", "price": 0.5, "img": null, "n": [0, 2, 4, 45]},
+    {"id": "hot-sauce", "name": "Hot Sauce", "cat": "extras", "price": 0.5, "img": null, "n": [0, 2, 4, 45]},
+    {"id": "very-hot-sauce", "name": "Very Hot Sauce", "cat": "extras", "price": 0.5, "img": null, "n": [0, 2, 4, 45]},
+    {"id": "lemon-herb-sauce", "name": "Lemon & Herb Sauce", "cat": "extras", "price": 0.5, "img": null, "n": [0, 2, 4, 45]},
+    {"id": "mango-lime-sauce", "name": "Mango & Lime Sauce", "cat": "extras", "price": 0.5, "img": null, "n": [0, 2, 4, 45]},
+    {"id": "peri-mayo-extras", "name": "Peri-Mayo", "cat": "extras", "price": 0.5, "img": null, "n": [0, 1, 10, 90]},
+    {"id": "any-5-sauces", "name": "Any 5 Sauces", "cat": "extras", "price": 2.0, "img": null, "opt": ["sc3"], "n": [0, 10, 20, 225]}];
+  const NUTRI = {"sample": true, "o": {"Fries": [4, 48, 17, 365], "Peri-Fries": [4, 49, 17, 370], "Mac & Cheese": [10, 30, 15, 300], "Peri-Rice": [4, 45, 3, 220], "Coleslaw": [1, 12, 14, 180], "Garlic Mash": [4, 30, 12, 240], "Side Salad": [1, 6, 0, 30], "Onion Rings": [4, 34, 18, 320], "Corn on the Cob": [3, 25, 2, 130], "Can of Coke": [0, 39, 0, 140], "Can of Sprite": [0, 38, 0, 140], "Bottle of Water": [0, 0, 0, 0], "Extra chicken (5 oz)": [40, 0, 5, 210], "Extra tortilla": [3, 18, 3, 110], "Double Patty": [18, 0, 15, 210], "Sautéed onions": [1, 6, 3, 50], "Whipped cream": [0, 6, 8, 100], "No cheese": [-4, -1, -6, -70], "No Peri-Mayo": [0, -1, -10, -90], "Wrap in lettuce (no bun)": [-5, -30, -3, -160], "No rice": [-4, -40, -1, -180], "Light rice": [-2, -20, 0, -90], "Ranch": [0, 2, 14, 140], "Balsamic": [0, 6, 8, 100], "Caesar": [1, 1, 15, 150], "Honey Mustard": [0, 10, 8, 120], "No Peri-mayo": [0, -1, -10, -90], "Add Extra Chicken": [40, 0, 5, 210], "Wrap In Lettuce!": [-5, -30, -3, -160], "Sprite": [0, 38, 0, 140], "Sprite Ginger": [0, 38, 0, 140], "Diet Coke": [0, 0, 0, 0], "Dr. Pepper": [0, 40, 0, 150], "Fanta Orange": [0, 44, 0, 160], "Fanta Strawberry": [0, 44, 0, 160], "Fanta Mango": [0, 44, 0, 160], "Seagram's Ginger Ale": [0, 35, 0, 130], "Dasani Water": [0, 0, 0, 0], "No sweet potato": [-1, -20, 0, -90], "Light sweet potato": [0, -10, 0, -45]}};
   // MENU:end
   // Photos live in img/m/. A category's picture is its first dish with a photo.
   const MENU = MENU_RAW.filter(m => m.id).map(m => ({...m, img: m.img ? `${BASE}img/m/${m.img}-400.webp` : null}));
@@ -248,6 +249,15 @@
   const unit = l => Object.entries(l.o).reduce((p, [k, sel]) => p + sel.reduce((n, i) => n + (grp(k).o[i][1] || 0), 0), item(l.id).price);
   const choices = l => Object.entries(l.o).flatMap(([k, sel]) => sel.map(i => { const g = grp(k), n = g.o[i][0]; return g.k === 'sauce' ? `${n} on the side` : g.k === 'combo' ? 'Combo' : n === 'Bingo Them!' ? 'Bingo' : n; })).join(', ');
   const subtotal = () => bag.reduce((n, l) => n + unit(l) * l.q, 0);
+  // Nutrition: n = [protein g, carbs g, fat g, calories]. Options add or remove their own amounts.
+  const optN = (g, name) => g.k === 'flavor' ? null : g.k === 'sauce' ? (name === 'Peri-Mayo' ? [0, 1, 10, 90] : [0, 2, 4, 45]) : NUTRI.o[name] || null;
+  const addN = (a, b, k = 1) => a.map((x, i) => Math.max(0, x + (b ? b[i] * k : 0)));
+  const lineN = l => { const m = item(l.id); return m.n ? Object.entries(l.o).reduce((n, [k, sel]) => sel.reduce((x, i) => addN(x, optN(grp(k), grp(k).o[i][0])), n), m.n) : null; };
+  const bagN = () => bag.reduce((t, l) => { const n = lineN(l); return n ? addN(t, n, l.q) : t; }, [0, 0, 0, 0]);
+  const meter = p => { const on = 1 + [10, 20, 30, 40].filter(t => p >= t).length; return `<span class="meter" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= on ? ' class="on"' : ''}></i>`).join('')}</span>`; };
+  const pBadge = m => m.n && m.n[0] >= 5 ? `<span class="pbadge"><b>${m.n[0]}g</b> protein</span>` : '';
+  const sampleNote = NUTRI.sample ? '<p class="nsample">Nutrition shown is sample data for the design. Real values are coming.</p>' : '';
+  const macrosOn = () => store_('ppg4-macros') !== false;
 
   // ------------------------------------------------------------------ layout: header, footer, tab bar
   const hdr = $('#hdr');
@@ -305,14 +315,15 @@
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
     el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   }
-  const card = m => `<article class="card">
+  const card = m => `<article class="card"${m.n ? ` data-p="${m.n[0]}" data-c="${m.n[1]}" data-k="${m.n[3]}"` : ''}>
       <button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
       <div class="card-top"><h3>${m.tag ? `<em class="tag">${m.tag}</em>` : ''}${esc(m.name)}</h3>${favBtn(m)}</div>
-      <span class="card-img">${photo(m.img, '')}</span>
+      <span class="card-img">${photo(m.img, '')}${pBadge(m)}</span>
+      ${m.n ? `<div class="nut">${m.n[0] >= 5 ? meter(m.n[0]) : ''}<span class="macros"><span><b>${m.n[1]}g</b> carbs</span><span><b>${m.n[2]}g</b> fat</span><span><b>${m.n[3]}</b> cal</span></span></div>` : ''}
       <button class="dealbar" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}, ${money(m.price)}"><span>${money(m.price)}</span><span>Add</span></button></article>`;
   const best = m => `<article class="best">
       <span class="flag">${money(m.price)}</span><button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
-      <h3>${esc(m.name)}</h3><span class="card-img">${photo(m.img, '')}</span>
+      <h3>${esc(m.name)}</h3><span class="card-img">${photo(m.img, '')}${pBadge(m)}</span>
       <button class="btn btn-brand btn-block" type="button" data-add="${m.id}">Add to bag</button></article>`;
   const catTile = ([id, name, im]) => `<a class="cat" href="${link('menu')}#${id}"><span class="cat-img">${photo(im, '', false, '110px')}</span><b>${name}</b></a>`;
   const rail = (id, html, cls = '') => `<div class="rail-wrap"><button class="rail-btn prev" type="button" data-rail="${id}" data-dir="-1" aria-label="Scroll back">${ic('left')}</button>
@@ -375,6 +386,7 @@
       <h1 class="sr">Peri-Peri Guys menu: peri-peri chicken, wings, sandwiches and more</h1><div class="wrap order-layout">
         <div class="menu-col">
           <div class="msearch"><label><span class="sr">Search the menu</span>${ic('search')}<input id="q2" type="search" placeholder="Search the menu" autocomplete="off"></label></div>
+          <div class="mfilter" role="group" aria-label="Filter by nutrition">${[['all', 'All'], ['protein', '30g+ protein'], ['lowcarb', 'Under 15g carbs'], ['light', 'Under 600 cal']].map(([k, t], i) => `<button type="button" data-mf="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>${sampleNote}
           ${CATS.map(([id, n]) => { const items = inCat(id); return `<section class="msec" id="${id}" aria-labelledby="h-${id}">${title(`<span id="h-${id}">${n}</span>`)}<div class="grid3">${items.map(card).join('')}</div></section>`; }).join('')}
           <p class="empty" id="empty" hidden>No dishes match your search.</p>
           <p class="fine">Prices and availability can change by restaurant. Taxes calculated at checkout.</p>
@@ -592,11 +604,13 @@
     const head = `<div class="op-h"><h2>Your order</h2>${inPanel ? '' : `<button class="iconbtn" type="button" data-act="close" aria-label="Close">${ic('x')}</button>`}</div>
       <button class="op-store" type="button" data-act="store">${ic(mode === 'delivery' ? 'truck' : 'store')}<span><small>${mode === 'delivery' ? 'Delivery from' : 'Pickup from'}</small>${s ? esc(s.name) : 'Choose a restaurant'}</span><em>Change</em></button>`;
     if (!bag.length) return head + `<div class="op-empty"><span class="op-bag">${ic('bag')}</span><b>Nothing in your bag yet</b><p>Add a dish to start your order.</p>${inPanel ? '' : `<a class="btn btn-brand" href="${link('menu')}">See the menu</a>`}</div>`;
-    const sub = subtotal(), tax = sub * TAX;
-    return head + `<ul class="op-list">${bag.map((l, k) => { const m = item(l.id); return `<li><span class="op-img">${photo(m.img, '')}</span><span class="op-main"><b>${esc(m.name)}</b>${choices(l) ? `<small>${esc(choices(l))}</small>` : ''}<span class="price">${money(unit(l) * l.q)}</span></span>
+    const sub = subtotal(), tax = sub * TAX, N = bagN();
+    const tot = N[3] ? `<div class="ntot"><small>This order gives you</small><p><b>${N[0]}g</b> protein</p><div><span><b>${N[3].toLocaleString('en-US')}</b>calories</span><span><b>${N[1]}g</b>carbs</span><span><b>${N[2]}g</b>fat</span></div></div>` : '';
+    return head + tot + `<ul class="op-list">${bag.map((l, k) => { const m = item(l.id); return `<li><span class="op-img">${photo(m.img, '')}</span><span class="op-main"><b>${esc(m.name)}</b>${choices(l) ? `<small>${esc(choices(l))}</small>` : ''}<span class="price">${money(unit(l) * l.q)}${lineN(l) && lineN(l)[0] ? `<em class="lp">${lineN(l)[0] * l.q}g protein</em>` : ''}</span></span>
         <span class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="${l.q === 1 ? 'Remove' : 'One less'} ${esc(m.name)}">${ic(l.q === 1 ? 'x' : 'minus')}</button><b>${l.q}</b><button type="button" data-q="${k}" data-d="1" aria-label="One more ${esc(m.name)}">${ic('plus')}</button></span></li>`; }).join('')}</ul>
       <dl class="op-tot"><div><dt>Subtotal</dt><dd>${money(sub)}</dd></div><div><dt>Estimated tax</dt><dd>${money(tax)}</dd></div><div class="grand"><dt>Total</dt><dd>${money(sub + tax)}</dd></div></dl>
-      <button class="btn btn-brand btn-block btn-lg" type="button" data-act="checkout">Checkout · ${money(sub + tax)}</button>`;
+      <button class="btn btn-brand btn-block btn-lg" type="button" data-act="checkout">Checkout · ${money(sub + tax)}</button>
+      <button class="ntoggle" type="button" data-act="macros" aria-pressed="${macrosOn()}"><span><b>Show nutrition on the menu</b><small>Protein, carbs and calories on every dish</small></span><i aria-hidden="true"></i></button>${N[3] ? sampleNote : ''}`;
   }
   function renderBag(bump) {
     save('ppg4-bag', bag);
@@ -642,6 +656,13 @@
   }
   let storeNext = null;
 
+  const delta = d => !d ? '' : Math.abs(d[0]) >= 5 ? `<small class="nd">${d[0] > 0 ? '+' : '−'}${Math.abs(d[0])}g protein</small>` : d[3] ? `<small class="nd">${d[3] > 0 ? '+' : '−'}${Math.abs(d[3])} cal</small>` : '';
+  function nutPanel(n, live) {
+    const [p, c, f, k] = n, mx = Math.max(p, c, f, 1), share = k ? Math.min(100, Math.round(p * 4 / k * 100)) : 0, bar = (t, g, col) => `<div class="nrow"><div>${t}<span>${g} g</span></div><span class="nt"><i style="width:${Math.round(g / mx * 100)}%;background:${col}"></i></span></div>`;
+    return `<div class="npanel"><div class="nbox"><div class="ring" style="--v:${share}%"><span><b>${p}g</b><small>protein</small></span></div>
+      <div class="nrows">${bar('Protein', p, 'var(--np)')}${bar('Carbs', c, 'var(--nc)')}${bar('Fat', f, 'var(--nf)')}</div></div>
+      <div class="ncal"><span>Calories</span><b>${k.toLocaleString('en-US')}</b></div>${live ? '<p class="nlive">Updates as you choose flavor, sides and combo.</p>' : ''}${sampleNote}</div>`;
+  }
   // Item sheet: every option group from the real menu (flavor, sides, combo, sauces, add-ons, leave off).
   function itemSheet(id) {
     const m = item(id); let o = {}, q = 1, tried = false;
@@ -651,10 +672,10 @@
     const rule = g => g.min ? 'Required' : g.max > 1 && g.max < g.o.length ? `Up to ${g.max}` : 'Optional';
     const fs = k => { const g = grp(k), sel = o[k] || [], one = g.max === 1, bad = tried && sel.length < g.min;
       return `<fieldset class="og${bad ? ' bad' : ''}" id="og-${k.replace('.', '-')}"><legend><span>${esc(g.n)}</span><em>${bad ? 'Required' : rule(g)}</em></legend>
-        ${g.o.map(([n, p], i) => `<button type="button" class="${one ? 'r' : 'c'}" data-og="${k}" data-oi="${i}" aria-pressed="${sel.includes(i)}">${g.k === 'flavor' && HEAT[n] ? `<i class="dot" style="background:${HEAT[n]}"></i>` : ''}<span>${esc(n === 'Bingo Them!' ? 'Bingo (mix of all)' : n)}</span>${p ? `<small>+${money(p)}</small>` : ''}<b aria-hidden="true"></b></button>`).join('')}</fieldset>`; };
+        ${g.o.map(([n, p], i) => `<button type="button" class="${one ? 'r' : 'c'}" data-og="${k}" data-oi="${i}" aria-pressed="${sel.includes(i)}">${g.k === 'flavor' && HEAT[n] ? `<i class="dot" style="background:${HEAT[n]}"></i>` : ''}<span>${esc(n === 'Bingo Them!' ? 'Bingo (mix of all)' : n)}</span>${p ? `<small>+${money(p)}</small>` : ''}${m.n ? delta(optN(g, n)) : ''}<b aria-hidden="true"></b></button>`).join('')}</fieldset>`; };
     const body = () => `<button class="iconbtn sh-x" type="button" data-act="close" aria-label="Close">${ic('x')}</button>
       <div class="is-img">${photo(m.img, m.name, true, '(max-width:600px) 100vw, 560px')}</div>
-      <div class="is-body"><h2>${esc(m.name)}</h2><p>${m.desc ? esc(m.desc) : ''}<b class="is-price">${money(m.price)}</b></p>
+      <div class="is-body"><h2>${esc(m.name)}</h2><p>${m.desc ? esc(m.desc) : ''}<b class="is-price">${money(m.price)}</b></p>${m.n ? nutPanel(lineN({id, o}), true) : ''}
         ${list().map(fs).join('')}
         <div class="is-foot"><span class="qty big"><button type="button" data-iq="-1" aria-label="One less"${q < 2 ? ' disabled' : ''}>${ic('minus')}</button><b>${q}</b><button type="button" data-iq="1" aria-label="One more">${ic('plus')}</button></span>
           <button class="btn btn-brand btn-lg" type="button" data-put data-first>Add to bag · ${money(total())}</button></div></div>`;
@@ -688,7 +709,7 @@
 
   // ------------------------------------------------------------------ events
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-act],[data-mode],[data-pick],[data-add],[data-open],[data-fav],[data-q],[data-og],[data-iq],[data-put],[data-rail],[data-slide],[data-order-at],[data-tab]');
+    const t = e.target.closest('[data-act],[data-mode],[data-pick],[data-add],[data-open],[data-fav],[data-q],[data-mf],[data-og],[data-iq],[data-put],[data-rail],[data-slide],[data-order-at],[data-tab]');
     if (!t) return;
     const d = t.dataset;
     if (d.act === 'close') return close();
@@ -698,6 +719,7 @@
     if (d.act === 'bag') { $('#toast').classList.remove('on'); return open('Your bag', bagHTML(false), 'side'); }
     if (d.act === 'menu') { location.href = link('menu'); return; }
     if (d.act === 'near') return near(t);
+    if (d.act === 'macros') { save('ppg4-macros', !macrosOn()); document.body.classList.toggle('no-macros', !macrosOn()); renderBag(); return; }
     if (d.act === 'reorder' && last) { if (!cur()) return storeSheet(); last.forEach(l => addLine(l.id, l.o, l.q)); return; }
     if (d.act === 'checkout') { save('ppg4-last', bag); return open('Checkout', `<div class="sh-h"><h2>Checkout</h2><button class="iconbtn" type="button" data-act="close" aria-label="Close">${ic('x')}</button></div>
       <ol class="steps"><li class="on"><b>Your details</b><span>Name, phone and email</span></li><li><b>${mode === 'delivery' ? 'Delivery address' : 'Pickup time'}</b><span>${mode === 'delivery' ? 'Where and when' : 'ASAP or schedule'}</span></li><li><b>Payment</b><span>Card, Apple Pay or Google Pay</span></li></ol>
@@ -708,6 +730,7 @@
     if (d.open) return add(d.open);
     if (d.fav) { favs.has(d.fav) ? favs.delete(d.fav) : favs.add(d.fav); save('ppg4-favs', [...favs]); $$(`[data-fav="${d.fav}"]`).forEach(b => { b.classList.toggle('on', favs.has(d.fav)); b.setAttribute('aria-pressed', favs.has(d.fav)); }); return; }
     if (d.q !== undefined) { const l = bag[+d.q]; l.q += +d.d; if (l.q < 1) bag.splice(+d.q, 1); renderBag(); if (layerKind === 'Your bag') $('.sheet', layer).innerHTML = bagHTML(false); return; }
+    if (d.mf) { $$('[data-mf]').forEach(b => b.setAttribute('aria-pressed', b === t)); mfilter = d.mf; filterMenu(); return; }
     if (d.og && itemCtl) { itemCtl.pick(d.og, +d.oi); itemCtl.re(); return; }
     if (d.iq && itemCtl) { itemCtl.set('q', +d.iq); itemCtl.re(); return; }
     if (d.put !== undefined && itemCtl) { if (itemCtl.put()) close(); return; }
@@ -797,6 +820,7 @@
   }
   seo();
   document.body.dataset.page = page;
+  document.body.classList.toggle('no-macros', !macrosOn());
   renderHeader();
   main.innerHTML = (pages[page] || pages.home)();
   renderBag();
@@ -824,12 +848,18 @@
     if (fq) fq.addEventListener('input', () => { const v = fq.value.trim().toLowerCase(); $$('#flist li, #flist .loc-item').forEach(li => { li.hidden = v && !li.textContent.toLowerCase().includes(v); }); });
   }
   wire();
+  let mfilter = 'all', query = '';
+  const fits = c => mfilter === 'all' || (mfilter === 'protein' ? +c.dataset.p >= 30 : mfilter === 'lowcarb' ? c.dataset.c !== undefined && +c.dataset.c < 15 && +c.dataset.p >= 5 : +c.dataset.k > 0 && +c.dataset.k < 600);
+  function filterMenu() {
+    let any = false;
+    $$('.msec').forEach(sec => { let n = 0; $$('.card', sec).forEach(c => { const ok = (!query || c.textContent.toLowerCase().includes(query)) && fits(c); c.hidden = !ok; n += ok; }); sec.hidden = !n; any ||= !!n; });
+    const em = $('#empty'); if (em) em.hidden = any;
+  }
   document.addEventListener('input', e => {
     if (e.target.classList.contains('sq')) { const v = e.target.value.trim().toLowerCase(); $$('.slist li', layer).forEach(li => { li.hidden = v && !li.textContent.toLowerCase().includes(v); }); }
     if (e.target.id === 'q' || e.target.id === 'q2') {
       const v = e.target.value.trim().toLowerCase(); let any = false;
-      $$('.msec').forEach(sec => { let n = 0; $$('.card', sec).forEach(c => { const ok = !v || c.textContent.toLowerCase().includes(v); c.hidden = !ok; n += ok; }); sec.hidden = !n; any ||= !!n; });
-      const em = $('#empty'); if (em) em.hidden = any;
+      query = v; filterMenu();
     }
   });
   // menu: category bar follows the section on screen

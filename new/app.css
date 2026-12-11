@@ -1159,3 +1159,40 @@ h1,h2,h3{font-weight:900}
   .facts.lite div{padding:10px 6px;text-align:center}
   .facts.lite dt{font-size:1.25rem}.facts.lite dd{font-size:.68rem;margin-top:4px;line-height:1.2}
 }
+/* ===== v13: nutrition (protein badge, meter, filters, dish panel, order totals) ===== */
+:root{--np:#C94A12;--nc:#F2B330;--nf:#8B8F97}
+.card-img,.best .card-img{position:relative}
+.pbadge{position:absolute;left:6px;top:6px;display:flex;align-items:baseline;gap:3px;padding:4px 7px;border-radius:8px;background:#fff;box-shadow:0 2px 8px #00000033;font:800 .68rem/1 var(--f);color:var(--ink);pointer-events:none}
+.pbadge b{font:900 italic .95rem/1 var(--fd);color:var(--np)}
+.nut{display:grid;gap:5px;margin:0 0 8px}
+.meter{display:flex;gap:3px}.meter i{flex:1;height:6px;border-radius:3px;background:#ECE7E1}.meter i.on{background:var(--np)}
+.macros{display:flex;flex-wrap:wrap;gap:2px 8px;font:600 .68rem/1.3 var(--f);color:var(--muted)}.macros b{color:var(--ink);font-weight:800}
+.mfilter{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;padding:2px 0}
+.mfilter::-webkit-scrollbar{display:none}
+.mfilter button{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:700 .85rem/1 var(--f);color:var(--ink);cursor:pointer}
+.mfilter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.nsample{margin:6px 0 14px;font:600 .75rem/1.3 var(--f);color:#8A4B00}
+.npanel{margin:0 0 18px}
+.nbox{display:flex;gap:16px;align-items:center;padding:14px;border-radius:14px;background:var(--page)}
+.ring{--v:50%;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--np) 0 var(--v),#E4DED7 0)}
+.ring span{width:70px;height:70px;border-radius:50%;background:var(--page);display:grid;place-content:center;text-align:center;line-height:1}
+.ring b{font:900 italic 1.45rem/1 var(--fd);color:var(--np)}.ring small{display:block;margin-top:3px;font:700 .62rem/1 var(--f);color:var(--muted);text-transform:uppercase}
+.nrows{flex:1;display:grid;gap:8px;min-width:0}
+.nrow div{display:flex;justify-content:space-between;margin-bottom:4px;font:700 .8rem/1 var(--f)}.nrow div span{color:var(--muted);font-weight:600}
+.nt{display:block;height:7px;border-radius:4px;background:#E4DED7;overflow:hidden}.nt i{display:block;height:100%;border-radius:4px;transition:width .25s var(--ease)}
+.ncal{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font:700 .85rem/1 var(--f)}.ncal b{font:900 italic 1.2rem/1 var(--fd)}
+.nlive{margin:8px 0 0;font:600 .75rem/1.3 var(--f);color:var(--muted)}
+.og button small.nd{color:var(--np);font-weight:700;font-size:.75rem;white-space:nowrap}
+.ntot{margin:0 0 12px;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff}
+.ntot small{font:900 italic .8rem/1 var(--fd);text-transform:uppercase;opacity:.8}
+.ntot p{display:flex;align-items:baseline;gap:6px;margin:4px 0 10px;font:700 .85rem var(--f)}.ntot p b{font:900 italic 2.2rem/1 var(--fd);color:var(--brand)}
+.ntot div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ntot div span{padding:8px 4px;border-radius:10px;background:#ffffff14;text-align:center;font:600 .7rem/1.2 var(--f);opacity:.9}
+.ntot div b{display:block;font:900 italic 1rem/1.1 var(--fd)}
+.op-main .lp{display:block;font:900 italic .75rem/1.2 var(--fd);color:var(--np);font-style:italic}
+.ntoggle{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;cursor:pointer;color:var(--ink)}
+.ntoggle span{flex:1}.ntoggle b{display:block;font:800 .85rem/1.2 var(--f)}.ntoggle small{color:var(--muted);font-size:.75rem}
+.ntoggle i{flex:none;width:40px;height:24px;border-radius:99px;background:#C9C4BE;position:relative;transition:background .2s}
+.ntoggle i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.ntoggle[aria-pressed=true] i{background:var(--btn)}.ntoggle[aria-pressed=true] i::after{transform:translateX(16px)}
+.no-macros .pbadge,.no-macros .nut,.no-macros .mfilter,.no-macros .mfilter+.nsample{display:none}
+@media(prefers-reduced-motion:reduce){.nt i,.ntoggle i,.ntoggle i::after{transition:none}}

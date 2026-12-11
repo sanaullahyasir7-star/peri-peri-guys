@@ -1,0 +1,806 @@
+{
+ "sample": true,
+ "note": "SAMPLE NUMBERS for design only. Replace with real analysis from recipes before launch. Order: protein g, carbs g, fat g, calories.",
+ "items": {
+  "peri-chicken-rice-platter": [
+   38,
+   62,
+   14,
+   540
+  ],
+  "1-4-peri-chicken": [
+   30,
+   1,
+   16,
+   280
+  ],
+  "1-2-peri-chicken": [
+   58,
+   2,
+   30,
+   520
+  ],
+  "whole-peri-chicken": [
+   116,
+   4,
+   60,
+   1040
+  ],
+  "platter2": [
+   116,
+   4,
+   60,
+   1040
+  ],
+  "bogo": [
+   232,
+   8,
+   120,
+   2080
+  ],
+  "breast-1-pc": [
+   31,
+   0,
+   8,
+   200
+  ],
+  "drumstick-1-pc": [
+   12,
+   0,
+   6,
+   105
+  ],
+  "wing-1-pc": [
+   9,
+   0,
+   6,
+   95
+  ],
+  "thigh-1-pc": [
+   15,
+   0,
+   11,
+   160
+  ],
+  "skewers": [
+   46,
+   6,
+   22,
+   410
+  ],
+  "butterfly-chicken-breast": [
+   52,
+   2,
+   24,
+   440
+  ],
+  "3-peri-crispy-tenders": [
+   24,
+   22,
+   16,
+   340
+  ],
+  "tenders": [
+   48,
+   44,
+   32,
+   680
+  ],
+  "3-grilled-naked-tenders": [
+   27,
+   2,
+   5,
+   160
+  ],
+  "6-grilled-naked-tenders": [
+   54,
+   4,
+   10,
+   320
+  ],
+  "5-peri-wings": [
+   27,
+   1,
+   20,
+   300
+  ],
+  "10-peri-wings": [
+   54,
+   2,
+   40,
+   600
+  ],
+  "wings": [
+   108,
+   4,
+   80,
+   1200
+  ],
+  "platter-for-4": [
+   232,
+   8,
+   120,
+   2080
+  ],
+  "platter-for-6-8": [
+   456,
+   12,
+   260,
+   4320
+  ],
+  "1-2-peri-chicken-combo": [
+   58,
+   2,
+   30,
+   520
+  ],
+  "platter-for-2-combo": [
+   116,
+   4,
+   60,
+   1040
+  ],
+  "5-peri-wings-combo": [
+   27,
+   1,
+   20,
+   300
+  ],
+  "peri-chicken-sandwich-combo": [
+   42,
+   40,
+   26,
+   570
+  ],
+  "chicken-thigh-skewers-combo": [
+   46,
+   6,
+   22,
+   410
+  ],
+  "3-peri-crispy-tenders-combo": [
+   24,
+   22,
+   16,
+   340
+  ],
+  "falafel-sandwich-combo": [
+   14,
+   62,
+   22,
+   520
+  ],
+  "6-nuggets-meal": [
+   15,
+   16,
+   13,
+   250
+  ],
+  "peri-chicken-sandwich": [
+   42,
+   40,
+   26,
+   570
+  ],
+  "king": [
+   44,
+   58,
+   34,
+   730
+  ],
+  "peri-royal-chicken-sandwich": [
+   44,
+   52,
+   32,
+   690
+  ],
+  "grass-fed-cheeseburger": [
+   38,
+   38,
+   36,
+   640
+  ],
+  "mountain-burger": [
+   44,
+   39,
+   42,
+   730
+  ],
+  "peri-smash-burger": [
+   36,
+   36,
+   34,
+   610
+  ],
+  "peri-smash-mountain-burger": [
+   42,
+   37,
+   40,
+   700
+  ],
+  "triple-beef-burger": [
+   55,
+   39,
+   52,
+   850
+  ],
+  "crispy-chicken-avocado-bowl": [
+   36,
+   78,
+   30,
+   720
+  ],
+  "bowl": [
+   41,
+   55,
+   19,
+   560
+  ],
+  "avocado-falafel-bowl-vegan": [
+   14,
+   70,
+   24,
+   560
+  ],
+  "chicken-caesar-salad": [
+   40,
+   16,
+   24,
+   440
+  ],
+  "crispy-cauliflower-bites": [
+   5,
+   32,
+   18,
+   310
+  ],
+  "peri-onion-rings-6pcs": [
+   4,
+   38,
+   20,
+   350
+  ],
+  "fries": [
+   4,
+   48,
+   17,
+   365
+  ],
+  "peri-fries": [
+   4,
+   49,
+   17,
+   370
+  ],
+  "peri-rice": [
+   4,
+   45,
+   3,
+   220
+  ],
+  "not-your-mamma-s-coleslaw": [
+   1,
+   12,
+   14,
+   180
+  ],
+  "corn-on-the-cob": [
+   3,
+   25,
+   2,
+   130
+  ],
+  "creamy-garlic-mashed-potato": [
+   4,
+   30,
+   12,
+   240
+  ],
+  "side-salad": [
+   1,
+   6,
+   0,
+   30
+  ],
+  "onion-rings": [
+   4,
+   34,
+   18,
+   320
+  ],
+  "fries-largesides": [
+   6,
+   77,
+   27,
+   585
+  ],
+  "peri-fries-largesides": [
+   6,
+   78,
+   27,
+   590
+  ],
+  "mac-cheese": [
+   16,
+   48,
+   24,
+   480
+  ],
+  "peri-rice-largesides": [
+   6,
+   72,
+   5,
+   350
+  ],
+  "not-your-mamma-s-coleslaw-largesides": [
+   2,
+   19,
+   22,
+   290
+  ],
+  "creamy-garlic-mashed-potato-largesides": [
+   6,
+   48,
+   19,
+   385
+  ],
+  "onion-rings-largesides": [
+   6,
+   54,
+   29,
+   510
+  ],
+  "side-salad-largesides": [
+   2,
+   10,
+   0,
+   50
+  ],
+  "corn-on-the-cob-largesides": [
+   5,
+   40,
+   3,
+   210
+  ],
+  "kids-cheeseburger-meal": [
+   20,
+   45,
+   18,
+   430
+  ],
+  "6-nuggets-meal-kids": [
+   15,
+   31,
+   13,
+   310
+  ],
+  "vanilla": [
+   12,
+   90,
+   30,
+   680
+  ],
+  "nutella-shake": [
+   13,
+   105,
+   36,
+   800
+  ],
+  "ferrero-rocher-shake": [
+   14,
+   110,
+   40,
+   860
+  ],
+  "oreo-shake": [
+   12,
+   105,
+   34,
+   780
+  ],
+  "chocolate-shake": [
+   13,
+   100,
+   32,
+   740
+  ],
+  "strawberry-shake": [
+   11,
+   95,
+   28,
+   690
+  ],
+  "extra-shake-topping": [
+   1,
+   15,
+   5,
+   110
+  ],
+  "tres": [
+   6,
+   45,
+   15,
+   340
+  ],
+  "chocolate-chip-cookies-4": [
+   2,
+   30,
+   10,
+   220
+  ],
+  "can-of-coca-cola": [
+   0,
+   39,
+   0,
+   140
+  ],
+  "can-of-sprite": [
+   0,
+   38,
+   0,
+   140
+  ],
+  "can-of-diet-coke": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "can-of-coca-cola-zero-sugar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fresh-pink-lemonade": [
+   0,
+   30,
+   0,
+   120
+  ],
+  "fresh-fruit-punch": [
+   0,
+   32,
+   0,
+   130
+  ],
+  "juice-refill": [
+   0,
+   15,
+   0,
+   60
+  ],
+  "american-cheese-slice": [
+   4,
+   1,
+   6,
+   70
+  ],
+  "peri-mayo": [
+   0,
+   1,
+   10,
+   90
+  ],
+  "avocado": [
+   1,
+   6,
+   10,
+   120
+  ],
+  "turkey-bacon": [
+   6,
+   0,
+   3,
+   60
+  ],
+  "hash-brown-patty": [
+   1,
+   15,
+   9,
+   150
+  ],
+  "chicken-breast-5-oz": [
+   40,
+   0,
+   5,
+   210
+  ],
+  "grass-fed-beef-patty-3-oz": [
+   18,
+   0,
+   15,
+   210
+  ],
+  "3-falafel": [
+   6,
+   20,
+   10,
+   200
+  ],
+  "mild-sauce": [
+   0,
+   2,
+   4,
+   45
+  ],
+  "hot-sauce": [
+   0,
+   2,
+   4,
+   45
+  ],
+  "very-hot-sauce": [
+   0,
+   2,
+   4,
+   45
+  ],
+  "lemon-herb-sauce": [
+   0,
+   2,
+   4,
+   45
+  ],
+  "mango-lime-sauce": [
+   0,
+   2,
+   4,
+   45
+  ],
+  "peri-mayo-extras": [
+   0,
+   1,
+   10,
+   90
+  ],
+  "any-5-sauces": [
+   0,
+   10,
+   20,
+   225
+  ]
+ },
+ "options": {
+  "Fries": [
+   4,
+   48,
+   17,
+   365
+  ],
+  "Peri-Fries": [
+   4,
+   49,
+   17,
+   370
+  ],
+  "Mac & Cheese": [
+   10,
+   30,
+   15,
+   300
+  ],
+  "Peri-Rice": [
+   4,
+   45,
+   3,
+   220
+  ],
+  "Coleslaw": [
+   1,
+   12,
+   14,
+   180
+  ],
+  "Garlic Mash": [
+   4,
+   30,
+   12,
+   240
+  ],
+  "Side Salad": [
+   1,
+   6,
+   0,
+   30
+  ],
+  "Onion Rings": [
+   4,
+   34,
+   18,
+   320
+  ],
+  "Corn on the Cob": [
+   3,
+   25,
+   2,
+   130
+  ],
+  "Can of Coke": [
+   0,
+   39,
+   0,
+   140
+  ],
+  "Can of Sprite": [
+   0,
+   38,
+   0,
+   140
+  ],
+  "Bottle of Water": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "Extra chicken (5 oz)": [
+   40,
+   0,
+   5,
+   210
+  ],
+  "Extra tortilla": [
+   3,
+   18,
+   3,
+   110
+  ],
+  "Double Patty": [
+   18,
+   0,
+   15,
+   210
+  ],
+  "Sautéed onions": [
+   1,
+   6,
+   3,
+   50
+  ],
+  "Whipped cream": [
+   0,
+   6,
+   8,
+   100
+  ],
+  "No cheese": [
+   -4,
+   -1,
+   -6,
+   -70
+  ],
+  "No Peri-Mayo": [
+   0,
+   -1,
+   -10,
+   -90
+  ],
+  "Wrap in lettuce (no bun)": [
+   -5,
+   -30,
+   -3,
+   -160
+  ],
+  "No rice": [
+   -4,
+   -40,
+   -1,
+   -180
+  ],
+  "Light rice": [
+   -2,
+   -20,
+   0,
+   -90
+  ],
+  "Ranch": [
+   0,
+   2,
+   14,
+   140
+  ],
+  "Balsamic": [
+   0,
+   6,
+   8,
+   100
+  ],
+  "Caesar": [
+   1,
+   1,
+   15,
+   150
+  ],
+  "Honey Mustard": [
+   0,
+   10,
+   8,
+   120
+  ],
+  "No Peri-mayo": [
+   0,
+   -1,
+   -10,
+   -90
+  ],
+  "Add Extra Chicken": [
+   40,
+   0,
+   5,
+   210
+  ],
+  "Wrap In Lettuce!": [
+   -5,
+   -30,
+   -3,
+   -160
+  ],
+  "Sprite": [
+   0,
+   38,
+   0,
+   140
+  ],
+  "Sprite Ginger": [
+   0,
+   38,
+   0,
+   140
+  ],
+  "Diet Coke": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "Dr. Pepper": [
+   0,
+   40,
+   0,
+   150
+  ],
+  "Fanta Orange": [
+   0,
+   44,
+   0,
+   160
+  ],
+  "Fanta Strawberry": [
+   0,
+   44,
+   0,
+   160
+  ],
+  "Fanta Mango": [
+   0,
+   44,
+   0,
+   160
+  ],
+  "Seagram's Ginger Ale": [
+   0,
+   35,
+   0,
+   130
+  ],
+  "Dasani Water": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "No sweet potato": [
+   -1,
+   -20,
+   0,
+   -90
+  ],
+  "Light sweet potato": [
+   0,
+   -10,
+   0,
+   -45
+  ]
+ }
+}
