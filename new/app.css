@@ -1123,3 +1123,10 @@ h1,h2,h3{font-weight:900}
 .og button[aria-pressed=true]>b::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .og button:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
 .msec .grid3:empty{display:none}
+/* v12: press, narrow forms */
+.press{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.press-item{background:#fff;border-radius:12px;padding:22px;box-shadow:var(--card-sh);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.press-item h2{font:900 italic 1.15rem/1.15 var(--fd);text-transform:uppercase}
+.press-item p{color:var(--muted);flex:1}
+.narrow{max-width:560px}
+@media(max-width:720px){.press{grid-template-columns:1fr}.press-item{padding:16px}.press-item h2{font-size:1rem}}

@@ -17,7 +17,7 @@ const ORIGIN = 'https://periperiguys.com';
 
 // Every address the site answers on (kept the same as the current periperiguys.com).
 const PAGES = ['', 'menu', 'hicksville', 'selden', 'page/locations', 'catering', 'story', 'page/franchising', 'careers', 'gift-cards',
-  'deals', 'rewards', 'contact', 'nutrition', 'terms', 'privacy', 'login', 'orders', '404'];
+  'deals', 'rewards', 'contact', 'nutrition', 'terms', 'privacy', 'page/halal', 'page/press', 'gift-cards/check', 'accessibility', 'login', 'orders', '404'];
 const PRIVATE = ['login', 'orders', '404'];   // useful to people, not to search results
 
 const type = f => ({'.css': 'text/css', '.js': 'application/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png'})[path.extname(f)] || 'text/html';
@@ -47,7 +47,9 @@ const shell = fs.readFileSync(path.join(ROOT, 'src/shell.html'), 'utf8')
       return '<!doctype html>\n' + document.documentElement.outerHTML;
     });
     if (errs.length) throw new Error(`${pg || 'home'}: ${errs.join('; ')}`);
-    const file = path.join(OUT, (pg || 'index') + '.html');
+    // An address that also has pages under it (gift-cards and gift-cards/check) is saved as a folder index,
+    // because static hosts pick the folder over gift-cards.html.
+    const file = path.join(OUT, !pg ? 'index.html' : PAGES.some(p => p.startsWith(pg + '/')) ? `${pg}/index.html` : `${pg}.html`);
     fs.mkdirSync(path.dirname(file), {recursive: true});
     fs.writeFileSync(file, html);
     console.log('built', '/' + pg, `${(html.length / 1024).toFixed(0)} KB`);

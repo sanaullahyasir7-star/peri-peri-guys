@@ -193,7 +193,8 @@
   const money = n => `$${n.toFixed(2)}`;
   // Real addresses, the same ones periperiguys.com uses today (Google already ranks them).
   const ROUTES = {home: '', menu: 'menu', deals: 'deals', rewards: 'rewards', locations: 'page/locations', orders: 'orders', account: 'login', catering: 'catering',
-    story: 'story', contact: 'contact', careers: 'careers', franchising: 'page/franchising', giftcards: 'gift-cards', nutrition: 'nutrition', terms: 'terms', privacy: 'privacy'};
+    story: 'story', contact: 'contact', careers: 'careers', franchising: 'page/franchising', giftcards: 'gift-cards', nutrition: 'nutrition', terms: 'terms', privacy: 'privacy',
+    halal: 'page/halal', press: 'page/press', giftcheck: 'gift-cards/check', accessibility: 'accessibility'};
   const route = decodeURIComponent(location.pathname.slice(BASE.length)).replace(/(index)?(\.html)?\/?$/, '');
   const pathStore = STORES.some(s => s.id === route) ? route : null;
   const page = pathStore ? 'store' : Object.keys(ROUTES).find(k => ROUTES[k] === route) || 'notfound';
@@ -271,7 +272,7 @@
   $('#ftr').innerHTML = `<div class="wrap ftr-in">
     <div class="ftr-brand">${logoHTML()}
       <div class="social">${[['fb', 'Facebook', 'https://www.facebook.com/periperiguysny'], ['ig', 'Instagram', 'https://www.instagram.com/periperiguys/'], ['tt', 'TikTok', 'https://www.tiktok.com/@periperiguys']].map(([i, t, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${t}">${ic(i)}</a>`).join('')}</div></div>
-    <nav class="ftr-links" aria-label="Footer">${[['Store locator', 'locations'], ['Track order', 'orders'], ['Catering', 'catering'], ['Franchising', 'franchising'], ['Our story', 'story'], ['Contact us', 'contact'], ['Terms & conditions', 'terms'], ['Privacy policy', 'privacy']].map(([t, p]) => `<a href="${link(p)}">${t}</a>`).join('')}</nav>
+    <nav class="ftr-links" aria-label="Footer">${[['Store locator', 'locations'], ['Track order', 'orders'], ['Catering', 'catering'], ['Franchising', 'franchising'], ['Our story', 'story'], ['Halal promise', 'halal'], ['Press', 'press'], ['Gift cards', 'giftcards'], ['Contact us', 'contact'], ['Terms & conditions', 'terms'], ['Privacy policy', 'privacy'], ['Accessibility', 'accessibility']].map(([t, p]) => `<a href="${link(p)}">${t}</a>`).join('')}</nav>
     <div class="apps apps-col">${appBadges()}</div></div>
     <div class="wrap ftr-end"><span>© ${new Date().getFullYear()} Peri-Peri Guys USA LLC. All rights reserved.</span><span>Zabiha Halal · Long Island, New York</span></div>`;
   function appBadges() {
@@ -512,8 +513,35 @@
         <p class="fine">Or email <a href="mailto:${EMAIL}?subject=Franchise%20enquiry">${EMAIL}</a></p></div></section>`;
     },
 
+    halal() {
+      return pageHero('Zabiha Halal, every single time.', 'Every chicken we serve is Zabiha Halal certified. That’s not a footnote — it’s the foundation.', P.whole, `<a class="btn btn-brand" href="${link('menu')}">Order now</a>`) + `
+      <section class="wrap sec" aria-labelledby="h-hp">${title('<span id="h-hp">Our promise</span>')}${info([['star', 'Proudly Zabiha Halal', 'Every chicken on our menu is Zabiha Halal certified, at both Hicksville and Selden.'], ['store', 'Organic & steroid-free', 'We use only organic, steroid-free chicken. Quality you can taste — and trust.'], ['clock', 'Marinated over 24 hours', 'No shortcuts, ever. Every piece soaks in our peri-peri marinade for more than a day before it meets the flame.']])}</section>
+      <section class="wrap sec"><div class="hey"><div class="hey-img">${photo(P.bogo, '')}</div><div class="hey-copy"><h2>Bold flavor the whole community can enjoy.</h2><p>Halal-certified and open to everyone. Come hungry, leave a fan.</p></div><a class="btn btn-brand" href="${link('locations')}">Find a store</a></div></section>`;
+    },
+    press() {
+      const ext = (t, u) => `<a class="btn btn-line" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+      return pageHero('Press & accolades.', 'What Long Island’s critics, papers and lawmakers have said about Peri-Peri Guys.', P.story, `<a class="btn btn-brand" href="${link('menu')}">See our menu</a>`) + `
+      <section class="wrap sec press">${[
+        ['Newsday Top 100 best restaurants', 'Peri-Peri Guys Hicksville made Newsday’s Top 100 Best Restaurants on Long Island, praised for its chicken smothered in bird’s eye chile from Mozambique.', ext('See the Newsday listing', 'https://projects.newsday.com/feature-grid/lifestyle/restaurants/100-best-restaurants-long-island/#peri-peri-guys-2021')],
+        ['New York State Empire Award, 2022', 'State Senator Kevin Thomas presented our founder with the New York State Empire Award, honoring Peri-Peri Guys’ impact on the Hicksville community.', ext('Read the press release', 'https://www.nysenate.gov/newsroom/press-releases/2022/kevin-thomas/hicksville-restaurant-peri-peri-guys-receives-empire')],
+        ['Covered by Newsday and Long Island Press', 'From the 2021 debut in Hicksville to the Selden opening, Newsday and Long Island Press have covered every chapter of the Peri-Peri Guys story.', ''],
+        ['Rated a “nine plus” by JKMCraveTV', 'Food reviewer JKMCraveTV called our chicken sandwich “a knock it out of the park” — a nine-plus on his scale — alongside eight-plus cauliflower bites and nine-plus wings.', `<a class="btn btn-line" href="${link('menu')}">See our menu</a>`]
+      ].map(([t, d, a]) => `<article class="press-item"><h2>${t}</h2><p>${d}</p>${a}</article>`).join('')}</section>`;
+    },
+    giftcheck() {
+      return `<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="${link('giftcards')}">Gift cards</a>${ic('right')}<span aria-current="page">Check balance</span></nav>
+      <section class="wrap phero-s"><h1>Check your gift card balance</h1><p>Enter your gift card number to see what’s left on it. Gift cards work at both Hicksville and Selden.</p></section>
+      <section class="wrap sec narrow">${form('giftcheck', `<div class="span2">${field('Card number', 'card', 'text', 'inputmode="numeric" autocomplete="off" required')}</div>`, 'Check balance')}</section>`;
+    },
+    accessibility() {
+      return legal('Accessibility', ['Our commitment', 'What we do', 'Ordering by phone', 'Feedback'], [
+        'Peri-Peri Guys wants everyone to be able to see our menu, find a restaurant and order online. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.',
+        'The site works with a keyboard and screen readers, uses text that can be resized, keeps strong color contrast, describes images, and respects your device’s reduced-motion setting. We test new pages on phones and desktops before they go live.',
+        `If anything on the site gets in your way, call and we’ll take your order: Hicksville <a href="tel:+15164700303">(516) 470-0303</a>, Selden <a href="tel:+16313200444">(631) 320-0444</a>.`,
+        `Tell us what didn’t work and on which page at <a href="mailto:info@periperiguys.com">info@periperiguys.com</a>. We’ll reply and fix it.`]);
+    },
     giftcards() {
-      return pageHero('Give the gift of peri-peri.', 'The easy present for birthdays, holidays, thank-yous and the friend who always says “I don’t mind, you pick.”', P.bogo, `<a class="btn btn-brand" href="${SITE}/gift-cards" target="_blank" rel="noopener">Buy a gift card</a>`) + `
+      return pageHero('Give the gift of peri-peri.', 'The easy present for birthdays, holidays, thank-yous and the friend who always says “I don’t mind, you pick.”', P.bogo, `<a class="btn btn-brand" href="${SITE}/gift-cards" target="_blank" rel="noopener">Buy a gift card</a><a class="btn btn-line see" href="${link('giftcheck')}">Check balance</a>`) + `
       <section class="wrap sec gc"><div class="gc-card" aria-hidden="true"><span class="gc-stripes"></span><b>PERI-PERI <i>GUYS</i></b><span class="gc-word">GIFT CARD</span><small>It’s all about the sauce.</small></div>
         <div><h2 class="gc-h">How it works</h2>${how([['Choose an amount', 'Pick the value and add a personal message.'], ['Send it', 'Delivered by email, or print it to give in person.'], ['They enjoy', 'Flame-grilled chicken in the sauce they love.']])}</div></section>
       <section class="wrap sec" aria-labelledby="h-o">${title('<span id="h-o">Perfect for</span>')}<div class="chips">${['Birthdays', 'Holidays', 'Thank-yous', 'Teachers', 'Coworkers', 'Game day', 'Just because'].map(x => `<span>${x}</span>`).join('')}</div></section>`;
@@ -530,10 +558,10 @@
     notfound() { return pageHero('This page isn’t on the menu.', 'The address may have changed. Try the menu or find your nearest restaurant.', P.whole, `<a class="btn btn-brand" href="${link('menu')}">See the menu</a><a class="btn btn-line see" href="${link('locations')}">Find a restaurant</a>`); },
     privacy() { return legal('Privacy policy', ['Information we collect', 'How we use it', 'Sharing', 'Cookies', 'Your choices', 'Contact']); }
   });
-  function legal(h, parts) {
-    return `<section class="wrap phero-s"><h1>${h}</h1><p>Last updated: to be confirmed.</p></section>
+  function legal(h, parts, text) {
+    return `<section class="wrap phero-s"><h1>${h}</h1>${text ? '' : '<p>Last updated: to be confirmed.</p>'}</section>
       <section class="wrap legal"><nav class="toc" aria-label="On this page">${parts.map((t, k) => `<a href="#l${k}">${t}</a>`).join('')}</nav>
-        <div class="prose"><div class="note">${ic('clock')}<p>The final legal text for this page will be supplied by Peri-Peri Guys.</p></div>${parts.map((t, k) => `<h2 id="l${k}">${t}</h2><p class="fine">Section text to come.</p>`).join('')}
+        <div class="prose">${text ? '' : `<div class="note">${ic('clock')}<p>The final legal text for this page will be supplied by Peri-Peri Guys.</p></div>`}${parts.map((t, k) => `<h2 id="l${k}">${t}</h2>${text ? `<p>${text[k]}</p>` : '<p class="fine">Section text to come.</p>'}`).join('')}
         <p>Questions? Email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></div></section>`;
   }
 
@@ -579,7 +607,7 @@
 
   const drawer = () => open('Menu', `<div class="dr-h">${logoHTML()}<button class="iconbtn" type="button" data-act="close" aria-label="Close">${ic('x')}</button></div>
     <a class="btn btn-ink btn-block" href="${link('account')}">Sign in or join</a>
-    <nav class="dr-nav" aria-label="All pages">${[['Menu', 'menu'], ['Deals', 'deals'], ['Rewards', 'rewards'], ['Locations', 'locations'], ['Track order', 'orders'], ['Catering', 'catering'], ['Gift cards', 'giftcards'], ['Our story', 'story'], ['Careers', 'careers'], ['Franchising', 'franchising'], ['Contact us', 'contact']].map(([t, p]) => `<a href="${link(p)}">${t}${ic('right')}</a>`).join('')}</nav>`, 'drawer');
+    <nav class="dr-nav" aria-label="All pages">${[['Menu', 'menu'], ['Deals', 'deals'], ['Rewards', 'rewards'], ['Locations', 'locations'], ['Track order', 'orders'], ['Catering', 'catering'], ['Gift cards', 'giftcards'], ['Our story', 'story'], ['Halal promise', 'halal'], ['Press', 'press'], ['Careers', 'careers'], ['Franchising', 'franchising'], ['Contact us', 'contact']].map(([t, p]) => `<a href="${link(p)}">${t}${ic('right')}</a>`).join('')}</nav>`, 'drawer');
 
   function storeSheet(next) {
     const body = () => `<div class="sh-h"><h2>${mode === 'delivery' ? 'Where should we deliver?' : 'Where are you picking up?'}</h2><button class="iconbtn" type="button" data-act="close" aria-label="Close">${ic('x')}</button></div>
@@ -674,7 +702,7 @@
     const bad = [...f.querySelectorAll('[required]')].filter(i => !i.value.trim());
     f.querySelectorAll('.field').forEach(l => l.classList.remove('err'));
     if (bad.length) { bad.forEach(i => i.closest('.field').classList.add('err')); bad[0].focus(); toast('Please fill in the highlighted fields'); return; }
-    toast('Thanks! This is the layout preview, so nothing was sent yet.'); f.reset();
+    toast(f.dataset.form === 'giftcheck' ? 'Balance checks go live with the new ordering system. Call your restaurant for now.' : 'Thanks! This is the layout preview, so nothing was sent yet.', true); f.reset();
   });
   function near(btn) {
     if (!navigator.geolocation) return toast('Location isn’t available on this device');
@@ -711,6 +739,10 @@
     nutrition: ['Nutrition & Allergens | Peri-Peri Guys', 'Nutrition and allergen information for the Peri-Peri Guys menu.'],
     terms: ['Terms & Conditions | Peri-Peri Guys', 'Terms and conditions for ordering from Peri-Peri Guys.'],
     privacy: ['Privacy Policy | Peri-Peri Guys', 'How Peri-Peri Guys collects and uses your information.'],
+    halal: ['Zabiha Halal Peri-Peri Chicken on Long Island | Peri-Peri Guys', 'Every chicken at Peri-Peri Guys is Zabiha Halal certified, organic, steroid-free and marinated over 24 hours. Halal flame-grilled chicken in Hicksville and Selden, NY.'],
+    press: ['Press & Accolades | Peri-Peri Guys', 'Newsday Top 100 best restaurants on Long Island, a 2022 New York State Empire Award, and coverage in Newsday and Long Island Press.'],
+    giftcheck: ['Check Gift Card Balance | Peri-Peri Guys', 'Check the balance on your Peri-Peri Guys gift card.'],
+    accessibility: ['Accessibility | Peri-Peri Guys', 'How Peri-Peri Guys makes its website usable for everyone, and how to reach us if something gets in your way.'],
     notfound: ['Page not found | Peri-Peri Guys', 'This page isn’t on the menu.', 1]
   };
   const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
