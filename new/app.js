@@ -106,7 +106,7 @@
   }
   $('#ftr').innerHTML = `<div class="wrap ftr-in">
     <div class="ftr-brand">${logoHTML()}
-      <div class="social">${[['fb', 'Facebook'], ['ig', 'Instagram'], ['tt', 'TikTok'], ['yt', 'YouTube']].map(([i, t]) => `<a href="#" aria-label="${t}">${ic(i)}</a>`).join('')}</div></div>
+      <div class="social">${[['fb', 'Facebook', 'https://www.facebook.com/periperiguysny'], ['ig', 'Instagram', 'https://www.instagram.com/periperiguys/'], ['tt', 'TikTok', 'https://www.tiktok.com/@periperiguys']].map(([i, t, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${t}">${ic(i)}</a>`).join('')}</div></div>
     <nav class="ftr-links" aria-label="Footer">${[['Store locator', 'locations'], ['Track order', 'orders'], ['Catering', 'catering'], ['Franchising', 'franchising'], ['Our story', 'story'], ['Contact us', 'contact'], ['Terms & conditions', 'terms'], ['Privacy policy', 'privacy']].map(([t, p]) => `<a href="${link(p)}">${t}</a>`).join('')}</nav>
     <div class="apps apps-col">${appBadges()}</div></div>
     <div class="wrap ftr-end"><span>© ${new Date().getFullYear()} Peri-Peri Guys USA LLC. All rights reserved.</span><span>Zabiha Halal · Long Island, New York</span></div>`;
