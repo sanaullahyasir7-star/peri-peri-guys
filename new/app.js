@@ -2,9 +2,11 @@
 (() => {
   // ------------------------------------------------------------------ data
   const SITE = 'https://periperiguys.com';
-  const loc = k => `img/${k}-800.webp`;   // the restaurant's own photos, hosted with the site (fast, and not blocked by periperiguys.com)
+  // BASE is the folder the site lives in: '/' on periperiguys.com, '/peri-peri-guys/new/' on the preview.
+  const BASE = new URL('.', document.currentScript.src).pathname;
+  const loc = k => `${BASE}img/${k}-800.webp`;   // the restaurant's own photos, hosted with the site (fast, and not blocked by periperiguys.com)
   const P = {
-    logo: 'img/logo.webp', logoHi: 'img/logo.webp',
+    logo: `${BASE}img/logo.webp`, logoHi: `${BASE}img/logo.webp`,
     whole: loc('whole'), wings: loc('wings'), sandwich: loc('sandwich'), skewers: loc('skewers'), bowl: loc('bowl'), tenders: loc('tenders'),
     bogo: loc('bogo'), sides: loc('sides'), shakes: loc('shakes'), store: loc('store'), story: loc('story'), rewards: loc('rewards'), catering: loc('bogo')
   };
@@ -37,8 +39,15 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const money = n => `$${n.toFixed(2)}`;
-  const page = new URLSearchParams(location.search).get('page') || 'home';
-  const link = p => p ? `?page=${p}` : './';
+  // Real addresses, the same ones periperiguys.com uses today (Google already ranks them).
+  const ROUTES = {home: '', menu: 'menu', deals: 'deals', rewards: 'rewards', locations: 'page/locations', orders: 'orders', account: 'login', catering: 'catering',
+    story: 'story', contact: 'contact', careers: 'careers', franchising: 'page/franchising', giftcards: 'gift-cards', nutrition: 'nutrition', terms: 'terms', privacy: 'privacy'};
+  const route = decodeURIComponent(location.pathname.slice(BASE.length)).replace(/(index)?(\.html)?\/?$/, '');
+  const pathStore = STORES.some(s => s.id === route) ? route : null;
+  const page = pathStore ? 'store' : Object.keys(ROUTES).find(k => ROUTES[k] === route) || 'notfound';
+  const old = new URLSearchParams(location.search).get('page');   // links from the old ?page= preview
+  if (old) location.replace(BASE + (old === 'store' ? new URLSearchParams(location.search).get('id') || 'page/locations' : ROUTES[old] || ''));
+  const link = p => BASE + (ROUTES[p] ?? p);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const I = {
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
@@ -115,13 +124,13 @@
       <a class="appb" href="${APPS.android}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M4 2.5 14 12 4 21.5c-.5-.3-.8-.8-.8-1.5V4c0-.7.3-1.2.8-1.5z"/><path fill="#FBBC04" d="m17.5 8.6-3.5 3.4 3.5 3.4 3.2-1.8c1-.6 1-2.4 0-3z"/><path fill="#EA4335" d="M14 12 4 21.5c.4.3 1 .3 1.6 0l11.9-6.1z"/><path fill="#4285F4" d="M14 12 17.5 8.6 5.6 2.5C5 2.2 4.4 2.2 4 2.5z"/></svg><span><small>Get it on</small>Google Play</span></a>`;
   }
   $('#tabbar').innerHTML = [['home', 'Home', 'home'], ['menu', 'Menu', 'menu'], ['receipt', 'Orders', 'orders'], ['star', 'Rewards', 'rewards'], ['user', 'Account', 'account']]
-    .map(([i, t, p]) => `<a href="${p === 'home' ? './' : link(p)}"${page === p ? ' aria-current="page"' : ''}>${ic(i)}<span>${t}</span></a>`).join('');
+    .map(([i, t, p]) => `<a href="${link(p)}"${page === p ? ' aria-current="page"' : ''}>${ic(i)}<span>${t}</span></a>`).join('');
 
   // ------------------------------------------------------------------ shared pieces
   const title = (t, more) => `<div class="sec-h"><h2>${t}</h2>${more ? `<a class="more" href="${more[1]}">${more[0]}</a>` : ''}</div>`;
   const addBtn = m => `<button class="add" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}">${ic('plus')}<span>Add</span></button>`;
   const favBtn = m => `<button class="fav${favs.has(m.id) ? ' on' : ''}" type="button" data-fav="${m.id}" aria-pressed="${favs.has(m.id)}" aria-label="Save ${esc(m.name)} to favorites">${ic('star')}</button>`;
-  function logoHTML() { return `<a class="logo lockup" href="./" aria-label="Peri-Peri Guys home" style="--logo:url('${P.logoHi}')"><i class="lg-r"></i><i class="lg-w"></i></a>`; }
+  function logoHTML() { return `<a class="logo lockup" href="${BASE}" aria-label="Peri-Peri Guys home" style="--logo:url('${P.logoHi}')"><i class="lg-r"></i><i class="lg-w"></i></a>`; }
   const bucketSVG = `<svg viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="53" rx="17" ry="2.5" fill="#000" opacity=".14"/><path d="M6 12h44l-5 37.5c-.3 2-7.6 3.5-17 3.5s-16.7-1.5-17-3.5z" fill="#F26A21"/><path d="M44.4 12h5.6l-5 37.5c-.2 1.3-3.4 2.4-8.2 3 4.1-.9 6.4-1.9 6.6-3z" fill="#D9551A"/><rect x="4" y="8" width="48" height="6" rx="3" fill="#fff"/></svg>`;
   // Floating bucket: drag it anywhere, it glides to the nearest side. Transform-only, so it stays smooth.
   function dragBucket(el) {
@@ -167,11 +176,12 @@
       ];
       const s = cur();
       return `
+      <h1 class="sr">Peri-Peri Guys: flame-grilled, Zabiha Halal peri-peri chicken in Hicksville and Selden, Long Island, NY</h1>
       <section class="stories" aria-label="What’s new"><div class="wrap">${rail('st', stories.map(([tag, t, im, h]) => `<a class="story" href="${h}"><span class="story-img">${photo(im, '', false, '150px')}</span><span class="story-txt">${t}</span></a>`).join(''), 'rail-stories')}</div></section>
 
       <section class="wrap hero" aria-roledescription="carousel" aria-label="Offers" id="hero">
         <div class="hero-track">${banners.map(([c, e, h, p, pr, im, id], k) => `<article class="banner ${c}" aria-roledescription="slide" aria-label="${k + 1} of ${banners.length}">
-          <div class="banner-copy">${k === 0 ? `<h1>${h}</h1>` : `<h2>${h}</h2>`}${k === 0 ? `<div class="cd" aria-label="Deal ends soon">${['Days', 'Hours', 'Mins', 'Secs'].map((u, j) => `${j ? '<i>:</i>' : ''}<span><b data-cd="${j}">00</b><small>${u}</small></span>`).join('')}</div>` : `<p>${p}</p>`}${pr ? `<span class="bprice">${pr}</span>` : ''}
+          <div class="banner-copy"><h2>${h}</h2>${k === 0 ? `<div class="cd" aria-label="Deal ends soon">${['Days', 'Hours', 'Mins', 'Secs'].map((u, j) => `${j ? '<i>:</i>' : ''}<span><b data-cd="${j}">00</b><small>${u}</small></span>`).join('')}</div>` : `<p>${p}</p>`}${pr ? `<span class="bprice">${pr}</span>` : ''}
             <div class="banner-cta">${id ? `<button class="btn ${c === 'brand' ? 'btn-ink' : 'btn-brand'}" type="button" data-add="${id}">${pr ? `Order for ${pr}` : 'Order now'}</button>` : `<a class="btn btn-brand" href="${link('catering')}">Request catering</a>`}<a class="btn btn-line see" href="${link('menu')}">See menu</a></div></div>
           <div class="banner-img">${photo(im, '', k === 0, '(max-width:920px) 100vw, 680px')}</div></article>`).join('')}</div>
         <div class="hero-dots">${banners.map((_, k) => `<button type="button" data-slide="${k}" aria-label="Offer ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
@@ -205,7 +215,7 @@
 
     menu() {
       return `<div class="catbar" id="catbar"><div class="wrap">${rail('mcats', CATS.map(([id, n, im]) => `<a href="#${id}" data-cat="${id}"><span class="ci">${photo(im, '')}</span>${n}</a>`).join(''), 'rail-mcats')}</div></div>
-      <h1 class="sr">Menu</h1><div class="wrap order-layout">
+      <h1 class="sr">Peri-Peri Guys menu: peri-peri chicken, wings, sandwiches and more</h1><div class="wrap order-layout">
         <div class="menu-col">
           <div class="msearch"><label><span class="sr">Search the menu</span>${ic('search')}<input id="q2" type="search" placeholder="Search the menu" autocomplete="off"></label></div>
           ${CATS.map(([id, n]) => { const items = MENU.filter(m => m.cat === id); return `<section class="msec" id="${id}" aria-labelledby="h-${id}">${title(`<span id="h-${id}">${n}</span>`)}<div class="grid3">${items.map(card).join('')}</div></section>`; }).join('')}
@@ -232,7 +242,7 @@
   const form = (id, fields, button) => `<form class="pform" data-form="${id}" novalidate><div class="pform-grid">${fields}</div><button class="btn btn-brand btn-lg" type="submit">${button}</button><p class="fine">Layout preview: sending goes live with the ordering system.</p></form>`;
   const locCard = s => { const st = status(s); return `<article class="loc"><div class="loc-h"><h3>${esc(s.name)}</h3><span class="st${st.open ? ' open' : ''}"><i></i>${st.text}</span></div>
       <p>${esc(s.address)}<br>${esc(s.city)}</p><p><a class="tel" href="tel:${s.tel}">${ic('call')} ${s.phone}</a><span class="dist" data-dist="${s.id}"></span></p>
-      <div class="loc-cta"><button class="btn btn-brand" type="button" data-order-at="${s.id}">Order here</button><a class="btn btn-line" href="${link('store')}&id=${s.id}">Store details</a></div></article>`; };
+      <div class="loc-cta"><button class="btn btn-brand" type="button" data-order-at="${s.id}">Order here</button><a class="btn btn-line" href="${link(s.id)}">Store details</a></div></article>`; };
   const appStrip = () => `<section class="wrap sec"><div class="app-band"><div class="ab-copy"><h2>Your shortcut to Peri-Peri Guys deals</h2><p>Order ahead, track your order and earn rewards in the app.</p><div class="apps">${appBadges()}</div></div>
       <div class="ab-phone" aria-hidden="true"><div class="ab-screen"><b>PERI-PERI <i>GUYS</i></b><span class="ab-seg"><i>Delivery</i><i>Pickup</i></span><span class="ab-hero">${photo(P.bogo, '')}</span><span class="ab-row"></span><span class="ab-row s"></span></div></div></div></section>`;
 
@@ -262,9 +272,8 @@
     },
 
     store() {
-      const s = STORES.find(x => x.id === new URLSearchParams(location.search).get('id')) || STORES[0];
+      const s = STORES.find(x => x.id === pathStore) || STORES[0];
       const st = status(s), tdy = today(s);
-      document.title = `${s.name} | Peri-Peri Guys`;
       return `<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="${link('locations')}">Locations</a>${ic('right')}<span aria-current="page">${esc(s.name)}</span></nav>
       <section class="wrap phero"><div class="banner dark"><div class="banner-copy"><h1>Peri-Peri Guys ${esc(s.name)}</h1>
         <p>${esc(s.address)}, ${esc(s.city)}</p><span class="st big${st.open ? ' open' : ''}"><i></i>${st.text}</span>
@@ -363,6 +372,7 @@
     },
 
     terms() { return legal('Terms & conditions', ['Using this website', 'Online orders and payment', 'Rewards program', 'Gift cards', 'Changes to these terms', 'Contact']); },
+    notfound() { return pageHero('This page isn’t on the menu.', 'The address may have changed. Try the menu or find your nearest restaurant.', P.whole, `<a class="btn btn-brand" href="${link('menu')}">See the menu</a><a class="btn btn-line see" href="${link('locations')}">Find a restaurant</a>`); },
     privacy() { return legal('Privacy policy', ['Information we collect', 'How we use it', 'Sharing', 'Cookies', 'Your choices', 'Contact']); }
   });
   function legal(h, parts) {
@@ -509,8 +519,57 @@
 
   // ------------------------------------------------------------------ boot
   const main = $('#main');
-  const TITLES = {menu: 'Menu', deals: 'Deals', rewards: 'Rewards', locations: 'Locations', orders: 'Your orders', account: 'Sign in', catering: 'Catering', story: 'Our story', contact: 'Contact us', careers: 'Careers', franchising: 'Franchising', giftcards: 'Gift cards', nutrition: 'Nutrition & allergens', terms: 'Terms & conditions', privacy: 'Privacy policy'};
-  if (TITLES[page]) document.title = `${TITLES[page]} | Peri-Peri Guys`;
+  // ------------------------------------------------------------------ search engines: title, description, canonical, social cards, structured data
+  const ORIGIN = 'https://periperiguys.com';
+  const SOCIAL = ['https://www.facebook.com/periperiguysny', 'https://www.instagram.com/periperiguys/', 'https://www.tiktok.com/@periperiguys'];
+  const META = {
+    home: ['Peri-Peri Guys | Peri-Peri Chicken on Long Island, NY', 'Flame-grilled, Zabiha Halal peri-peri chicken, marinated over 24 hours. Order pickup or delivery from Peri-Peri Guys in Hicksville and Selden, Long Island.'],
+    menu: ['Menu | Peri-Peri Chicken, Wings & Sandwiches | Peri-Peri Guys', 'The Peri-Peri Guys menu with prices: flame-grilled whole chicken, peri-wings, chicken sandwiches, bowls, sides and milkshakes. Order online in Hicksville or Selden, NY.'],
+    deals: ['Deals | Peri-Peri Guys Long Island', 'Current deals and bundles at Peri-Peri Guys in Hicksville and Selden, NY, including two whole chickens BOGO. Order pickup or delivery online.'],
+    rewards: ['Rewards | Peri-Peri Guys', 'Join Peri-Peri Guys Rewards for free. Earn points on every online order and trade them for flame-grilled peri-peri chicken.'],
+    locations: ['Locations | Peri-Peri Guys Hicksville & Selden, NY', 'Find Peri-Peri Guys on Long Island: 285 S Broadway, Hicksville and 263 Middle Country Rd, Selden. Hours, phone numbers, directions and online ordering.'],
+    orders: ['Your orders | Peri-Peri Guys', 'Track and reorder your Peri-Peri Guys orders.', 1],
+    account: ['Sign in | Peri-Peri Guys', 'Sign in or join Peri-Peri Guys Rewards.', 1],
+    catering: ['Catering on Long Island | Halal Peri-Peri Chicken | Peri-Peri Guys', 'Zabiha Halal peri-peri chicken catering for offices, parties and events on Long Island. Whole chickens, platters and sides from Hicksville and Selden. Request a quote.'],
+    story: ['Our Story | Peri-Peri Guys', 'How Hafeez Raja and Greg Raposo brought peri-peri chicken to Long Island in 2020: a sauce with 500 years of history, chicken marinated over 24 hours.'],
+    contact: ['Contact Us | Peri-Peri Guys', 'Call or email Peri-Peri Guys in Hicksville or Selden, NY for questions, feedback and catering requests.'],
+    careers: ['Careers | Jobs at Peri-Peri Guys on Long Island', 'Work at Peri-Peri Guys in Hicksville or Selden, NY. We hire crew members, grill cooks, shift leads and restaurant managers.'],
+    franchising: ['Franchising | Open a Peri-Peri Guys', 'Bring Peri-Peri Guys to your community. Franchise opportunities with the Long Island peri-peri chicken brand.'],
+    giftcards: ['Gift Cards | Peri-Peri Guys', 'Buy Peri-Peri Guys gift cards online for birthdays, holidays and thank-yous.'],
+    nutrition: ['Nutrition & Allergens | Peri-Peri Guys', 'Nutrition and allergen information for the Peri-Peri Guys menu.'],
+    terms: ['Terms & Conditions | Peri-Peri Guys', 'Terms and conditions for ordering from Peri-Peri Guys.'],
+    privacy: ['Privacy Policy | Peri-Peri Guys', 'How Peri-Peri Guys collects and uses your information.'],
+    notfound: ['Page not found | Peri-Peri Guys', 'This page isn’t on the menu.', 1]
+  };
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const span = (a, b) => { const i = WEEK.findIndex(d => d.startsWith(a)), j = WEEK.findIndex(d => d.startsWith(b)), out = []; for (let k = i; ; k = (k + 1) % 7) { out.push(WEEK[k]); if (k === j) break; } return out; };
+  const restaurantLD = s => { const [, town, zip] = s.city.match(/^(.*), NY (\d{5})$/) || [];
+    return {'@type': 'Restaurant', '@id': `${ORIGIN}/${s.id}#restaurant`, name: `Peri-Peri Guys ${s.name}`, url: `${ORIGIN}/${s.id}`, telephone: s.tel, email: EMAIL,
+      image: `${ORIGIN}/img/store-1200.webp`, priceRange: '$$', servesCuisine: ['Peri-Peri Chicken', 'Portuguese', 'Halal'], acceptsReservations: false,
+      hasMenu: `${ORIGIN}/menu`, brand: {'@id': `${ORIGIN}/#org`},
+      address: {'@type': 'PostalAddress', streetAddress: s.address, addressLocality: town, addressRegion: 'NY', postalCode: zip, addressCountry: 'US'},
+      openingHoursSpecification: s.hours.map(([a, b, o, c]) => ({'@type': 'OpeningHoursSpecification', dayOfWeek: span(a, b), opens: o, closes: c}))}; };
+  function seo() {
+    const st = page === 'store' && STORES.find(x => x.id === pathStore);
+    const [t, d, hide] = st ? [`Peri-Peri Chicken in ${st.name}, NY | Peri-Peri Guys ${st.name}`, `Peri-Peri Guys ${st.name}: Zabiha Halal flame-grilled peri-peri chicken at ${st.address}, ${st.city}. Hours, directions and online ordering. Call ${st.phone}.`] : META[page] || META.home;
+    const path = st ? st.id : ROUTES[page] || '', url = `${ORIGIN}/${path}`, img = `${ORIGIN}/img/${page === 'catering' || page === 'deals' ? 'bogo' : page === 'story' ? 'story' : 'whole'}-1200.webp`;
+    const org = {'@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'Peri-Peri Guys', url: `${ORIGIN}/`, logo: `${ORIGIN}/img/logo.webp`, email: EMAIL, sameAs: SOCIAL};
+    const graph = [org, {'@type': 'WebSite', '@id': `${ORIGIN}/#site`, name: 'Peri-Peri Guys', url: `${ORIGIN}/`, publisher: {'@id': `${ORIGIN}/#org`}}];
+    if (page === 'home' || page === 'locations') graph.push(...STORES.map(restaurantLD));
+    if (st) graph.push(restaurantLD(st));
+    if (page === 'menu') graph.push({'@type': 'Menu', '@id': `${ORIGIN}/menu#menu`, name: 'Peri-Peri Guys menu', url, inLanguage: 'en-US',
+      hasMenuSection: CATS.map(([id, n]) => ({'@type': 'MenuSection', name: n, hasMenuItem: MENU.filter(i => i.cat === id).map(i => ({'@type': 'MenuItem', name: i.name, description: i.desc,
+        offers: {'@type': 'Offer', price: i.price.toFixed(2), priceCurrency: 'USD'}}))})).filter(x => x.hasMenuItem.length)});
+    if (page !== 'home' && page !== 'notfound') { const items = [['Home', `${ORIGIN}/`]]; if (st) items.push(['Locations', `${ORIGIN}/page/locations`]); items.push([st ? st.name : t.split(' | ')[0], url]);
+      graph.push({'@type': 'BreadcrumbList', itemListElement: items.map(([n, u], k) => ({'@type': 'ListItem', position: k + 1, name: n, item: u}))}); }
+    document.title = t;
+    $$('[data-seo]', document.head).forEach(e => e.remove());
+    const m = (k, v, a = 'name') => `<meta ${a}="${k}" content="${esc(v)}" data-seo>`;
+    document.head.insertAdjacentHTML('beforeend', m('description', d) + (hide ? m('robots', 'noindex') : '') + (page === 'notfound' ? '' : `<link rel="canonical" href="${url}" data-seo>`)
+      + m('og:type', 'website', 'property') + m('og:site_name', 'Peri-Peri Guys', 'property') + m('og:title', t, 'property') + m('og:description', d, 'property') + m('og:url', url, 'property') + m('og:image', img, 'property')
+      + m('twitter:card', 'summary_large_image') + `<script type="application/ld+json" data-seo>${JSON.stringify({'@context': 'https://schema.org', '@graph': graph}).replace(/</g, '\\u003c')}</script>`);
+  }
+  seo();
   document.body.dataset.page = page;
   renderHeader();
   main.innerHTML = (pages[page] || pages.home)();
