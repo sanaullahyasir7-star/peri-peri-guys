@@ -1103,3 +1103,23 @@ h1,h2,h3{font-weight:900}
 }
 @media (max-width:640px){.where-line,.where-line span,.where-line b,.where-line em{font-size:.78rem}.where-line{margin-top:8px!important;height:28px}.modebar{padding-bottom:8px}}
 @media (max-width:640px){.modebar .where-line{min-height:32px!important;height:32px;margin-top:0!important}.modebar-in{gap:6px}}
+
+/* ===== v12: full menu, option picker ===== */
+.card h3 .tag,.best h3 .tag{display:inline-block;margin:0 6px 2px 0;padding:2px 6px;border-radius:4px;background:var(--brand);color:#fff;font:800 .62rem/1.2 var(--f);font-style:normal;text-transform:uppercase;letter-spacing:.02em;vertical-align:middle}
+.is-body>p .is-price{display:block;margin-top:6px;color:var(--ink);font:900 italic 1.05rem var(--fd)}
+.og{border:0;margin:0 0 18px;padding:0;display:grid;gap:6px;scroll-margin:24px}
+.og legend{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-bottom:8px;font:800 .98rem/1.2 var(--f)}
+.og legend em{flex:none;font:700 .7rem/1 var(--f);font-style:normal;padding:5px 8px;border-radius:6px;background:var(--soft);color:var(--muted)}
+.og.bad legend em{background:#FDE8E6;color:#B3261E}
+.og.bad button{border-color:#E8A39C}
+.og button{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:600 .92rem/1.2 var(--f);color:var(--ink);text-align:left;cursor:pointer}
+.og button>span{flex:1}
+.og button small{color:var(--muted);font-weight:600;font-size:.82rem}
+.og button .dot{flex:none;width:14px;height:14px;border-radius:50%}
+.og button>b{flex:none;width:20px;height:20px;border:2px solid #B9B4AE;border-radius:50%;position:relative}
+.og button.c>b{border-radius:5px}
+.og button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.og button[aria-pressed=true]>b{border-color:var(--btn);background:var(--btn)}
+.og button[aria-pressed=true]>b::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.og button:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
+.msec .grid3:empty{display:none}
