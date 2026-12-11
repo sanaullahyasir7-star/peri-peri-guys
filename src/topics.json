@@ -1,0 +1,142 @@
+{
+  "food/peri-peri-chicken": {
+    "title": "Peri-Peri Chicken on Long Island, NY | Peri-Peri Guys Hicksville & Selden",
+    "desc": "Flame-grilled, Zabiha Halal peri-peri chicken marinated over 24 hours. Quarter, half and whole chickens in six flavors at Peri-Peri Guys in Hicksville and Selden, NY.",
+    "h1": "Peri-peri chicken on Long Island",
+    "intro": ["Peri-peri is a Portuguese way of grilling chicken with African bird’s eye chili. At Peri-Peri Guys every chicken is Zabiha Halal, organic and steroid-free, marinated for over 24 hours and then flame-grilled to order.", "Pick your heat: Lemon & Herb, Mango & Lime, Mild, Hot, Very Hot or Plain. Order a quarter, a half or a whole chicken, or bring the family a platter with sides, at our restaurants in Hicksville and Selden."],
+    "items": ["1-2-peri-chicken", "whole-peri-chicken", "bogo", "platter2", "1-4-peri-chicken", "peri-chicken-rice-platter", "skewers", "butterfly-chicken-breast"],
+    "reviews": [16, 20, 19, 18, 17, 9],
+    "faq": [["What flavors of peri-peri chicken do you have?", "Six: Lemon & Herb, Mango & Lime, Mild, Hot, Very Hot, and Plain. Lemon & Herb is the gentlest; Very Hot is for real heat lovers. Every sauce is also sold on the side for dipping."], ["How long is the chicken marinated?", "Over 24 hours. Then it’s flame-grilled when you order."], ["What’s the best order for a family?", "The Platter for 2 is a whole chicken (8 pieces) with any 2 sides. For bigger groups there’s the Platter for 4 (2 whole chickens and 4 sides) and the Platter for 6–8 (3 whole chickens, 20 wings and 6 sides)."]],
+    "related": ["food/chicken", "food/wings", "food/sandwiches", "tags/dinner"]
+  },
+  "food/chicken": {
+    "title": "Chicken on Long Island, NY | Grilled Halal Chicken | Peri-Peri Guys",
+    "desc": "Grilled and crispy halal chicken on Long Island: peri-peri chicken, tenders, thigh skewers, sandwiches and bowls at Peri-Peri Guys in Hicksville and Selden, NY.",
+    "h1": "Chicken on Long Island",
+    "intro": ["Grilled or crispy, on the bone or boneless: Peri-Peri Guys is a chicken restaurant first. All of it is Zabiha Halal, organic and steroid-free.", "Our chicken is marinated over 24 hours and flame-grilled in your choice of six peri-peri flavors. Try the thigh skewers, grilled naked tenders, crispy tenders or a whole chicken for the table."],
+    "items": ["1-2-peri-chicken", "skewers", "tenders", "6-grilled-naked-tenders", "butterfly-chicken-breast", "peri-chicken-rice-platter", "king", "bowl"],
+    "reviews": [10, 8, 11, 0, 2, 45],
+    "faq": [["Do you have boneless chicken?", "Yes. Chicken thigh skewers, a butterfly chicken breast, grilled naked tenders and crispy tenders are all boneless, and so are our sandwiches and bowls."], ["Is the chicken grilled or fried?", "Most of the menu is flame-grilled. The Peri-Crispy Tenders and the Crispy Chicken Avocado Bowl are fried."]],
+    "related": ["food/peri-peri-chicken", "food/wings", "food/salads", "tags/lunch"]
+  },
+  "food/wings": {
+    "title": "Wings on Long Island, NY | Peri-Peri Wings | Peri-Peri Guys",
+    "desc": "Flame-grilled halal peri-peri wings in 5, 10 or 20, in six flavors or the Bingo mix. Order wings at Peri-Peri Guys in Hicksville and Selden, Long Island.",
+    "h1": "Peri-peri wings on Long Island",
+    "intro": ["Our wings are grilled, not just fried and sauced: Zabiha Halal wings marinated in peri-peri and cooked over the flame until the skin chars.", "Pick one flavor or go Bingo for a mix of all of them. Every order of 5, 10 or 20 comes with free sauce on the side for dipping, and the 5-wing combo adds a side and a drink."],
+    "items": ["5-peri-wings", "10-peri-wings", "wings", "5-peri-wings-combo", "platter-for-6-8", "peri-fries"],
+    "reviews": [4, 6, 24, 26, 5, 25],
+    "faq": [["What is the Bingo flavor?", "Bingo is a mix of all our wing flavors in one order, so you can try them all."], ["Do wings come with sauce on the side?", "Yes. 5 wings come with 1 free sauce on the side, 10 wings with 2, and 20 wings with 4. Extra sauces are $0.50 each."], ["What’s the most wings I can order?", "20 wings in one order, or the Platter for 6–8, which has 20 wings plus 3 whole chickens and 6 sides."]],
+    "related": ["food/peri-peri-chicken", "food/chicken", "tags/takeout", "food/fast-food"]
+  },
+  "food/sandwiches": {
+    "title": "Chicken Sandwiches on Long Island, NY | The King | Peri-Peri Guys",
+    "desc": "Grilled peri-peri chicken sandwiches on Long Island, including The King with a hash brown and peri-mayo. Halal, made to order in Hicksville and Selden, NY.",
+    "h1": "Chicken sandwiches on Long Island",
+    "intro": ["Every sandwich starts with a 5 oz grilled peri-peri chicken breast, Zabiha Halal and marinated over 24 hours, in the flavor you choose.", "The King is our best seller: American cheese, a hash brown patty, shredded lettuce, onions and house peri-mayo. Make any sandwich a combo with a side and a drink."],
+    "items": ["king", "peri-chicken-sandwich", "peri-royal-chicken-sandwich", "peri-chicken-sandwich-combo", "falafel-sandwich-combo", "peri-fries"],
+    "reviews": [14, 40, 39, 15, 22],
+    "faq": [["What comes on The King?", "A 5 oz grilled peri-peri chicken breast with American cheese, a hash brown patty, shredded lettuce, onions and house peri-mayo."], ["Do you have a vegetarian sandwich?", "Yes, the Falafel Sandwich: falafel in a bun with mixed greens, onion and tzatziki. A gluten-free bun is available for $0.75."]],
+    "related": ["food/burgers", "food/chicken", "tags/lunch", "food/fast-food"]
+  },
+  "food/burgers": {
+    "title": "Halal Burgers on Long Island, NY | Grass-Fed Smash Burgers | Peri-Peri Guys",
+    "desc": "Grass-fed halal beef burgers and smash burgers on Long Island: the Mountain Burger, Peri-Smash and the Triple. At Peri-Peri Guys in Hicksville and Selden, NY.",
+    "h1": "Halal burgers on Long Island",
+    "intro": ["Our burgers use grass-fed, halal beef: two 3 oz patties with American cheese, shredded lettuce, pickles and peri-mayo.", "The Mountain Burger adds house seasoning and turkey bacon. The Peri-Smash is a smashed patty with a crisp edge, with sautéed onions or a second patty as add-ons. Any burger can be wrapped in lettuce instead of a bun."],
+    "items": ["peri-smash-burger", "peri-smash-mountain-burger", "grass-fed-cheeseburger", "mountain-burger", "triple-beef-burger", "peri-fries"],
+    "reviews": [30, 28, 31, 32, 29],
+    "faq": [["Is the beef halal?", "Yes. Our beef is grass-fed and halal, like everything we serve."], ["Can I get a burger without the bun?", "Yes, choose “Wrap in lettuce” when you order."]],
+    "related": ["food/american-food", "food/sandwiches", "food/fast-food", "tags/dinner"]
+  },
+  "food/salads": {
+    "title": "Salads & Bowls on Long Island, NY | Avocado Chicken Bowl | Peri-Peri Guys",
+    "desc": "Grilled peri-peri chicken salad bowls, a vegan falafel bowl and chicken Caesar on Long Island. Fresh, halal and filling, at Peri-Peri Guys in Hicksville and Selden.",
+    "h1": "Salads and bowls on Long Island",
+    "intro": ["For a lighter meal that still fills you up: grilled peri-peri chicken over rice with vegetables, sweet potatoes, avocado, cherry tomatoes and red onion.", "Choose the grilled or crispy chicken bowl, the vegan falafel bowl, or a chicken Caesar with shaved parmesan and croutons. Dressings on the side: ranch, balsamic, Caesar or honey mustard."],
+    "items": ["bowl", "crispy-chicken-avocado-bowl", "avocado-falafel-bowl-vegan", "chicken-caesar-salad", "side-salad"],
+    "reviews": [12, 41, 21, 13],
+    "faq": [["Do you have vegan options?", "Yes. The Avocado Falafel Bowl is vegan."], ["Can I change what’s in my bowl?", "Yes. You can leave off the rice, sweet potato, tomato or onion, ask for light rice, or add extra chicken."]],
+    "related": ["food/chicken", "tags/lunch", "food/peri-peri-chicken", "food/sandwiches"]
+  },
+  "food/fast-food": {
+    "title": "Fast Food on Long Island, NY | Halal Peri-Peri Chicken | Peri-Peri Guys",
+    "desc": "Quick, fresh halal food on Long Island: flame-grilled peri-peri chicken, wings, sandwiches, burgers and shakes. Pickup or delivery from Hicksville and Selden, NY.",
+    "h1": "Fresh fast food on Long Island",
+    "intro": ["Fast doesn’t have to mean frozen. Our chicken is marinated over 24 hours and grilled when you order, and it’s all Zabiha Halal.", "Order ahead for pickup or delivery, or eat in. Combos with a side and a drink start at $11."],
+    "items": ["bogo", "king", "wings", "platter2", "peri-chicken-sandwich", "1-2-peri-chicken-combo", "skewers", "peri-fries"],
+    "reviews": [43, 44, 45, 3, 27],
+    "faq": [["What are your most popular dishes?", "Our best sellers are The King Chicken Sandwich, the Peri-Chicken Rice Platter, the Peri-Chicken Sandwich, the Avocado Chicken Salad Bowl and 2 Whole Chickens BOGO."]],
+    "related": ["food/american-food", "food/burgers", "food/wings", "tags/takeout"]
+  },
+  "food/american-food": {
+    "title": "American Food on Long Island, NY | Burgers, Wings & Shakes | Peri-Peri Guys",
+    "desc": "Burgers, wings, chicken sandwiches, fries and milkshakes, all halal, on Long Island. Peri-Peri Guys in Hicksville and Selden, NY.",
+    "h1": "American favorites on Long Island",
+    "intro": ["Grass-fed smash burgers, crispy tenders, wings, chicken sandwiches, fries and thick milkshakes, with our peri-peri flavors on top.", "Everything is halal, and the chicken is marinated over 24 hours and flame-grilled."],
+    "items": ["peri-smash-burger", "mountain-burger", "king", "tenders", "10-peri-wings", "peri-fries", "ferrero-rocher-shake"],
+    "reviews": [27, 29, 32, 33],
+    "faq": [["Do you have a kids menu?", "Yes. The Kids Cheeseburger Meal and the 6 Nuggets Meal each come with any side and a kids apple juice."]],
+    "related": ["food/burgers", "food/fast-food", "drinks/milkshakes", "tags/dinner"]
+  },
+  "drinks/milkshakes": {
+    "title": "Milkshakes on Long Island, NY | Ferrero Rocher, Nutella & Oreo | Peri-Peri Guys",
+    "desc": "Premium Italian milkshakes on Long Island: Ferrero Rocher, Nutella, Oreo, vanilla, chocolate and strawberry. At Peri-Peri Guys in Hicksville and Selden, NY.",
+    "h1": "Milkshakes on Long Island",
+    "intro": ["Our shakes are made with premium deluxe Italian vanilla, Ghirardelli chocolate or strawberry purée, blended thick.", "The Ferrero Rocher shake is the one people talk about. Whipped cream is your call."],
+    "items": ["ferrero-rocher-shake", "nutella-shake", "oreo-shake", "vanilla", "chocolate-shake", "strawberry-shake"],
+    "reviews": [34, 36, 37, 38],
+    "faq": [["Which shake is the most popular?", "The Ferrero Rocher shake: crushed Ferrero Rocher blended with premium Italian vanilla."]],
+    "related": ["drinks/drinks", "food/american-food", "food/burgers", "tags/dinner"]
+  },
+  "drinks/drinks": {
+    "title": "Drinks on Long Island, NY | Fresh Lemonade & Shakes | Peri-Peri Guys",
+    "desc": "Fresh pink lemonade, fruit punch, sodas and milkshakes to go with your peri-peri chicken at Peri-Peri Guys in Hicksville and Selden, NY.",
+    "h1": "Drinks",
+    "intro": ["Cool down the heat with fresh-made pink lemonade or fruit punch, a can of Coca-Cola, Sprite, Diet Coke or Coke Zero, or one of our thick milkshakes."],
+    "items": ["fresh-pink-lemonade", "fresh-fruit-punch", "can-of-coca-cola", "can-of-sprite", "ferrero-rocher-shake", "vanilla"],
+    "reviews": [33, 34],
+    "faq": [["Do combos include a drink?", "Yes. Every combo comes with a can of Coke or a bottle of water."]],
+    "related": ["drinks/milkshakes", "food/fast-food", "tags/lunch", "tags/takeout"]
+  },
+  "tags/lunch": {
+    "title": "Lunch on Long Island, NY | Halal Lunch in Hicksville & Selden | Peri-Peri Guys",
+    "desc": "Quick, filling halal lunch on Long Island: chicken bowls, sandwiches, the rice platter and lunch combos from $11. Peri-Peri Guys opens at 11 am in Hicksville and Selden.",
+    "h1": "Lunch on Long Island",
+    "intro": ["Both restaurants open at 11 am every day. For a fast, filling lunch, try the Peri-Chicken Rice Platter, an avocado chicken bowl or a sandwich combo with a side and a drink.", "Order ahead online and pick up, or get it delivered to the office. Feeding the whole team? See catering."],
+    "items": ["peri-chicken-rice-platter", "bowl", "peri-chicken-sandwich-combo", "1-2-peri-chicken-combo", "king", "3-peri-crispy-tenders-combo"],
+    "reviews": [12, 19, 39],
+    "faq": [["What time do you open for lunch?", "11 am, every day, at both Hicksville and Selden."], ["Do you cater office lunches?", "Yes. Send a catering request at least 24 hours ahead and we’ll plan it with you."]],
+    "related": ["food/salads", "food/sandwiches", "tags/takeout", "tags/dinner"]
+  },
+  "tags/dinner": {
+    "title": "Dinner on Long Island, NY | Family Chicken Platters | Peri-Peri Guys",
+    "desc": "Family dinner on Long Island: whole flame-grilled chickens, platters with sides and 2 whole chickens BOGO. Halal, at Peri-Peri Guys in Hicksville and Selden, NY.",
+    "h1": "Dinner on Long Island",
+    "intro": ["A whole flame-grilled chicken with sides is an easy family dinner. The Platter for 2 is a whole chicken with any two sides, and 2 Whole Chickens BOGO feeds a crowd.", "We’re open until 10 pm or later most nights. Order ahead for pickup or delivery."],
+    "items": ["platter2", "bogo", "platter-for-4", "whole-peri-chicken", "platter-for-6-8", "mac-cheese"],
+    "reviews": [44, 1, 2, 35],
+    "faq": [["How late are you open?", "Hicksville is open until 10 pm Monday to Thursday and 11 pm Friday to Sunday. Selden is open until 9:30 pm Sunday to Thursday and 11:30 pm Friday and Saturday."]],
+    "related": ["food/peri-peri-chicken", "food/burgers", "tags/delivery", "drinks/milkshakes"]
+  },
+  "tags/delivery": {
+    "title": "Halal Food Delivery on Long Island, NY | Peri-Peri Guys",
+    "desc": "Get flame-grilled halal peri-peri chicken, wings, sandwiches and burgers delivered on Long Island from Peri-Peri Guys in Hicksville and Selden, NY.",
+    "h1": "Delivery on Long Island",
+    "intro": ["Order on this site for delivery from your closest Peri-Peri Guys, in Hicksville or Selden. Pick your dishes, flavors and sides just like in the restaurant.", "Platters and family meals travel well. Add sauces on the side to keep everything fresh."],
+    "items": ["bogo", "platter2", "wings", "king", "bowl", "peri-fries"],
+    "reviews": [0, 9, 10],
+    "faq": [["Where do you deliver?", "We deliver from our Hicksville and Selden restaurants to the surrounding areas. Enter your address when you order to see if you’re covered."]],
+    "related": ["tags/takeout", "tags/dinner", "food/fast-food", "food/wings"]
+  },
+  "tags/takeout": {
+    "title": "Takeout on Long Island, NY | Order Ahead for Pickup | Peri-Peri Guys",
+    "desc": "Order flame-grilled halal peri-peri chicken online for pickup in Hicksville or Selden, Long Island. Skip the wait at Peri-Peri Guys.",
+    "h1": "Takeout and pickup on Long Island",
+    "intro": ["Order online, choose your restaurant and pick up when it’s ready. Hicksville is at 285 S Broadway and Selden is at 263 Middle Country Rd.", "Earn Rewards points on every online order."],
+    "items": ["king", "bogo", "5-peri-wings", "peri-chicken-rice-platter", "1-2-peri-chicken", "peri-fries"],
+    "reviews": [43, 11, 23],
+    "faq": [["Can I order ahead for pickup?", "Yes. Order on this site, pick Pickup, and choose Hicksville or Selden."]],
+    "related": ["tags/delivery", "tags/lunch", "food/fast-food", "food/chicken"]
+  }
+}

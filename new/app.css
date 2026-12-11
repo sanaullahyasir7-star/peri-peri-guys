@@ -1130,3 +1130,13 @@ h1,h2,h3{font-weight:900}
 .press-item p{color:var(--muted);flex:1}
 .narrow{max-width:560px}
 @media(max-width:720px){.press{grid-template-columns:1fr}.press-item{padding:16px}.press-item h2{font-size:1rem}}
+/* v12: search pages */
+.topic-h p{max-width:70ch}
+.topic-h .banner-cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rev{margin:0;background:#fff;border-radius:12px;padding:18px;box-shadow:var(--card-sh);display:flex;flex-direction:column;gap:8px}
+.rev .stars{color:var(--brand);letter-spacing:2px;font-size:.95rem}
+.rev blockquote{margin:0;font-size:.95rem;line-height:1.5}
+.rev figcaption{color:var(--muted);font-size:.8rem;font-weight:700}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;box-shadow:var(--card-sh);font:800 italic .95rem/1 var(--f);color:var(--ink);text-decoration:none}
+@media(max-width:920px){.revs{grid-template-columns:1fr}.rev{padding:14px}}

@@ -16,7 +16,7 @@ Studied December 2026, page by page, on a phone-sized browser. This is the site 
 | Current address | Purpose | Key content | New site |
 |---|---|---|---|
 | `/` | Home | "Best Peri Peri Chicken in New York", featured items, scrolling trust badges, sauce story, catering promo, 5 guest reviews, rewards, FAQ, both stores with hours | Built |
-| `/menu` (`/menu/hicksville`, `/menu/selden`, `?item=`) | Menu and ordering | 94 items in 24 sections with prices. Pickup / Delivery / **Group order**, pickup time, "saving 5%+ ordering direct" | Built (10 items so far; full menu next) |
+| `/menu` (`/menu/hicksville`, `/menu/selden`, `?item=`) | Menu and ordering | 94 items in 24 sections with prices. Pickup / Delivery / **Group order**, pickup time, "saving 5%+ ordering direct" | Built (full menu, 93 dishes with options) |
 | `/catering` | Catering request | Downloadable catering-menu PDF; form: name, email, phone, event date and time, guests (1-10 … 50+), store, details; FAQ (24 hours' notice, dietary needs, plates not included) | Built; form fields to match |
 | `/hicksville`, `/selden` | Store pages | Local intro, badges, reviews, directions, FAQ. Hicksville: "Long Island's original", 1,000+ reviews, 4.5 stars. Selden: "six tables", 4.8 on Google | Built; add local copy and reviews |
 | `/page/locations` | All stores | "Two locations. One bold sauce." | Built |
@@ -24,14 +24,14 @@ Studied December 2026, page by page, on a phone-sized browser. This is the site 
 | `/page/franchising` | Franchise inquiry | "Bring Peri-Peri Guys to your community", proven concept, inquiry form | Built |
 | `/careers` | Job applications | Choose store; name, email, phone, comment, **PDF resume upload** | Built; add the application form |
 | `/gift-cards` | Buy gift cards | $10/$25/$50/$75/$100 or custom $5–$2,000; from/to, note, send now or later; online orders only | Built (links out for now) |
-| `/gift-cards/check` | Check balance | Card balance lookup | **To build** |
-| `/page/halal` | Halal promise | Zabiha Halal certified, organic, steroid-free | **To build** |
-| `/page/press` | Press | Newsday Top 100, NYS Empire Award 2022, Newsday and Long Island Press coverage, JKMCraveTV "nine plus" | **To build** |
+| `/gift-cards/check` | Check balance | Card balance lookup | Built |
+| `/page/halal` | Halal promise | Zabiha Halal certified, organic, steroid-free | Built |
+| `/page/press` | Press | Newsday Top 100, NYS Empire Award 2022, Newsday and Long Island Press coverage, JKMCraveTV "nine plus" | Built |
 | `/privacy`, `/terms`, `/contact` | Legal | One "Terms and Policies" page: privacy policy (updated Feb 11, 2026), terms, refunds, delivery, SMS messaging | Built as placeholders; fill with this real text |
-| `/accessibility` | Accessibility statement | — | **To build** |
+| `/accessibility` | Accessibility statement | — | Built |
 | `/login` | Sign in | Account: profile, rewards, orders | Built (layout only) |
-| `/food/…` (8) and `/drinks/…` (2) | Search pages | "Chicken in New York", "Wings in New York", etc.: items, reviews, FAQ. Written to rank on Google | **To build** |
-| `/tags/lunch`, `/tags/dinner`, `/tags/delivery`, `/tags/takeout` | Search pages | Same idea | **To build** |
+| `/food/…` (8) and `/drinks/…` (2) | Search pages | "Chicken in New York", "Wings in New York", etc.: items, reviews, FAQ. Written to rank on Google | Built |
+| `/tags/lunch`, `/tags/dinner`, `/tags/delivery`, `/tags/takeout` | Search pages | Same idea | Built |
 
 ## 3. Things that matter for the switch in January
 

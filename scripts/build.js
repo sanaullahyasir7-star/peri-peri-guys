@@ -18,23 +18,28 @@ const ORIGIN = 'https://periperiguys.com';
 // Every address the site answers on (kept the same as the current periperiguys.com).
 const PAGES = ['', 'menu', 'hicksville', 'selden', 'page/locations', 'catering', 'story', 'page/franchising', 'careers', 'gift-cards',
   'deals', 'rewards', 'contact', 'nutrition', 'terms', 'privacy', 'page/halal', 'page/press', 'gift-cards/check', 'accessibility', 'login', 'orders', '404'];
-const PRIVATE = ['login', 'orders', '404'];   // useful to people, not to search results
+const PRIVATE = ['login', 'orders', '404'];
+// Search pages (/food/wings ...): content in src/topics.json, written to new/topics.js by scripts/topics-build.py.
+const TOPICS = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/topics.json'), 'utf8')));
+PAGES.push(...TOPICS);   // useful to people, not to search results
 
 const type = f => ({'.css': 'text/css', '.js': 'application/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png'})[path.extname(f)] || 'text/html';
-const hash = crypto.createHash('sha1').update(fs.readFileSync(path.join(SRC, 'app.js'))).update(fs.readFileSync(path.join(SRC, 'app.css'))).digest('hex').slice(0, 8);
+require('child_process').execFileSync('python3', [path.join(__dirname, 'topics-build.py')], {stdio: 'inherit'});
+const hash = crypto.createHash('sha1').update(fs.readFileSync(path.join(SRC, 'app.js'))).update(fs.readFileSync(path.join(SRC, 'app.css'))).update(fs.readFileSync(path.join(SRC, 'topics.js'))).digest('hex').slice(0, 8);
 const shell = fs.readFileSync(path.join(ROOT, 'src/shell.html'), 'utf8')
   .replace(/%BASE%/g, BASE).replace(/%V%/g, hash)
   .replace('%ROBOTS%', LIVE ? '' : '  <meta name="robots" content="noindex">\n');
 
 (async () => {
-  if (OUT !== SRC) for (const x of ['app.js', 'app.css', 'img', 'fonts', 'favicon.svg', 'apple-touch-icon.png']) fs.cpSync(path.join(SRC, x), path.join(OUT, x), {recursive: true});
+  if (OUT !== SRC) for (const x of ['app.js', 'app.css', 'topics.js', 'img', 'fonts', 'favicon.svg', 'apple-touch-icon.png']) fs.cpSync(path.join(SRC, x), path.join(OUT, x), {recursive: true});
   const browser = await chromium.launch(), ctx = await browser.newContext({viewport: {width: 1280, height: 900}});
   await ctx.route('http://build.local/**', r => {
     const p = decodeURIComponent(new URL(r.request().url()).pathname);
     if (!p.startsWith(BASE)) return r.fulfill({status: 404, body: ''});
     const f = path.join(SRC, p.slice(BASE.length));
     if (fs.existsSync(f) && fs.statSync(f).isFile() && path.extname(f) !== '.html') return r.fulfill({body: fs.readFileSync(f), contentType: type(f)});
-    return r.fulfill({body: shell, contentType: 'text/html'});
+    const topic = TOPICS.includes(p.slice(BASE.length).replace(/\/$/, ''));
+    return r.fulfill({body: topic ? shell.replace('<script src=', `<script src="${BASE}topics.js?v=${hash}" defer></script>\n  <script src=`) : shell, contentType: 'text/html'});
   });
   for (const pg of PAGES) {
     const page = await ctx.newPage(), errs = [];

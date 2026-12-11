@@ -197,7 +197,8 @@
     halal: 'page/halal', press: 'page/press', giftcheck: 'gift-cards/check', accessibility: 'accessibility'};
   const route = decodeURIComponent(location.pathname.slice(BASE.length)).replace(/(index)?(\.html)?\/?$/, '');
   const pathStore = STORES.some(s => s.id === route) ? route : null;
-  const page = pathStore ? 'store' : Object.keys(ROUTES).find(k => ROUTES[k] === route) || 'notfound';
+  const TOPIC = window.PPG_TOPICS && PPG_TOPICS.topics[route];   // search pages (/food/wings ...); topics.js loads only on those
+  const page = pathStore ? 'store' : TOPIC ? 'topic' : Object.keys(ROUTES).find(k => ROUTES[k] === route) || 'notfound';
   const old = new URLSearchParams(location.search).get('page');   // links from the old ?page= preview
   if (old) location.replace(BASE + (old === 'store' ? new URLSearchParams(location.search).get('id') || 'page/locations' : ROUTES[old] || ''));
   const link = p => BASE + (ROUTES[p] ?? p);
@@ -377,6 +378,7 @@
           ${CATS.map(([id, n]) => { const items = inCat(id); return `<section class="msec" id="${id}" aria-labelledby="h-${id}">${title(`<span id="h-${id}">${n}</span>`)}<div class="grid3">${items.map(card).join('')}</div></section>`; }).join('')}
           <p class="empty" id="empty" hidden>No dishes match your search.</p>
           <p class="fine">Prices and availability can change by restaurant. Taxes calculated at checkout.</p>
+          <section class="sec" aria-labelledby="h-crave">${title('<span id="h-crave">Find your craving</span>')}<div class="chips">${[['food/peri-peri-chicken', 'Peri-peri chicken'], ['food/wings', 'Wings'], ['food/sandwiches', 'Chicken sandwiches'], ['food/burgers', 'Halal burgers'], ['food/salads', 'Salads & bowls'], ['drinks/milkshakes', 'Milkshakes'], ['tags/lunch', 'Lunch'], ['tags/dinner', 'Family dinner'], ['tags/delivery', 'Delivery'], ['tags/takeout', 'Takeout'], ['food/chicken', 'Chicken'], ['food/fast-food', 'Fast food'], ['food/american-food', 'American food'], ['drinks/drinks', 'Drinks']].map(([p, t]) => `<a href="${BASE}${p}">${t}</a>`).join('')}</div></section>
         </div>
         <aside class="order-panel" aria-label="Your order"><div class="op" id="op"></div></aside>
       </div>`;
@@ -513,6 +515,18 @@
         <p class="fine">Or email <a href="mailto:${EMAIL}?subject=Franchise%20enquiry">${EMAIL}</a></p></div></section>`;
     },
 
+    topic() {
+      const t = TOPIC, items = t.items.map(item).filter(Boolean), T = PPG_TOPICS.topics, stars = '<span class="stars" aria-label="5 out of 5 stars">★★★★★</span>';
+      const hours = s => s.hours.map(([a, b, o, c]) => `${a}–${b} ${fmt(o)}–${fmt(c)}`).join(', ');
+      return `<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="${link('menu')}">Menu</a>${ic('right')}<span aria-current="page">${esc(t.h1)}</span></nav>
+      <section class="wrap phero-s topic-h"><h1>${esc(t.h1)}</h1>${t.intro.map(p => `<p>${esc(p)}</p>`).join('')}<div class="banner-cta"><a class="btn btn-brand" href="${link('menu')}">Order now</a><a class="btn btn-line" href="${link('locations')}">Find a restaurant</a></div></section>
+      <section class="wrap sec" aria-labelledby="h-try">${title('<span id="h-try">Try these</span>', ['Full menu', link('menu')])}<div class="grid4">${items.map(card).join('')}</div></section>
+      <section class="wrap sec" aria-labelledby="h-rev">${title('<span id="h-rev">What guests say</span>')}<div class="revs">${t.reviews.map(i => `<figure class="rev">${stars}<blockquote>“${esc(PPG_TOPICS.reviews[i])}”</blockquote><figcaption>Guest review</figcaption></figure>`).join('')}</div></section>
+      <section class="wrap sec" aria-labelledby="h-faq">${title('<span id="h-faq">Questions</span>')}${faq([...t.faq.map(([q, a]) => [esc(q), esc(a)]),
+        ['Is the food halal?', 'Yes. All our chicken is Zabiha Halal certified, organic and steroid-free, and our beef is halal too.'],
+        ['Where are you located?', STORES.map(s => `<a href="${link(s.id)}">${esc(s.name)}</a>: ${esc(s.address)}, ${esc(s.city)}. ${hours(s)}.`).join('<br>')]])}</section>
+      <section class="wrap sec" aria-labelledby="h-more">${title('<span id="h-more">More to explore</span>')}<div class="chips">${t.related.filter(r => T[r]).map(r => `<a href="${BASE}${r}">${esc(T[r].h1)}</a>`).join('')}</div></section>`;
+    },
     halal() {
       return pageHero('Zabiha Halal, every single time.', 'Every chicken we serve is Zabiha Halal certified. That’s not a footnote — it’s the foundation.', P.whole, `<a class="btn btn-brand" href="${link('menu')}">Order now</a>`) + `
       <section class="wrap sec" aria-labelledby="h-hp">${title('<span id="h-hp">Our promise</span>')}${info([['star', 'Proudly Zabiha Halal', 'Every chicken on our menu is Zabiha Halal certified, at both Hicksville and Selden.'], ['store', 'Organic & steroid-free', 'We use only organic, steroid-free chicken. Quality you can taste — and trust.'], ['clock', 'Marinated over 24 hours', 'No shortcuts, ever. Every piece soaks in our peri-peri marinade for more than a day before it meets the flame.']])}</section>
@@ -756,16 +770,16 @@
       openingHoursSpecification: s.hours.map(([a, b, o, c]) => ({'@type': 'OpeningHoursSpecification', dayOfWeek: span(a, b), opens: o, closes: c}))}; };
   function seo() {
     const st = page === 'store' && STORES.find(x => x.id === pathStore);
-    const [t, d, hide] = st ? [`Peri-Peri Chicken in ${st.name}, NY | Peri-Peri Guys ${st.name}`, `Peri-Peri Guys ${st.name}: Zabiha Halal flame-grilled peri-peri chicken at ${st.address}, ${st.city}. Hours, directions and online ordering. Call ${st.phone}.`] : META[page] || META.home;
-    const path = st ? st.id : ROUTES[page] || '', url = `${ORIGIN}/${path}`, img = `${ORIGIN}/img/${page === 'catering' || page === 'deals' ? 'bogo' : page === 'story' ? 'story' : 'whole'}-1200.webp`;
+    const [t, d, hide] = TOPIC ? [TOPIC.title, TOPIC.desc] : st ? [`Peri-Peri Chicken in ${st.name}, NY | Peri-Peri Guys ${st.name}`, `Peri-Peri Guys ${st.name}: Zabiha Halal flame-grilled peri-peri chicken at ${st.address}, ${st.city}. Hours, directions and online ordering. Call ${st.phone}.`] : META[page] || META.home;
+    const path = TOPIC ? route : st ? st.id : ROUTES[page] || '', url = `${ORIGIN}/${path}`, img = `${ORIGIN}/img/${page === 'catering' || page === 'deals' ? 'bogo' : page === 'story' ? 'story' : 'whole'}-1200.webp`;
     const org = {'@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'Peri-Peri Guys', url: `${ORIGIN}/`, logo: `${ORIGIN}/img/logo.webp`, email: EMAIL, sameAs: SOCIAL};
     const graph = [org, {'@type': 'WebSite', '@id': `${ORIGIN}/#site`, name: 'Peri-Peri Guys', url: `${ORIGIN}/`, publisher: {'@id': `${ORIGIN}/#org`}}];
-    if (page === 'home' || page === 'locations') graph.push(...STORES.map(restaurantLD));
+    if (page === 'home' || page === 'locations' || TOPIC) graph.push(...STORES.map(restaurantLD));
     if (st) graph.push(restaurantLD(st));
     if (page === 'menu') graph.push({'@type': 'Menu', '@id': `${ORIGIN}/menu#menu`, name: 'Peri-Peri Guys menu', url, inLanguage: 'en-US',
       hasMenuSection: CATS.map(([id, n]) => ({'@type': 'MenuSection', name: n, hasMenuItem: inCat(id).map(i => ({'@type': 'MenuItem', name: i.name, description: i.desc,
         offers: {'@type': 'Offer', price: i.price.toFixed(2), priceCurrency: 'USD'}}))})).filter(x => x.hasMenuItem.length)});
-    if (page !== 'home' && page !== 'notfound') { const items = [['Home', `${ORIGIN}/`]]; if (st) items.push(['Locations', `${ORIGIN}/page/locations`]); items.push([st ? st.name : t.split(' | ')[0], url]);
+    if (page !== 'home' && page !== 'notfound') { const items = [['Home', `${ORIGIN}/`]]; if (st) items.push(['Locations', `${ORIGIN}/page/locations`]); if (TOPIC) items.push(['Menu', `${ORIGIN}/menu`]); items.push([st ? st.name : TOPIC ? TOPIC.h1 : t.split(' | ')[0], url]);
       graph.push({'@type': 'BreadcrumbList', itemListElement: items.map(([n, u], k) => ({'@type': 'ListItem', position: k + 1, name: n, item: u}))}); }
     document.title = t;
     $$('[data-seo]', document.head).forEach(e => e.remove());
