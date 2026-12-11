@@ -1196,3 +1196,14 @@ h1,h2,h3{font-weight:900}
 .ntoggle[aria-pressed=true] i{background:var(--btn)}.ntoggle[aria-pressed=true] i::after{transform:translateX(16px)}
 .no-macros .pbadge,.no-macros .nut,.no-macros .mfilter,.no-macros .mfilter+.nsample{display:none}
 @media(prefers-reduced-motion:reduce){.nt i,.ntoggle i,.ntoggle i::after{transition:none}}
+/* v14 tip picker */
+.tipbox{border:0;margin:0 0 14px;padding:0;min-width:0}
+.tipbox legend{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:0;margin-bottom:8px}
+.tipbox legend span{font-weight:800}.tipbox legend em{font-style:normal;font-size:.8rem;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px}
+.tips button{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;display:grid;place-content:center;gap:1px;cursor:pointer;padding:4px}
+.tips button b{font-weight:800;font-size:.92rem}.tips button small{font-size:.72rem;color:var(--muted)}
+.tips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.tips button[aria-pressed=true] small{color:rgba(255,255,255,.75)}
+.tipc{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700}
+.tipc input{flex:1;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px}
+.tipc input:focus{outline:2px solid var(--ink);outline-offset:1px}

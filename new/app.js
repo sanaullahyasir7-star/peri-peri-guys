@@ -258,6 +258,11 @@
   const pBadge = m => m.n && m.n[0] >= 5 ? `<span class="pbadge"><b>${m.n[0]}g</b> protein</span>` : '';
   const sampleNote = NUTRI.sample ? '<p class="nsample">Nutrition shown is sample data for the design. Real values are coming.</p>' : '';
   const macrosOn = () => store_('ppg4-macros') !== false;
+  // Tips: percent of the food subtotal (before tax). Pickup: optional, nothing preselected. Delivery: 15% preselected.
+  const TIPS = {pickup: [10, 15, 20], delivery: [15, 18, 20]};
+  let tip = store_('ppg4-tip') || {};
+  const tipSel = () => tip[mode] !== undefined ? tip[mode] : mode === 'delivery' ? 15 : null;
+  const tipAmt = sub => { const t = tipSel(); return t === 'c' ? Math.max(0, +tip.c || 0) : typeof t === 'number' ? Math.round(sub * t) / 100 : 0; };
 
   // ------------------------------------------------------------------ layout: header, footer, tab bar
   const hdr = $('#hdr');
@@ -608,9 +613,19 @@
     const tot = N[3] ? `<div class="ntot"><small>This order gives you</small><p><b>${N[0]}g</b> protein</p><div><span><b>${N[3].toLocaleString('en-US')}</b>calories</span><span><b>${N[1]}g</b>carbs</span><span><b>${N[2]}g</b>fat</span></div></div>` : '';
     return head + tot + `<ul class="op-list">${bag.map((l, k) => { const m = item(l.id); return `<li><span class="op-img">${photo(m.img, '')}</span><span class="op-main"><b>${esc(m.name)}</b>${choices(l) ? `<small>${esc(choices(l))}</small>` : ''}<span class="price">${money(unit(l) * l.q)}${lineN(l) && lineN(l)[0] ? `<em class="lp">${lineN(l)[0] * l.q}g protein</em>` : ''}</span></span>
         <span class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="${l.q === 1 ? 'Remove' : 'One less'} ${esc(m.name)}">${ic(l.q === 1 ? 'x' : 'minus')}</button><b>${l.q}</b><button type="button" data-q="${k}" data-d="1" aria-label="One more ${esc(m.name)}">${ic('plus')}</button></span></li>`; }).join('')}</ul>
-      <dl class="op-tot"><div><dt>Subtotal</dt><dd>${money(sub)}</dd></div><div><dt>Estimated tax</dt><dd>${money(tax)}</dd></div><div class="grand"><dt>Total</dt><dd>${money(sub + tax)}</dd></div></dl>
-      <button class="btn btn-brand btn-block btn-lg" type="button" data-act="checkout">Checkout · ${money(sub + tax)}</button>
+      ${tipHTML(sub)}<div class="op-sum">${sumHTML()}</div>
       <button class="ntoggle" type="button" data-act="macros" aria-pressed="${macrosOn()}"><span><b>Show nutrition on the menu</b><small>Protein, carbs and calories on every dish</small></span><i aria-hidden="true"></i></button>${N[3] ? sampleNote : ''}`;
+  }
+  function tipHTML(sub) {
+    const t = tipSel(), b = (k, top, sm) => `<button type="button" data-tip="${k}" aria-pressed="${t === k}"><b>${top}</b>${sm ? `<small>${sm}</small>` : ''}</button>`;
+    return `<fieldset class="tipbox"><legend><span>Add a tip</span><em>${mode === 'delivery' ? 'Thank your driver' : 'Optional · thanks the team'}</em></legend>
+      <div class="tips">${TIPS[mode].map(p => b(p, `${p}%`, money(Math.round(sub * p) / 100))).join('')}${b('c', 'Custom')}${mode === 'pickup' ? b('none', 'No tip') : ''}</div>
+      ${t === 'c' ? `<label class="tipc"><span>Tip amount $</span><input type="text" inputmode="decimal" data-tipc value="${tip.c ? (+tip.c).toFixed(2) : ''}" placeholder="0.00" aria-label="Custom tip in dollars"></label>` : ''}</fieldset>`;
+  }
+  function sumHTML() {
+    const sub = subtotal(), tax = sub * TAX, tp = tipAmt(sub), all = sub + tax + tp;
+    return `<dl class="op-tot"><div><dt>Subtotal</dt><dd>${money(sub)}</dd></div>${tp ? `<div><dt>Tip</dt><dd>${money(tp)}</dd></div>` : ''}<div><dt>Estimated tax</dt><dd>${money(tax)}</dd></div><div class="grand"><dt>Total</dt><dd>${money(all)}</dd></div></dl>
+      <button class="btn btn-brand btn-block btn-lg" type="button" data-act="checkout">Checkout · ${money(all)}</button>`;
   }
   function renderBag(bump) {
     save('ppg4-bag', bag);
@@ -709,7 +724,7 @@
 
   // ------------------------------------------------------------------ events
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-act],[data-mode],[data-pick],[data-add],[data-open],[data-fav],[data-q],[data-mf],[data-og],[data-iq],[data-put],[data-rail],[data-slide],[data-order-at],[data-tab]');
+    const t = e.target.closest('[data-act],[data-mode],[data-pick],[data-add],[data-open],[data-fav],[data-q],[data-mf],[data-tip],[data-og],[data-iq],[data-put],[data-rail],[data-slide],[data-order-at],[data-tab]');
     if (!t) return;
     const d = t.dataset;
     if (d.act === 'close') return close();
@@ -730,6 +745,7 @@
     if (d.open) return add(d.open);
     if (d.fav) { favs.has(d.fav) ? favs.delete(d.fav) : favs.add(d.fav); save('ppg4-favs', [...favs]); $$(`[data-fav="${d.fav}"]`).forEach(b => { b.classList.toggle('on', favs.has(d.fav)); b.setAttribute('aria-pressed', favs.has(d.fav)); }); return; }
     if (d.q !== undefined) { const l = bag[+d.q]; l.q += +d.d; if (l.q < 1) bag.splice(+d.q, 1); renderBag(); if (layerKind === 'Your bag') $('.sheet', layer).innerHTML = bagHTML(false); return; }
+    if (d.tip) { tip[mode] = d.tip === 'c' || d.tip === 'none' ? d.tip : +d.tip; save('ppg4-tip', tip); renderBag(); if (d.tip === 'c') $$('[data-tipc]').at(-1)?.focus(); return; }
     if (d.mf) { $$('[data-mf]').forEach(b => b.setAttribute('aria-pressed', b === t)); mfilter = d.mf; filterMenu(); return; }
     if (d.og && itemCtl) { itemCtl.pick(d.og, +d.oi); itemCtl.re(); return; }
     if (d.iq && itemCtl) { itemCtl.set('q', +d.iq); itemCtl.re(); return; }
@@ -856,6 +872,7 @@
     const em = $('#empty'); if (em) em.hidden = any;
   }
   document.addEventListener('input', e => {
+    if (e.target.matches('[data-tipc]')) { const v = e.target.value.replace(/[^0-9.]/g, ''); tip.c = Math.min(500, +v || 0); save('ppg4-tip', tip); $$('.op-sum').forEach(x => { x.innerHTML = sumHTML(); }); return; }
     if (e.target.classList.contains('sq')) { const v = e.target.value.trim().toLowerCase(); $$('.slist li', layer).forEach(li => { li.hidden = v && !li.textContent.toLowerCase().includes(v); }); }
     if (e.target.id === 'q' || e.target.id === 'q2') {
       const v = e.target.value.trim().toLowerCase(); let any = false;
