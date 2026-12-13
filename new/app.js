@@ -618,9 +618,9 @@
   }
   function tipHTML(sub) {
     const t = tipSel(), b = (k, top, sm) => `<button type="button" data-tip="${k}" aria-pressed="${t === k}"><b>${top}</b>${sm ? `<small>${sm}</small>` : ''}</button>`;
-    return `<fieldset class="tipbox"><legend><span>Add a tip</span><em>${mode === 'delivery' ? 'Thank your driver' : 'Optional · thanks the team'}</em></legend>
-      <div class="tips">${TIPS[mode].map(p => b(p, `${p}%`, money(Math.round(sub * p) / 100))).join('')}${b('c', 'Custom')}${mode === 'pickup' ? b('none', 'No tip') : ''}</div>
-      ${t === 'c' ? `<label class="tipc"><span>Tip amount $</span><input type="text" inputmode="decimal" data-tipc value="${tip.c ? (+tip.c).toFixed(2) : ''}" placeholder="0.00" aria-label="Custom tip in dollars"></label>` : ''}</fieldset>`;
+    return `<fieldset class="tipbox"><legend>Tip <small>${mode === 'delivery' ? 'for your driver' : 'optional'}</small></legend>
+      <div class="tips">${TIPS[mode].map(p => b(p, `${p}%`, money(Math.round(sub * p) / 100))).join('')}${b('c', 'Other')}${mode === 'pickup' ? b('none', 'None') : ''}</div>
+      ${t === 'c' ? `<label class="tipc"><span>$</span><input type="text" inputmode="decimal" data-tipc value="${tip.c ? (+tip.c).toFixed(2) : ''}" placeholder="Enter amount" aria-label="Tip amount in dollars"></label>` : ''}</fieldset>`;
   }
   function sumHTML() {
     const sub = subtotal(), tax = sub * TAX, tp = tipAmt(sub), all = sub + tax + tp;
