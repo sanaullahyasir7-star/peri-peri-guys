@@ -1206,3 +1206,48 @@ h1,h2,h3{font-weight:900}
 .tips button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .tipc{display:flex;align-items:center;gap:6px;margin-top:8px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;color:var(--muted)}
 .tipc:focus-within{border-color:var(--ink)}.tipc input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;color:var(--ink);background:none}
+/* v15 clean pass: keep brand caps for page and section titles only; everything you tap or read is upright sentence case */
+.btn,.mode,.dealbar,.pick,.toast button,.add,.more,.rail-mcats a,.cat b,.chips span,.bagbar button span:last-child,.dr-nav a,.srow-main b{font-family:var(--f);font-style:normal;font-stretch:100%;font-variation-settings:normal;text-transform:none;letter-spacing:0}
+.btn{font-weight:700;font-size:.95rem}
+.card h3,.best h3,.how h3,.info h3,.role b,.duo b,.press-item h2,.op-h h2,.op-empty b,.chap-when,.ntable thead th{font-family:var(--f);font-style:normal;font-stretch:100%;font-variation-settings:normal;text-transform:none;letter-spacing:0}
+.how h3,.info h3,.role b,.duo b,.press-item h2{font-weight:800;font-size:1.05rem;line-height:1.25}
+.how-n{width:36px;height:36px;font:800 1rem/1 var(--f);font-style:normal;border-radius:50%}
+.op-h h2{font-weight:800;font-size:1.3rem}
+/* order mode: one quiet segmented switch */
+.modebar .modes,.modes{gap:2px;padding:3px;border-radius:12px;background:#0000000d}
+.modebar .mode,.mode,body[data-page] .modebar .mode{height:40px;border:0;border-radius:9px;background:none;box-shadow:none;font-weight:600;font-size:.92rem;color:var(--ink-2)}
+.modebar .mode.on,.mode.on,body[data-page] .modebar .mode.on{background:#fff;border:0;box-shadow:0 1px 3px #0000001f;color:var(--ink);font-weight:800}
+.modebar .mode.on .i,.mode.on .i{color:var(--btn)}
+/* menu cards: title, then price and a small add pill */
+.card h3{font-weight:700;font-size:.88rem;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card h3 .tag{vertical-align:1px}
+.card .dealbar,.dealbar{height:36px;min-height:0;padding:0;margin-top:auto;background:none;box-shadow:none;border-radius:0;color:var(--ink)}
+.card .dealbar:hover,.dealbar:hover{background:none}
+.dealbar span:first-child{font:800 .98rem/1 var(--f)}
+.dealbar span:last-child{display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:99px;background:var(--btn);color:#fff;font:700 .82rem/1 var(--f);letter-spacing:0}
+.dealbar:hover span:last-child{background:var(--btn-600)}
+.meter i{height:4px}
+.best h3{font-weight:700;font-size:.84rem;line-height:1.25}
+.best .btn{font-size:.8rem;border-radius:99px}
+.best .flag{font-family:var(--f);font-style:normal;font-stretch:100%;font-weight:800}
+/* bag: lighter nutrition summary and a calmer total */
+.ntot{background:var(--brand-50);color:var(--ink);padding:12px 14px}
+.ntot small{font:600 .78rem/1 var(--f);text-transform:none;opacity:1;color:var(--muted)}
+.ntot p b{font:800 1.6rem/1 var(--f);color:var(--btn)}
+.ntot div span{background:#fff;opacity:1;color:var(--muted)}
+.ntot div b{font:800 .95rem/1.1 var(--f);color:var(--ink)}
+.grand dt,.grand dd{font:800 1.1rem/1 var(--f);font-stretch:100%;text-transform:none}
+.lp{font-style:normal;font-weight:700}
+.is-body h2{font-size:1.6rem}
+@media (max-width:767px){
+  .tabbar a{text-transform:none;font-size:.7rem;font-weight:600}
+  .btn{min-height:44px;font-size:.9rem}
+  .is-body h2{font-size:1.35rem}
+  .sec-h h2,.msec .sec-h h2{font-size:1.05rem}
+  .card h3{font-size:.84rem}
+  .how-n{width:32px;height:32px;font-size:.9rem}
+}
+.price,.op-main .price,.is-price{font-family:var(--f);font-style:normal;font-stretch:100%;font-weight:800}
+.op-main .lp{font:700 .75rem/1.2 var(--f);font-style:normal}
+.pbadge,.pbadge b{font-style:normal}
+.hnav a{font-family:var(--f);font-style:normal;font-stretch:100%;text-transform:none;letter-spacing:0;font-weight:700;font-size:.95rem}
