@@ -254,8 +254,9 @@
   const addN = (a, b, k = 1) => a.map((x, i) => Math.max(0, x + (b ? b[i] * k : 0)));
   const lineN = l => { const m = item(l.id); return m.n ? Object.entries(l.o).reduce((n, [k, sel]) => sel.reduce((x, i) => addN(x, optN(grp(k), grp(k).o[i][0])), n), m.n) : null; };
   const bagN = () => bag.reduce((t, l) => { const n = lineN(l); return n ? addN(t, n, l.q) : t; }, [0, 0, 0, 0]);
-  const meter = p => { const on = 1 + [10, 20, 30, 40].filter(t => p >= t).length; return `<span class="meter" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= on ? ' class="on"' : ''}></i>`).join('')}</span>`; };
-  const pBadge = m => m.n && m.n[0] >= 5 ? `<span class="pbadge"><b>${m.n[0]}g</b> protein</span>` : '';
+  const PFULL = 60; // the protein bar is full at 60g
+  const meter = p => `<span class="pbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(p / PFULL * 100))}%"></i></span>`;
+  const pmeter = m => m.n && m.n[0] >= 5 ? `<div class="pm"><span><b>${m.n[0]}g</b> protein</span>${meter(m.n[0])}</div>` : '';
   const sampleNote = NUTRI.sample ? '<p class="nsample">Nutrition shown is sample data for the design. Real values are coming.</p>' : '';
   const macrosOn = () => store_('ppg4-macros') !== false;
   // Tips: percent of the food subtotal (before tax). Pickup: optional, nothing preselected. Delivery: 15% preselected.
@@ -270,7 +271,7 @@
   function renderHeader() {
     const s = cur();
     const where = cls => `<button class="where ${cls}" type="button" data-act="store">${ic('pin')}<span><small>${mode === 'delivery' ? 'Delivering from' : 'Picking up from'}</small>${s ? esc(s.name) : 'Select store'}</span>${ic('down')}</button>`;
-    $('#modebar').innerHTML = `<div class="wrap modebar-in"><div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div>${s ? `<button class="where-line" type="button" data-act="store">${ic('pin')}<span>${mode === 'delivery' ? 'Delivery' : 'Pickup'} from <b>${esc(s.name)}</b></span><em>Change</em></button>` : ''}</div>`;
+    $('#modebar').innerHTML = `<div class="wrap modebar-in"><div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div><button class="where-line" type="button" data-act="store" aria-label="${s ? `${mode === 'delivery' ? 'Delivery' : 'Pickup'} from ${esc(s.name)}. Change restaurant` : 'Choose a restaurant'}"><span><b>${s ? esc(s.name) : 'Choose store'}</b></span>${ic('down')}</button></div>`;
     if (!$('#bucket')) { document.body.insertAdjacentHTML('beforeend', `<button class="bagbtn bucket" id="bucket" type="button" data-act="bag" aria-label="Your bag, ${count()} items" style="--logo:url('${P.logo}')"><span class="bk">${bucketSVG}<i class="bk-logo"></i></span><b>${count()}</b></button>`); dragBucket($('#bucket')); }
     hdr.innerHTML = `<div class="wrap hdr-in">
       <button class="iconbtn burger" type="button" data-act="drawer" aria-label="Open menu">${ic('menu')}</button>
@@ -323,13 +324,13 @@
   const card = m => `<article class="card"${m.n ? ` data-p="${m.n[0]}" data-c="${m.n[1]}" data-k="${m.n[3]}"` : ''}>
       <button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
       <div class="card-top"><h3>${m.tag ? `<em class="tag">${m.tag}</em>` : ''}${esc(m.name)}</h3>${favBtn(m)}</div>
-      <span class="card-img">${photo(m.img, '')}${pBadge(m)}</span>
-      ${m.n ? `<div class="nut">${m.n[0] >= 5 ? meter(m.n[0]) : ''}<span class="macros"><span><b>${m.n[1]}g</b> carbs</span><span><b>${m.n[2]}g</b> fat</span><span><b>${m.n[3]}</b> cal</span></span></div>` : ''}
-      <button class="dealbar" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}, ${money(m.price)}"><span>${money(m.price)}</span><span>Add</span></button></article>`;
+      <span class="card-img">${photo(m.img, '')}</span>
+      ${pmeter(m)}
+      <div class="cbuy"><span class="cprice">${money(m.price)}${m.n ? `<small class="ckcal"> · ${m.n[3].toLocaleString('en-US')} cal</small>` : ''}</span><button class="plus" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}, ${money(m.price)}">${ic('plus')}</button></div></article>`;
   const best = m => `<article class="best">
-      <span class="flag">${money(m.price)}</span><button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
-      <h3>${esc(m.name)}</h3><span class="card-img">${photo(m.img, '')}${pBadge(m)}</span>
-      <button class="btn btn-brand btn-block" type="button" data-add="${m.id}">Add to bag</button></article>`;
+      <button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
+      <span class="card-img">${photo(m.img, '')}</span><h3>${esc(m.name)}</h3>${pmeter(m)}
+      <div class="cbuy"><span class="cprice">${money(m.price)}</span><button class="plus" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}, ${money(m.price)}">${ic('plus')}</button></div></article>`;
   const catTile = ([id, name, im]) => `<a class="cat" href="${link('menu')}#${id}"><span class="cat-img">${photo(im, '', false, '110px')}</span><b>${name}</b></a>`;
   const rail = (id, html, cls = '') => `<div class="rail-wrap"><button class="rail-btn prev" type="button" data-rail="${id}" data-dir="-1" aria-label="Scroll back">${ic('left')}</button>
       <div class="rail ${cls}" id="${id}">${html}</div><button class="rail-btn next" type="button" data-rail="${id}" data-dir="1" aria-label="Scroll forward">${ic('right')}</button></div>`;
@@ -610,10 +611,10 @@
       <button class="op-store" type="button" data-act="store">${ic(mode === 'delivery' ? 'truck' : 'store')}<span><small>${mode === 'delivery' ? 'Delivery from' : 'Pickup from'}</small>${s ? esc(s.name) : 'Choose a restaurant'}</span><em>Change</em></button>`;
     if (!bag.length) return head + `<div class="op-empty"><span class="op-bag">${ic('bag')}</span><b>Nothing in your bag yet</b><p>Add a dish to start your order.</p>${inPanel ? '' : `<a class="btn btn-brand" href="${link('menu')}">See the menu</a>`}</div>`;
     const sub = subtotal(), tax = sub * TAX, N = bagN();
-    const tot = N[3] ? `<div class="ntot"><small>This order gives you</small><p><b>${N[0]}g</b> protein</p><div><span><b>${N[3].toLocaleString('en-US')}</b>calories</span><span><b>${N[1]}g</b>carbs</span><span><b>${N[2]}g</b>fat</span></div></div>` : '';
-    return head + tot + `<ul class="op-list">${bag.map((l, k) => { const m = item(l.id); return `<li><span class="op-img">${photo(m.img, '')}</span><span class="op-main"><b>${esc(m.name)}</b>${choices(l) ? `<small>${esc(choices(l))}</small>` : ''}<span class="price">${money(unit(l) * l.q)}${lineN(l) && lineN(l)[0] ? `<em class="lp">${lineN(l)[0] * l.q}g protein</em>` : ''}</span></span>
+    const tot = N[3] ? `<div class="ntot"><p><small>This order gives you</small><b>${N[0]}g protein</b></p>${meter(N[0])}<div><span><b>${N[3].toLocaleString('en-US')}</b> cal</span><span><b>${N[1]}g</b> carbs</span><span><b>${N[2]}g</b> fat</span></div></div>` : '';
+    return head + `<ul class="op-list">${bag.map((l, k) => { const m = item(l.id); return `<li><span class="op-img">${photo(m.img, '')}</span><span class="op-main"><b>${esc(m.name)}</b>${choices(l) ? `<small>${esc(choices(l))}</small>` : ''}<span class="price">${money(unit(l) * l.q)}${lineN(l) && lineN(l)[0] ? `<em class="lp">${lineN(l)[0] * l.q}g protein</em>` : ''}</span></span>
         <span class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="${l.q === 1 ? 'Remove' : 'One less'} ${esc(m.name)}">${ic(l.q === 1 ? 'x' : 'minus')}</button><b>${l.q}</b><button type="button" data-q="${k}" data-d="1" aria-label="One more ${esc(m.name)}">${ic('plus')}</button></span></li>`; }).join('')}</ul>
-      ${tipHTML(sub)}<div class="op-sum">${sumHTML()}</div>
+      ${tot}${tipHTML(sub)}<div class="op-sum">${sumHTML()}</div>
       <button class="ntoggle" type="button" data-act="macros" aria-pressed="${macrosOn()}"><span><b>Show nutrition on the menu</b><small>Protein, carbs and calories on every dish</small></span><i aria-hidden="true"></i></button>${N[3] ? sampleNote : ''}`;
   }
   function tipHTML(sub) {
@@ -673,10 +674,9 @@
 
   const delta = d => !d ? '' : Math.abs(d[0]) >= 5 ? `<small class="nd">${d[0] > 0 ? '+' : '−'}${Math.abs(d[0])}g protein</small>` : d[3] ? `<small class="nd">${d[3] > 0 ? '+' : '−'}${Math.abs(d[3])} cal</small>` : '';
   function nutPanel(n, live) {
-    const [p, c, f, k] = n, mx = Math.max(p, c, f, 1), share = k ? Math.min(100, Math.round(p * 4 / k * 100)) : 0, bar = (t, g, col) => `<div class="nrow"><div>${t}<span>${g} g</span></div><span class="nt"><i style="width:${Math.round(g / mx * 100)}%;background:${col}"></i></span></div>`;
-    return `<div class="npanel"><div class="nbox"><div class="ring" style="--v:${share}%"><span><b>${p}g</b><small>protein</small></span></div>
-      <div class="nrows">${bar('Protein', p, 'var(--np)')}${bar('Carbs', c, 'var(--nc)')}${bar('Fat', f, 'var(--nf)')}</div></div>
-      <div class="ncal"><span>Calories</span><b>${k.toLocaleString('en-US')}</b></div>${live ? '<p class="nlive">Updates as you choose flavor, sides and combo.</p>' : ''}${sampleNote}</div>`;
+    const [p, c, f, k] = n;
+    return `<div class="npanel"><div class="np-top"><span>Protein</span><b>${p}g</b></div>${meter(p)}<div class="np-sc"><span>0</span><span>Bar is full at ${PFULL}g</span></div>
+      <div class="np-rest"><span><b>${k.toLocaleString('en-US')}</b> cal</span><span><b>${c}g</b> carbs</span><span><b>${f}g</b> fat</span>${live ? '<em>Updates with your choices</em>' : ''}</div>${sampleNote}</div>`;
   }
   // Item sheet: every option group from the real menu (flavor, sides, combo, sauces, add-ons, leave off).
   function itemSheet(id) {

@@ -1251,3 +1251,87 @@ h1,h2,h3{font-weight:900}
 .op-main .lp{font:700 .75rem/1.2 var(--f);font-style:normal}
 .pbadge,.pbadge b{font-style:normal}
 .hnav a{font-family:var(--f);font-style:normal;font-stretch:100%;text-transform:none;letter-spacing:0;font-weight:700;font-size:.95rem}
+/* ===== v16 minimal (approved mockup, Dec 2026) ===== */
+:root{--page:#fff;--soft:#F6F5F3;--line:#ECE9E5;--card-sh:0 0 0 1px var(--line)}
+body,.catbar{background:#fff}
+/* headings: plain and upright; brand caps only on banners */
+h1,h2,h3{font-family:var(--f);font-style:normal;font-stretch:100%;font-variation-settings:normal;text-transform:none;letter-spacing:-.01em;font-weight:800}
+.banner h1,.banner h2,.pb-copy h2{font-family:var(--fd);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:0}
+.sec-h h2,.msec .sec-h h2{font-size:1.25rem}
+.sec-h h2::before{content:none}
+.more{font-weight:600;color:var(--muted)}
+/* order mode row: switch + store */
+.modebar-in{flex-direction:row!important;align-items:center;justify-content:space-between;gap:12px}
+.modebar .modes{display:flex!important;width:auto;flex:none;background:var(--soft)}
+.modebar .mode,body[data-page] .modebar .mode{height:36px;padding:0 16px;font-size:.9rem}
+.modebar .mode .i{display:none}
+.modebar .where-line{display:flex;align-items:center;gap:4px;height:36px!important;min-height:0!important;margin:0!important;padding:0;border:0;background:none;font:600 .95rem/1 var(--f);color:var(--ink);cursor:pointer}
+.modebar .where-line .i{width:16px;height:16px;color:var(--muted)}
+.modebar .where-line b{font-weight:600}
+/* menu category tabs: text with underline */
+.catbar .rail-mcats{gap:22px}
+.catbar .rail-mcats a,.rail-mcats a{height:auto;min-height:46px;padding:0!important;border-radius:0;background:none!important;color:var(--muted)!important;font:600 .92rem/1 var(--f);white-space:nowrap;box-shadow:none}
+.rail-mcats a.on{color:var(--ink)!important;box-shadow:inset 0 -2px var(--ink)}
+.rail-mcats .ci{display:none}
+.catbar .rail-btn{display:none}
+.cat b{color:var(--ink);font-weight:600}
+/* nutrition filters */
+.mfilter button{border:1px solid var(--line);background:#fff;font-weight:600}
+.mfilter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.nsample{color:var(--muted);font-size:.78rem}
+/* menu + best-seller cards: photo, name, protein bar, price and + */
+.card,.best{padding:0;border:0;border-radius:0;background:none;box-shadow:none;gap:0;text-align:left;align-items:stretch}
+.card:hover,.best:hover{box-shadow:none}
+.card .card-img,.best .card-img{order:-1;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--soft);margin:0 0 10px}
+.card .card-img img,.best .card-img img{width:100%;height:100%;object-fit:cover}
+.card-top{align-items:flex-start}
+.card h3,.best h3{font:600 .92rem/1.3 var(--f);min-height:2.6em;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;justify-content:flex-start;text-align:left}
+.card h3 .tag,.best h3 .tag{background:var(--brand-50);color:var(--btn);font-weight:700}
+.pm{margin:6px 0 12px;font:500 .78rem/1 var(--f);color:var(--muted)}.pm b{font:800 .85rem/1 var(--f);color:var(--ink)}
+.pbar{display:block;height:4px;margin-top:6px;border-radius:2px;background:#EEEBE7;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:2px;background:var(--btn)}
+.cbuy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.cprice{font:700 .95rem/1.2 var(--f)}.ckcal{font-weight:400;font-size:.78rem;color:var(--muted)}
+.plus{position:relative;z-index:2;flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer}
+.plus .i{width:18px;height:18px}
+.plus:hover{background:var(--btn)}
+.plus:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
+.no-macros .pm{display:none}
+.grid3{row-gap:28px}
+/* dish sheet nutrition */
+.npanel{margin:16px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.np-top{display:flex;justify-content:space-between;align-items:baseline;font:600 .85rem var(--f);color:var(--muted)}
+.np-top b{font:800 1.4rem/1 var(--f);color:var(--btn)}
+.npanel .pbar{height:6px;border-radius:3px;margin-top:8px}
+.np-sc{display:flex;justify-content:space-between;margin-top:5px;font-size:.72rem;color:var(--muted)}
+.np-rest{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.np-rest b{color:var(--ink);font-weight:700}.np-rest em{margin-left:auto;font-style:normal;font-size:.75rem}
+.is-body h2{font-size:1.5rem;line-height:1.15}
+.is-body p{color:var(--muted)}
+.is-price{font:700 1.05rem var(--f)!important;color:var(--ink)}
+/* bag */
+.op-h h2{font-size:1.4rem}
+.ntot{margin:16px 0 0;padding:0;background:none;color:var(--ink)}
+.ntot p{display:flex;justify-content:space-between;align-items:baseline;margin:0}
+.ntot p small{font:600 .8rem var(--f);color:var(--muted)}.ntot p b{font:800 .98rem var(--f);color:var(--btn)}
+.ntot .pbar{height:6px;border-radius:3px}
+.ntot div{display:flex;gap:16px;margin-top:8px}.ntot div span{padding:0;background:none;font:400 .8rem var(--f);color:var(--muted);text-align:left}
+.ntot div b{display:inline;font:700 .85rem var(--f);color:var(--ink)}
+.tipbox{margin-top:20px}
+.op-list .lp{color:var(--muted);font-weight:600}
+/* boxes on the white page get a hairline instead of a shadow */
+.how li,.info article,.store-box,.loc,.faq details,.hey{box-shadow:none;border:1px solid var(--line)}
+@media (max-width:767px){
+  .sec-h h2,.msec .sec-h h2{font-size:1.15rem}
+  .grid3{gap:24px 12px}
+  .is-body h2{font-size:1.35rem}
+}
+.sec-h h2,.msec .sec-h h2,.store-box h2,.loc h3,.op-h h2,.is-body h2{text-transform:none;font-style:normal;font-family:var(--f)}
+.card .fav,.card-top .fav{position:absolute;top:8px;right:8px;width:34px;height:34px;background:#ffffffeb;box-shadow:none}
+.card-top{display:block}
+.modebar .where-line{flex:none;margin-left:auto!important}
+.more::after{content:none}
+.modebar .where-line span,.modebar .where-line b{flex:none;font-size:.95rem}
+.modebar .where-line .i{display:block}
+.modebar .where-line{width:auto;max-width:50%;overflow:hidden}.modebar .where-line b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tips{background:var(--soft)}.hey h2{text-transform:none;font-family:var(--f);font-style:normal}
