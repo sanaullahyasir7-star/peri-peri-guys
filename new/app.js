@@ -271,7 +271,7 @@
   function renderHeader() {
     const s = cur();
     const where = cls => `<button class="where ${cls}" type="button" data-act="store">${ic('pin')}<span><small>${mode === 'delivery' ? 'Delivering from' : 'Picking up from'}</small>${s ? esc(s.name) : 'Select store'}</span>${ic('down')}</button>`;
-    $('#modebar').innerHTML = `<div class="wrap modebar-in"><div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div><button class="where-line" type="button" data-act="store" aria-label="${s ? `${mode === 'delivery' ? 'Delivery' : 'Pickup'} from ${esc(s.name)}. Change restaurant` : 'Choose a restaurant'}"><span><b>${s ? esc(s.name) : 'Choose store'}</b></span>${ic('down')}</button></div>`;
+    $('#modebar').innerHTML = `<div class="wrap modebar-in"><div class="modes" role="group" aria-label="How do you want your order?">${modeBtn('delivery', 'Delivery', 'truck')}${modeBtn('pickup', 'Pickup', 'store')}</div><button class="where-line" type="button" data-act="store" aria-label="${s ? `${mode === 'delivery' ? 'Delivery' : 'Pickup'} from ${esc(s.name)}. Change restaurant` : 'Choose a restaurant'}">${ic('pin')}<span><b>${s ? esc(s.name) : 'Choose store'}</b></span>${ic('down')}</button></div>`;
     if (!$('#bucket')) { document.body.insertAdjacentHTML('beforeend', `<button class="bagbtn bucket" id="bucket" type="button" data-act="bag" aria-label="Your bag, ${count()} items" style="--logo:url('${P.logo}')"><span class="bk">${bucketSVG}<i class="bk-logo"></i></span><b>${count()}</b></button>`); dragBucket($('#bucket')); }
     hdr.innerHTML = `<div class="wrap hdr-in">
       <button class="iconbtn burger" type="button" data-act="drawer" aria-label="Open menu">${ic('menu')}</button>
@@ -355,13 +355,13 @@
 
       <section class="wrap hero" aria-roledescription="carousel" aria-label="Offers" id="hero">
         <div class="hero-track">${banners.map(([c, e, h, p, pr, im, id], k) => `<article class="banner ${c}" aria-roledescription="slide" aria-label="${k + 1} of ${banners.length}">
-          <div class="banner-copy"><h2>${h}</h2>${k === 0 ? `<div class="cd" aria-label="Deal ends soon">${['Days', 'Hours', 'Mins', 'Secs'].map((u, j) => `${j ? '<i>:</i>' : ''}<span><b data-cd="${j}">00</b><small>${u}</small></span>`).join('')}</div>` : `<p>${p}</p>`}${pr ? `<span class="bprice">${pr}</span>` : ''}
+          <div class="banner-copy"><p class="eyb">${e}</p><h2>${h}</h2>${k === 0 ? `<p class="bsub">Flame-grilled, Zabiha Halal. <span data-cdd>Ends soon</span>.</p>` : ''}${k === 0 ? `<div class="cd" aria-label="Deal ends soon">${['Days', 'Hours', 'Mins', 'Secs'].map((u, j) => `${j ? '<i>:</i>' : ''}<span><b data-cd="${j}">00</b><small>${u}</small></span>`).join('')}</div>` : `<p>${p}</p>`}${pr ? `<span class="bprice">${pr}</span>` : ''}
             <div class="banner-cta">${id ? `<button class="btn ${c === 'brand' ? 'btn-ink' : 'btn-brand'}" type="button" data-add="${id}">${pr ? `Order for ${pr}` : 'Order now'}</button>` : `<a class="btn btn-brand" href="${link('catering')}">Request catering</a>`}<a class="btn btn-line see" href="${link('menu')}">See menu</a></div></div>
           <div class="banner-img">${photo(im, '', k === 0, '(max-width:920px) 100vw, 680px')}</div></article>`).join('')}</div>
         <div class="hero-dots">${banners.map((_, k) => `<button type="button" data-slide="${k}" aria-label="Offer ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
+        <div class="stats" aria-label="Why Peri-Peri Guys"><div><b>100%</b><small>Zabiha Halal</small></div><div><b>24 hr</b><small>Marinated</small></div><div><b>${STORES.length}</b><small>Long Island stores</small></div></div>
       </section>
-
-      <section class="wrap stats" aria-label="Why Peri-Peri Guys"><div><b>100%</b><small>Zabiha Halal</small></div><div><b>24 hr</b><small>Marinated</small></div><div><b>${STORES.length}</b><small>Long Island stores</small></div></section>
+      <div class="hsheet">
 
       <section class="wrap hey" aria-label="Your order">${(() => {
         if (last) return `<span class="hey-ic">${ic('repeat')}</span><div class="hey-copy"><h2>Hey, there!</h2><p>Your go-to order is waiting.</p></div><button class="btn btn-brand" type="button" data-act="reorder">Reorder</button>`;
@@ -375,7 +375,7 @@
         <div class="pb-copy"><h2>Earn free food on every order.</h2><p>Join free, collect points every time you order and unlock app-only deals.</p><div class="banner-cta"><a class="btn btn-brand" href="${link('account')}">Join now</a><a class="btn btn-line-w" href="${link('rewards')}">How it works</a></div></div>
         <div class="pb-img">${photo(P.rewards, '', false, '(max-width:920px) 100vw, 600px')}<span class="coin c1">+50</span><span class="coin c2">${ic('star')}</span></div></div></section>
 
-      <section class="wrap sec" aria-labelledby="h-best">${title('<span id="h-best">Best sellers</span>', ['View all', link('menu')])}${rail('best', BEST.map(best).join(''), 'rail-best')}</section>
+      <section class="wrap sec best-sec" aria-labelledby="h-best">${title('<span id="h-best">Best sellers</span>', ['View all', link('menu')])}${rail('best', BEST.map(best).join(''), 'rail-best')}</section>
       <section class="wrap sec" id="deals" aria-labelledby="h-deals">${title('<span id="h-deals">Top deals</span>', ['All deals', link('deals')])}<div class="grid4">${DEALS.slice(0, 4).map(card).join('')}</div></section>
 
       <section class="wrap sec" id="find" aria-labelledby="h-find">${title('<span id="h-find">Find a store</span>', ['All locations', link('locations')])}
@@ -386,7 +386,8 @@
           <div class="finder-map" aria-hidden="true"><div class="map-grid"></div>${STORES.map((s, k) => `<span class="mpin" style="left:${18 + k * 52}%;top:${42 - k * 14}%">${ic('pin')}<b>${esc(s.name)}</b></span>`).join('')}</div></div></section>
 
       <section class="wrap sec"><div class="app-band"><div class="ab-copy"><h2>Your shortcut to Peri-Peri Guys deals</h2><p>Order ahead, track your order and earn rewards in the app.</p><div class="apps">${appBadges()}</div></div>
-        <div class="ab-phone" aria-hidden="true"><div class="ab-screen"><b>PERI-PERI <i>GUYS</i></b><span class="ab-seg"><i>Delivery</i><i>Pickup</i></span><span class="ab-hero">${photo(P.bogo, '')}</span><span class="ab-row"></span><span class="ab-row s"></span></div></div></div></section>`;
+        <div class="ab-phone" aria-hidden="true"><div class="ab-screen"><b>PERI-PERI <i>GUYS</i></b><span class="ab-seg"><i>Delivery</i><i>Pickup</i></span><span class="ab-hero">${photo(P.bogo, '')}</span><span class="ab-row"></span><span class="ab-row s"></span></div></div></div></section>
+      </div>`;
     },
 
     menu() {
@@ -860,7 +861,7 @@
     const cds = $$('[data-cd]');
     if (cds.length) {
       const now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-      const tick = () => { let t = Math.max(0, (end - Date.now()) / 1000) | 0; const v = [t / 86400 | 0, t / 3600 % 24 | 0, t / 60 % 60 | 0, t % 60]; cds.forEach(b => { b.textContent = String(v[+b.dataset.cd]).padStart(2, '0'); }); };
+      const tick = () => { let t = Math.max(0, (end - Date.now()) / 1000) | 0; const v = [t / 86400 | 0, t / 3600 % 24 | 0, t / 60 % 60 | 0, t % 60]; cds.forEach(b => { b.textContent = String(v[+b.dataset.cd]).padStart(2, '0'); }); $$('[data-cdd]').forEach(e => { e.textContent = v[0] ? `Ends in ${v[0]} day${v[0] > 1 ? 's' : ''}` : 'Ends today'; }); };
       tick(); clearInterval(wire.cd); wire.cd = setInterval(tick, 1000);
     }
     // store finder filter
@@ -889,5 +890,7 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; links.forEach(a => { const on = a.dataset.cat === e.target.id; a.classList.toggle('on', on); if (on) bar.scrollTo({left: a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth'}); }); }), {rootMargin: '-40% 0px -55% 0px'});
     $$('.msec').forEach(s => io.observe(s));
   }
-  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 4), {passive: true});
+  const overHero = () => { const h = page === 'home' && $('#hero'); document.body.classList.toggle('on-photo', !!h && scrollY < h.offsetTop + h.offsetHeight - 140); };
+  addEventListener('scroll', () => { hdr.classList.toggle('scrolled', scrollY > 4); overHero(); }, {passive: true});
+  overHero();
 })();
