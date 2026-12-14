@@ -1335,3 +1335,61 @@ h1,h2,h3{font-family:var(--f);font-style:normal;font-stretch:100%;font-variation
 .modebar .where-line .i{display:block}
 .modebar .where-line{width:auto;max-width:50%;overflow:hidden}.modebar .where-line b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tips{background:var(--soft)}.hey h2{text-transform:none;font-family:var(--f);font-style:normal}
+
+/* ===== v17 glass + stamp (approved mockup, Dec 2026) =====
+   Blur is used on only a few floating layers (header, tab bar, dish footer); panels are plain translucent white so phones stay fast. */
+:root{--warm:#F4F2F0;--glass:rgba(255,255,255,.64);--glass-line:rgba(255,255,255,.95);--glass-sh:inset 0 1px 0 #fff,0 12px 30px -20px rgba(40,20,10,.35)}
+html,body{background:var(--warm)}
+body{background:radial-gradient(110% 560px at 100% 0,#FFE6D6 0,rgba(255,230,214,0) 72%) no-repeat,var(--warm)}
+main,.ftr{position:relative;z-index:1}
+/* rooster stamp */
+.stamp{display:block;color:var(--brand);pointer-events:none;transform:rotate(-14deg)}
+.st-page{position:fixed;z-index:0;width:440px;height:440px;right:-170px;bottom:6vh;opacity:.13}
+.st-sheet{position:absolute;z-index:0;width:380px;height:380px;right:-150px;top:300px;opacity:.13}
+.sheet{overflow-x:hidden}
+.is-body{position:relative}
+.is-body > :not(.stamp):not(.is-foot),.sheet > :not(.stamp):not(.sh-x){position:relative;z-index:1}
+.is-foot{z-index:2}
+.sheet > .sh-x{position:absolute;z-index:3}
+.layer .sheet{background:radial-gradient(120% 420px at 100% 0,#FFE6D6 0,rgba(255,230,214,0) 72%) no-repeat,var(--warm)}
+.sheet.item{background:var(--warm)}
+/* glass layers */
+.hdr,.modebar,.catbar{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);border-color:rgba(255,255,255,.8)}
+.modebar{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.glass,.hey,.stats,.npanel,.ntot,.op-store,.op-list,.tipbox .tips,.op-tot,.ntoggle,.finder,.slist,.mfilter button[aria-pressed="false"],.is-body fieldset,.app-band{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-sh)!important}
+.hey,.stats,.npanel,.ntot,.op-store,.op-list,.op-tot,.ntoggle,.is-body fieldset{border-radius:18px}
+.op-list{padding:0 14px;list-style:none}
+.tipbox .tips{border-radius:14px}
+.tipbox .tips button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.op-tot{padding:10px 14px}
+/* trust strip */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;padding:12px 0;text-align:center}
+.stats div+div{border-left:1px solid rgba(0,0,0,.07)}
+.stats b{display:block;font:800 1.05rem/1.2 var(--f);color:var(--ink)}
+.stats small{font-size:.72rem;color:var(--muted)}
+.card .fav,.sh-x{background:rgba(255,255,255,.7)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);box-shadow:none}
+@media(max-width:920px){
+  /* floating glass tab bar */
+  .tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px 4px;border-radius:30px;background:rgba(255,255,255,.7)!important;-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 14px 34px -14px rgba(40,20,10,.35)}
+  main{padding-bottom:20px}
+  /* photo hero, edge to edge */
+  .hero.wrap{width:100%;margin:12px 0 0;padding:0}
+  .hero .hero-track{border-radius:0}
+  .hero-dots button::before{background:rgba(255,255,255,.55)}
+  .hero-dots button[aria-current]::before{background:#fff}
+  .hero .banner{border-radius:0;min-height:340px}
+  .hero .banner-img{position:absolute;inset:0}
+  .hero .banner-img img{width:100%;height:100%;object-fit:cover}
+  .hero .banner-img::after{background:none!important}
+  .hero .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.1) 40%,rgba(0,0,0,.7) 100%);pointer-events:none}
+  .hero .banner-copy{position:relative;z-index:1;align-self:flex-end;width:100%;padding:0 20px 40px;text-align:left;background:none;color:#fff}
+  .hero .banner-cta{justify-content:flex-start}
+  .hero .btn-line{background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.45);color:#fff}
+  .hero-dots{position:absolute;left:0;right:0;bottom:14px;z-index:2;margin:0}
+  /* dish: floating glass footer */
+  .is-foot{bottom:12px;margin:12px -8px 0;padding:10px;border:1px solid rgba(255,255,255,.95);border-radius:30px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:inset 0 1px 0 #fff,0 14px 30px -16px rgba(40,20,10,.4)}
+  .is-foot .btn{border-radius:99px}
+}
+@media(min-width:921px){
+  .st-page{width:620px;height:620px;right:-200px;bottom:-60px;opacity:.1}
+}
