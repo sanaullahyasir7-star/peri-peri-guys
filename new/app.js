@@ -334,7 +334,7 @@
   }
   const card = m => `<article class="card"${m.n ? ` data-p="${m.n[0]}" data-c="${m.n[1]}" data-k="${m.n[3]}"` : ''}>
       <button class="card-hit" type="button" data-open="${m.id}" aria-label="${esc(m.name)}, ${money(m.price)}"></button>
-      <div class="card-top"><h3>${m.tag ? `<em class="tag">${m.tag}</em>` : ''}${esc(m.name)}</h3>${favBtn(m)}</div>
+      <div class="card-top"><h3>${m.tag ? `<em class="tag">${m.tag}</em>` : ''}${esc(m.name)}</h3>${favBtn(m)}</div>${m.desc ? `<p class="cdesc">${esc(m.desc)}</p>` : ''}
       <span class="card-img">${photo(m.img, '')}</span>
       ${pmeter(m)}
       <div class="cbuy"><span class="cprice">${money(m.price)}${m.n ? `<small class="ckcal"> · ${m.n[3].toLocaleString('en-US')} cal</small>` : ''}</span><button class="plus" type="button" data-add="${m.id}" aria-label="Add ${esc(m.name)}, ${money(m.price)}">${ic('plus')}</button></div></article>`;
@@ -386,7 +386,7 @@
         <div class="pb-copy"><h2>Earn free food on every order.</h2><p>Join free, collect points every time you order and unlock app-only deals.</p><div class="banner-cta"><a class="btn btn-brand" href="${link('account')}">Join now</a><a class="btn btn-line-w" href="${link('rewards')}">How it works</a></div></div>
         <div class="pb-img">${photo(P.rewards, '', false, '(max-width:920px) 100vw, 600px')}<span class="coin c1">+50</span><span class="coin c2">${ic('star')}</span></div></div></section>
 
-      <section class="wrap sec best-sec" aria-labelledby="h-best">${title('<span id="h-best">Best sellers</span>', ['View all', link('menu')])}${rail('best', BEST.map(best).join(''), 'rail-best')}</section>
+      <section class="wrap sec best-sec" aria-labelledby="h-best">${title(`<span id="h-best">${s ? `Popular at ${esc(s.name)}` : 'Best sellers'}</span>`, ['View all', link('menu')])}${rail('best', BEST.map(best).join(''), 'rail-best')}</section>
       <section class="wrap sec" id="deals" aria-labelledby="h-deals">${title('<span id="h-deals">Top deals</span>', ['All deals', link('deals')])}<div class="grid4">${DEALS.slice(0, 4).map(card).join('')}</div></section>
 
       <section class="wrap sec" id="find" aria-labelledby="h-find">${title('<span id="h-find">Find a store</span>', ['All locations', link('locations')])}
