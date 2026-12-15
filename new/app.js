@@ -911,4 +911,10 @@
   overHero();
   const setHH = () => document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px');
   setHH(); addEventListener('resize', setHH, {passive: true});
+  // Desktop hover light: a soft glow and lit border follow the cursor (CSS does the drawing).
+  if (matchMedia('(hover:hover) and (pointer:fine) and (min-width:921px)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    let rq = 0, ev = null;
+    const glow = () => { rq = 0; const el = ev.target.closest && ev.target.closest('.card,.best,.hey,.store-box,.loc,.op'); if (!el) return; el.classList.add('rv'); const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); el.style.setProperty('--my', (ev.clientY - r.top) + 'px'); };
+    document.addEventListener('pointermove', e => { ev = e; if (!rq) rq = requestAnimationFrame(glow); }, {passive: true});
+  }
 })();
