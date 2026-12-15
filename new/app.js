@@ -367,7 +367,7 @@
       <section class="wrap hero" aria-roledescription="carousel" aria-label="Offers" id="hero">
         <div class="hero-track">${banners.map(([c, e, h, p, pr, im, id], k) => `<article class="banner ${c}" aria-roledescription="slide" aria-label="${k + 1} of ${banners.length}">
           <div class="banner-copy"><p class="eyb">${k === 0 ? `${ic('clock')}<span>Limited time · <b data-cdd>Ends soon</b></span>` : `<span>${e}</span>`}</p><h2>${h}</h2>${k === 0 ? `<div class="cd" aria-label="Deal ends soon">${['Days', 'Hours', 'Mins', 'Secs'].map((u, j) => `${j ? '<i>:</i>' : ''}<span><b data-cd="${j}">00</b><small>${u}</small></span>`).join('')}</div>` : ''}<p class="bdesc${k === 0 ? ' p0' : ''}">${p}</p>${pr ? `<span class="bprice">${pr}</span>` : ''}
-            <div class="banner-cta">${id ? `<button class="btn pbtn" type="button" data-add="${id}"><span>${k === 0 ? 'Order the deal' : 'Order now'}</span><span class="pp">${pr}</span></button>` : `<a class="btn pbtn" href="${link('catering')}"><span>Request catering</span></a>`}<a class="gbtn" href="${link(id ? 'deals' : 'menu')}" aria-label="${id ? 'See all deals' : 'See the menu'}">${ic('arrow')}</a></div></div>
+            <div class="banner-cta">${id ? `<button class="btn pbtn" type="button" data-add="${id}"><span class="pl">${k === 0 ? 'Order the deal' : 'Order now'}</span><span class="pp">${pr}</span></button>` : `<a class="btn pbtn" href="${link('catering')}"><span class="pl">Request catering</span><span class="pp pi">${ic('arrow')}</span></a>`}<a class="gbtn" href="${k === 0 ? link('deals') : k === 1 ? link('menu') + '#sandwiches' : link('menu') + '#platters'}"><span>${k === 0 ? 'Deals' : k === 1 ? 'Menu' : 'Platters'}</span>${ic('right')}</a></div></div>
           <div class="banner-img">${photo(im, '', k === 0, '(max-width:920px) 100vw, 680px')}</div></article>`).join('')}</div>
         <div class="hero-dots">${banners.map((_, k) => `<button type="button" data-slide="${k}" aria-label="Offer ${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
         <div class="stats" aria-label="Why Peri-Peri Guys"><div><b>100%</b><small>Zabiha Halal</small></div><div><b>24 hr</b><small>Marinated</small></div><div><b>${STORES.length}</b><small>Long Island stores</small></div></div>
@@ -386,6 +386,7 @@
         <div class="pb-copy"><h2>Earn free food on every order.</h2><p>Join free, collect points every time you order and unlock app-only deals.</p><div class="banner-cta"><a class="btn btn-brand" href="${link('account')}">Join now</a><a class="btn btn-line-w" href="${link('rewards')}">How it works</a></div></div>
         <div class="pb-img">${photo(P.rewards, '', false, '(max-width:920px) 100vw, 600px')}<span class="coin c1">+50</span><span class="coin c2">${ic('star')}</span></div></div></section>
 
+      ${favs.size ? `<section class="wrap sec best-sec fav-sec" aria-labelledby="h-favs">${title('<span id="h-favs">Your favorites</span>', ['View all', link('menu') + '#favorites'])}${rail('favr', MENU.filter(m => favs.has(m.id)).slice(0, 4).map(best).join(''), 'rail-best')}</section>` : ''}
       <section class="wrap sec best-sec" aria-labelledby="h-best">${title(`<span id="h-best">${s ? `Popular at ${esc(s.name)}` : 'Best sellers'}</span>`, ['View all', link('menu')])}${rail('best', BEST.map(best).join(''), 'rail-best')}</section>
       <section class="wrap sec" id="deals" aria-labelledby="h-deals">${title('<span id="h-deals">Top deals</span>', ['All deals', link('deals')])}<div class="grid4">${DEALS.slice(0, 4).map(card).join('')}</div></section>
 
@@ -406,7 +407,7 @@
       <h1 class="sr">Peri-Peri Guys menu: peri-peri chicken, wings, sandwiches and more</h1><div class="wrap order-layout">
         <div class="menu-col">
           <div class="msearch"><label><span class="sr">Search the menu</span>${ic('search')}<input id="q2" type="search" placeholder="Search the menu" autocomplete="off"></label></div>
-          <div class="mfilter" role="group" aria-label="Filter by nutrition">${[['all', 'All'], ['protein', '30g+ protein'], ['lowcarb', 'Under 15g carbs'], ['light', 'Under 600 cal']].map(([k, t], i) => `<button type="button" data-mf="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>${sampleNote}
+          <div class="mfilter" role="group" aria-label="Filter by nutrition">${[['all', 'All'], ['fav', `${ic('star')}Favorites`], ['protein', '30g+ protein'], ['lowcarb', 'Under 15g carbs'], ['light', 'Under 600 cal']].map(([k, t], i) => `<button type="button" data-mf="${k}" aria-pressed="${k === (location.hash === '#favorites' ? 'fav' : 'all')}">${t}</button>`).join('')}</div>${sampleNote}
           ${CATS.map(([id, n]) => { const items = inCat(id); return `<section class="msec" id="${id}" aria-labelledby="h-${id}">${title(`<span id="h-${id}">${n}</span>`)}<div class="grid3">${items.map(card).join('')}</div></section>`; }).join('')}
           <p class="empty" id="empty" hidden>No dishes match your search.</p>
           <p class="fine">Prices and availability can change by restaurant. Taxes calculated at checkout.</p>
@@ -497,7 +498,7 @@
           <div data-pane="in">${form('signin', field('Mobile number', 'phone', 'tel', 'placeholder="(516) 555-0123" autocomplete="tel" required'), 'Send code')}</div>
           <div data-pane="up" hidden>${form('signup', field('First name', 'first', 'text', 'autocomplete="given-name" required') + field('Last name', 'last', 'text', 'autocomplete="family-name"') + field('Mobile number', 'phone', 'tel', 'autocomplete="tel" required') + field('Email', 'email', 'email', 'autocomplete="email"'), 'Create account')}</div>
         </div>
-        <div class="acc-side"><h2>Why join?</h2>${info([['star', 'Earn points', 'On every online order.'], ['gift', 'Member deals', 'App-only offers.'], ['repeat', 'Fast reorder', 'Your favorites, one tap away.']])}</div>
+        <div class="acc-side">${favs.size ? `<a class="acc-fav" href="${link('menu')}#favorites">${ic('star')}<span><b>Your favorites</b><small>${favs.size} saved dish${favs.size > 1 ? 'es' : ''}</small></span>${ic('right')}</a>` : ''}<h2>Why join?</h2>${info([['star', 'Earn points', 'On every online order.'], ['gift', 'Member deals', 'App-only offers.'], ['repeat', 'Fast reorder', 'Your favorites, one tap away.']])}</div>
       </section>`;
     },
 
@@ -707,7 +708,7 @@
         ${g.o.map(([n, p], i) => `<button type="button" class="${one ? 'r' : 'c'}" data-og="${k}" data-oi="${i}" aria-pressed="${sel.includes(i)}">${g.k === 'flavor' && HEAT[n] ? `<i class="dot" style="background:${HEAT[n]}"></i>` : ''}<span>${esc(n === 'Bingo Them!' ? 'Bingo (mix of all)' : n)}</span>${p ? `<small>+${money(p)}</small>` : ''}${m.n ? delta(optN(g, n)) : ''}<b aria-hidden="true"></b></button>`).join('')}</fieldset>`; };
     const body = () => `<button class="iconbtn sh-x" type="button" data-act="close" aria-label="Close">${ic('x')}</button>
       <div class="is-img">${photo(m.img, m.name, true, '(max-width:600px) 100vw, 560px')}</div>
-      <div class="is-body">${STAMP('st-sheet')}<h2>${esc(m.name)}</h2><p>${m.desc ? esc(m.desc) : ''}<b class="is-price">${money(m.price)}</b></p>${m.n ? nutPanel(lineN({id, o}), true) : ''}
+      <div class="is-body">${STAMP('st-sheet')}<h2>${esc(m.name)}</h2><button class="fav fav-l${favs.has(m.id) ? ' on' : ''}" type="button" data-fav="${m.id}" aria-pressed="${favs.has(m.id)}">${ic('star')}<span>${favs.has(m.id) ? 'Saved to favorites' : 'Add to favorites'}</span></button><p>${m.desc ? esc(m.desc) : ''}<b class="is-price">${money(m.price)}</b></p>${m.n ? nutPanel(lineN({id, o}), true) : ''}
         ${list().map(fs).join('')}
         <div class="is-foot"><span class="qty big"><button type="button" data-iq="-1" aria-label="One less"${q < 2 ? ' disabled' : ''}>${ic('minus')}</button><b>${q}</b><button type="button" data-iq="1" aria-label="One more">${ic('plus')}</button></span>
           <button class="btn btn-brand btn-lg" type="button" data-put data-first>Add to bag · ${money(total())}</button></div></div>`;
@@ -737,6 +738,7 @@
     if (!cur()) { storeSheet(() => add(id)); return; }
     if (m.opt) itemSheet(id); else addLine(id, {}, 1);
   }
+  const favToast = on => { const t = $('#toast'); t.innerHTML = `<span class="tfav">${ic('star')}${on ? 'Added to favorites' : 'Removed from favorites'}</span>${on ? `<a class="tlink" href="${link('menu')}#favorites">View</a>` : ''}`; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3200); };
   const toast = (msg, plain) => { const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>${plain ? '' : '<button type="button" data-act="bag">View bag</button>'}`; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3200); };
 
   // ------------------------------------------------------------------ events
@@ -761,7 +763,7 @@
     if (d.act === 'theme') { theme = theme === 'dark' ? 'light' : 'dark'; save('ppg4-theme', theme); applyTheme(); renderHeader(); return; }
     if (d.add) return add(d.add);
     if (d.open) return add(d.open);
-    if (d.fav) { favs.has(d.fav) ? favs.delete(d.fav) : favs.add(d.fav); save('ppg4-favs', [...favs]); $$(`[data-fav="${d.fav}"]`).forEach(b => { b.classList.toggle('on', favs.has(d.fav)); b.setAttribute('aria-pressed', favs.has(d.fav)); }); return; }
+    if (d.fav) { favs.has(d.fav) ? favs.delete(d.fav) : favs.add(d.fav); save('ppg4-favs', [...favs]); const on = favs.has(d.fav); $$(`[data-fav="${d.fav}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const l = $('span', b); if (l) l.textContent = on ? 'Saved to favorites' : 'Add to favorites'; }); favToast(on); if (mfilter === 'fav') filterMenu(); return; }
     if (d.q !== undefined) { const l = bag[+d.q]; l.q += +d.d; if (l.q < 1) bag.splice(+d.q, 1); renderBag(); if (layerKind === 'Your bag') $('.sheet', layer).innerHTML = bagHTML(false); return; }
     if (d.tip) { tip[mode] = d.tip === 'c' || d.tip === 'none' ? d.tip : +d.tip; save('ppg4-tip', tip); renderBag(); if (d.tip === 'c') $$('[data-tipc]').at(-1)?.focus(); return; }
     if (d.mf) { $$('[data-mf]').forEach(b => b.setAttribute('aria-pressed', b === t)); mfilter = d.mf; filterMenu(); return; }
@@ -883,8 +885,8 @@
     if (fq) fq.addEventListener('input', () => { const v = fq.value.trim().toLowerCase(); $$('#flist li, #flist .loc-item').forEach(li => { li.hidden = v && !li.textContent.toLowerCase().includes(v); }); });
   }
   wire();
-  let mfilter = 'all', query = '';
-  const fits = c => mfilter === 'all' || (mfilter === 'protein' ? +c.dataset.p >= 30 : mfilter === 'lowcarb' ? c.dataset.c !== undefined && +c.dataset.c < 15 && +c.dataset.p >= 5 : +c.dataset.k > 0 && +c.dataset.k < 600);
+  let mfilter = page === 'menu' && location.hash === '#favorites' ? 'fav' : 'all', query = '';
+  const fits = c => mfilter === 'all' || (mfilter === 'fav' ? favs.has(c.querySelector('[data-fav]')?.dataset.fav) : mfilter === 'protein' ? +c.dataset.p >= 30 : mfilter === 'lowcarb' ? c.dataset.c !== undefined && +c.dataset.c < 15 && +c.dataset.p >= 5 : +c.dataset.k > 0 && +c.dataset.k < 600);
   function filterMenu() {
     let any = false;
     $$('.msec').forEach(sec => { let n = 0; $$('.card', sec).forEach(c => { const ok = (!query || c.textContent.toLowerCase().includes(query)) && fits(c); c.hidden = !ok; n += ok; }); sec.hidden = !n; any ||= !!n; });
