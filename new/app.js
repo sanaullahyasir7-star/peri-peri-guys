@@ -215,7 +215,7 @@
     left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>', down: '<path d="m6 9 6 6 6-6"/>', call: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
     fb: '<path d="M14 8h2V5h-2a4 4 0 0 0-4 4v2H8v3h2v7h3v-7h2.2l.8-3h-3V9a1 1 0 0 1 1-1z"/>', ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6"/>', yt: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>', tt: '<path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.5M14 4c.5 2.5 2 4 5 4"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/>',
-    repeat: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>', gift: '<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8S10 3 7.5 4 9 8 12 8zm0 0s2-5 4.5-4S15 8 12 8z"/>'
+    repeat: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>', check: '<path d="m5 12 5 5 9-10"/>', gift: '<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8S10 3 7.5 4 9 8 12 8zm0 0s2-5 4.5-4S15 8 12 8z"/>'
   };
   const ic = (n, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
   const chick = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M40 10c6 0 12 6 12 14 0 6-3 10-7 12l-4 14c-1 3-4 4-6 2l-3-4-5 6c-2 2-6 1-6-2l1-8-6-1c-3-1-4-5-1-7l8-6c-2-8 5-20 17-20z"/></svg>';
@@ -447,9 +447,17 @@
     },
 
     rewards() {
-      return pageHero('Order. Earn. Eat.', 'Join Peri-Peri Guys Rewards, earn points when you order online and trade them for food.', P.rewards, `<a class="btn btn-brand" href="${link('account')}">Join now</a><a class="btn btn-line see" href="${link('account')}">Sign in</a>`) + `
-      <section class="wrap sec" aria-labelledby="h-r1">${title('<span id="h-r1">How it works</span>')}${how([['Join', 'Create your free account in the app or on this site.'], ['Earn', 'Collect points every time you order online at any Peri-Peri Guys.'], ['Redeem', 'Trade your points for food you love.']])}</section>
-      <section class="wrap sec" aria-labelledby="h-r2">${title('<span id="h-r2">Member perks</span>')}${info([['gift', 'App-only deals', 'Offers for members, straight to your phone.'], ['repeat', 'One-tap reorder', 'Your go-to order saved and ready.'], ['clock', 'Skip the line', 'Order ahead and pick up when it’s ready.']])}</section>
+      return `<section class="wrap shero rhero" aria-label="Peri-Peri Guys Rewards"><div class="shero-in">
+        <div class="shero-img">${photo(P.rewards, '', true, '(max-width:920px) 100vw, 1280px')}</div>
+        <div class="shero-copy"><p class="eyb">${ic('star')}<span>Peri-Peri Guys Rewards</span></p>
+          <h1>Order. Earn. <em>Eat.</em></h1>
+          <p class="sdesc">Join free, collect points every time you order online and trade them for food you love.</p>
+          <div class="banner-cta"><a class="btn pbtn" href="${link('account')}"><span class="pl">Join for free</span><span class="pp pi">${ic('arrow')}</span></a><a class="gbtn" href="${link('account')}"><span>Sign in</span>${ic('right')}</a></div></div>
+        <div class="rcard" aria-label="Your rewards card">${STAMP('rc-st')}<div class="rc-top"><span class="rc-logo"><i style="--logo:url('${P.logo}')"></i>REWARDS</span><span class="rc-chip">${ic('star')}Member</span></div>
+          <div class="rc-mid"><small>Your points</small><b>—</b></div><div class="rc-bar"><i></i></div><p>Sign in to see your points and rewards.</p></div></div>
+      </section>
+      <section class="wrap sec" aria-labelledby="h-r1">${title('<span id="h-r1">How it works</span>')}<ol class="rsteps">${[['user', 'Join', 'Create your free account in the app or on this site.'], ['bag', 'Order', 'Sign in when you order online at any Peri-Peri Guys.'], ['star', 'Earn', 'Points land on your account with every order.'], ['gift', 'Redeem', 'Trade your points for food you love.']].map(([i, t, p], k) => `<li><span class="rs-ic">${ic(i)}<b>${k + 1}</b></span><h3>${t}</h3><p>${p}</p></li>`).join('')}</ol></section>
+      <section class="wrap sec" aria-labelledby="h-r2">${title('<span id="h-r2">Member perks</span>')}${info([['gift', 'App-only deals', 'Offers for members, straight to your phone.'], ['repeat', 'One-tap reorder', 'Your go-to order saved and ready.'], ['clock', 'Skip the line', 'Order ahead and pick up when it’s ready.'], ['star', 'Save favorites', 'Keep the dishes you love one tap away.']])}</section>
       ${appStrip()}
       <section class="wrap sec" aria-labelledby="h-r3">${title('<span id="h-r3">Questions</span>')}${faq([['Where can I see my points?', 'Sign in to your Peri-Peri Guys account in the app or on this site to see your points and rewards.'], ['Do points work at every restaurant?', 'Yes. Sign in when you order online at any Peri-Peri Guys to collect points on your account.'], ['Can I order in the app?', 'Yes. Download the Peri-Peri Guys app to order pickup or delivery.']])}</section>`;
     },
@@ -464,19 +472,27 @@
 
     store() {
       const s = STORES.find(x => x.id === pathStore) || STORES[0];
-      const st = status(s), tdy = today(s);
+      const st = status(s), tdy = today(s), {d} = nyNow();
+      const FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const dayHours = x => { for (const [a, b, o, c] of s.hours) { for (let y = DAYS.indexOf(a); ; y = (y + 1) % 7) { if (y === x) return [o, c]; if (y === DAYS.indexOf(b)) break; } } return null; };
+      const hrsText = s.hours.map(([a, b, o, c]) => `${a === b ? a : `${a}–${b}`} ${fmt(o)} – ${fmt(c)}`).join(', ');
       return `<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="${link('locations')}">Locations</a>${ic('right')}<span aria-current="page">${esc(s.name)}</span></nav>
-      <section class="wrap phero"><div class="banner dark"><div class="banner-copy"><h1>Peri-Peri Guys ${esc(s.name)}</h1>
-        <p>${esc(s.address)}, ${esc(s.city)}</p><span class="st big${st.open ? ' open' : ''}"><i></i>${st.text}</span>
-        <div class="banner-cta"><button class="btn btn-brand" type="button" data-order-at="${s.id}">Order pickup</button><a class="btn btn-line-w" href="tel:${s.tel}">${ic('call')} Call</a></div></div>
-        <div class="banner-img">${photo(P.store, '', true, '(max-width:920px) 100vw, 680px')}</div></div></section>
-      <section class="wrap sec store-grid">
-        <div class="store-box"><h2>Hours</h2><dl class="hours">${hoursRows(s)}</dl>${tdy ? `<p class="fine">Today: ${fmt(tdy[0])} – ${fmt(tdy[1])} (New York time)</p>` : ''}</div>
-        <div class="store-box"><h2>Contact</h2><p>${esc(s.address)}<br>${esc(s.city)}</p><p><a class="tel" href="tel:${s.tel}">${ic('call')} ${s.phone}</a></p>
-          <div class="loc-cta"><a class="btn btn-ink" href="${maps(s)}" target="_blank" rel="noopener">${ic('pin')} Directions</a><button class="btn btn-line" type="button" data-order-at="${s.id}" data-mode-set="delivery">Delivery</button></div></div>
-        <div class="store-box"><h2>Good to know</h2><ul class="ticks"><li>Zabiha Halal chicken</li><li>Dine in, pickup and delivery</li><li>Catering for groups</li><li>Order ahead in the app</li></ul></div>
+      <section class="wrap shero" aria-label="Peri-Peri Guys ${esc(s.name)}"><div class="shero-in">
+        <div class="shero-img">${photo(P.store, '', true, '(max-width:920px) 100vw, 1280px')}</div>
+        <div class="shero-copy"><p class="eyb"><i class="sdot${st.open ? ' on' : ''}"></i><span>${st.text}</span></p>
+          <h1>Peri-Peri Guys <em>${esc(s.name)}</em></h1>
+          <p class="saddr">${ic('pin')}<span>${esc(s.address)}, ${esc(s.city)}</span></p>
+          <div class="banner-cta"><button class="btn pbtn" type="button" data-order-at="${s.id}"><span class="pl">Order pickup</span><span class="pp pi">${ic('arrow')}</span></button><a class="gbtn" href="tel:${s.tel}">${ic('call')}<span>Call</span></a><a class="gbtn" href="${maps(s)}" target="_blank" rel="noopener">${ic('pin')}<span>Directions</span></a></div></div></div>
+        <div class="sfacts"><div><small>Today</small><b>${tdy ? `${fmt(tdy[0])} – ${fmt(tdy[1])}` : 'Closed'}</b></div><div><small>Chicken</small><b>100% Zabiha Halal</b></div><div><small>Order</small><b>Pickup &amp; delivery</b></div><div><small>Phone</small><b><a href="tel:${s.tel}">${s.phone}</a></b></div></div>
       </section>
-      <section class="wrap sec" aria-labelledby="h-pop">${title(`<span id="h-pop">Popular at ${esc(s.name)}</span>`, ['Full menu', link('menu')])}${rail('pop', BEST.map(best).join(''), 'rail-best')}</section>
+      <section class="wrap sec sgrid">
+        <div class="gcard"><h2>Opening hours</h2><ul class="week">${[1, 2, 3, 4, 5, 6, 0].map(x => { const h = dayHours(x); return `<li${x === d ? ' class="tdy"' : ''}><span>${FULL[x]}${x === d ? '<em>Today</em>' : ''}</span><b>${h ? `${fmt(h[0])} – ${fmt(h[1])}` : 'Closed'}</b></li>`; }).join('')}</ul><p class="fine">New York time</p></div>
+        <div class="gcard smap-c"><div class="smap" id="smap"><div class="map-grid"></div><span class="mpin">${ic('pin')}<b>${esc(s.name)}</b></span><button class="btn btn-ink" type="button" data-act="loadmap" data-lat="${s.at[0]}" data-lng="${s.at[1]}" data-nm="${esc(s.name)}">Show map</button></div>
+          <div class="smap-f"><p><b>${esc(s.address)}</b><br>${esc(s.city)}</p><a class="btn btn-line" href="${maps(s)}" target="_blank" rel="noopener">${ic('pin')} Directions</a></div></div>
+        <div class="gcard"><h2>Good to know</h2><ul class="amen">${[['shield', '100% Zabiha Halal chicken'], ['store', 'Dine in and pickup'], ['truck', 'Delivery'], ['gift', 'Catering for groups'], ['star', 'Rewards on online orders'], ['clock', 'Order ahead in the app']].map(([i, t]) => `<li>${ic(i)}<span>${t}</span></li>`).join('')}</ul></div>
+      </section>
+      <section class="wrap sec best-sec" aria-labelledby="h-pop">${title(`<span id="h-pop">Popular at ${esc(s.name)}</span>`, ['Full menu', link('menu')])}${rail('pop', BEST.map(best).join(''), 'rail-best')}</section>
+      <section class="wrap sec" aria-labelledby="h-sq">${title(`<span id="h-sq">About Peri-Peri Guys ${esc(s.name)}</span>`)}${faq([[`What are the hours at Peri-Peri Guys ${esc(s.name)}?`, `${hrsText} (New York time).`], ['Is the chicken halal?', 'Yes. Our chicken is 100% Zabiha Halal.'], ['Can I order pickup or delivery?', `Yes. Order online for pickup or delivery, or call ${s.phone}.`], [`Where is Peri-Peri Guys ${esc(s.name)}?`, `${esc(s.address)}, ${esc(s.city)}.`]])}</section>
       <section class="wrap sec" aria-labelledby="h-oth">${title('<span id="h-oth">Other locations</span>', ['All locations', link('locations')])}<div class="loc-list">${STORES.filter(x => x !== s).map(x => `<div class="loc-item">${locCard(x)}</div>`).join('')}</div></section>`;
     },
 
@@ -752,6 +768,7 @@
     if (d.act === 'search') { const m = $('.msearch'); m.classList.toggle('open'); if (m.classList.contains('open')) { $('#q2').focus(); scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'}); } return; }
     if (d.act === 'bag') { $('#toast').classList.remove('on'); return open('Your bag', bagHTML(false), 'side'); }
     if (d.act === 'menu') { location.href = link('menu'); return; }
+    if (d.act === 'loadmap') { const la = +t.dataset.lat, ln = +t.dataset.lng, m = $('#smap'); if (m) m.innerHTML = `<iframe title="Map of Peri-Peri Guys ${esc(t.dataset.nm)}" src="https://www.openstreetmap.org/export/embed.html?bbox=${ln - .012},${la - .007},${ln + .012},${la + .007}&amp;layer=mapnik&amp;marker=${la},${ln}" loading="lazy"></iframe>`; return; }
     if (d.act === 'near') return near(t);
     if (d.act === 'macros') { save('ppg4-macros', !macrosOn()); document.body.classList.toggle('no-macros', !macrosOn()); renderBag(); return; }
     if (d.act === 'reorder' && last) { if (!cur()) return storeSheet(); last.forEach(l => addLine(l.id, l.o, l.q)); return; }
@@ -914,7 +931,7 @@
   // Desktop hover light: a soft glow and lit border follow the cursor (CSS does the drawing).
   if (matchMedia('(hover:hover) and (pointer:fine) and (min-width:921px)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     let rq = 0, ev = null;
-    const glow = () => { rq = 0; const el = ev.target.closest && ev.target.closest('.card,.best,.hey,.store-box,.loc,.op'); if (!el) return; el.classList.add('rv'); const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); el.style.setProperty('--my', (ev.clientY - r.top) + 'px'); };
+    const glow = () => { rq = 0; const el = ev.target.closest && ev.target.closest('.card,.best,.hey,.store-box,.loc,.op,.gcard,.rsteps li'); if (!el) return; el.classList.add('rv'); const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); el.style.setProperty('--my', (ev.clientY - r.top) + 'px'); };
     document.addEventListener('pointermove', e => { ev = e; if (!rq) rq = requestAnimationFrame(glow); }, {passive: true});
   }
 })();
